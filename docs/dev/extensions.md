@@ -1,11 +1,30 @@
 # Unity extension modules
 
 Each module remains an independent UPM package. Its package ID, assembly names, tests and
-Unity-generated GUIDs survive the migration. Native package dependencies declare the minimum
-core/Unity package versions; a newer compatible core does not require republishing every module,
-except after a NuGet generation bump (`UNITY_MCP_DEPS_<n>` in `NuGetConfig.cs`): module Editor/Runtime
-asmdefs carry the core's gate defines, so a module built for an older generation is skipped (not
-broken) until it is re-released (#957; `.github/scripts/check_nuget_gate.py`).
+Unity-generated GUIDs survive the migration. A module version works with exactly one core release,
+the one its `package.json` names as the core dependency. Its Editor/Runtime asmdefs carry the core's
+gate defines (`UNITY_MCP_READY` and `UNITY_MCP_DEPS_<n>` from `NuGetConfig.cs`; #957,
+`.github/scripts/check_nuget_gate.py`) and a `versionDefines` entry on the core package that holds
+only for that core version (`UNITY_MCP_CORE_MATCH`). With any other core Unity skips the module (not
+broken) and reports nothing: its tools are simply absent. So every core release re-releases all
+modules for itself (see "Published versions" below).
+
+Every assembly a module compiles into players (its Runtime asmdef and its PlayMode tests) also carries
+the player opt-in constraint `UNITY_EDITOR || UNITY_MCP_RUNTIME`, like the core's Runtime assembly: a
+player build without `UNITY_MCP_RUNTIME` leaves the core's Runtime assembly out, and a module Runtime
+assembly without the constraint would then fail that build (CS0246).
+`Tests~/EngineFree/PlayerOptInTests.cs` checks it for the core, every module and the template. A
+third-party extension names no core release, so the gate generation moved with it (see
+`NuGetConfig.DependencyGenerationDefine`): one built before is skipped, not compiled into such a player.
+
+Why the core version and not only the gate defines: the defines live in the consumer's
+`ProjectSettings` and outlive a core update. Until the new core's resolver has run they still satisfy
+a module built for the previous core, so after a core-only update (Package Manager, a manifest edit,
+`install-plugin`) Unity compiled that module while the core itself was skipped: `error CS0103` in the
+module, a batch-mode editor exits with code 1 on every start, a windowed one stops at the errors, and
+no plugin code runs to repair it (measured with core 1.7.1 -> 1.13.0 and Animation 2.1.1). The core
+package's version is static data Unity reads before it compiles, so a module that names its core is
+skipped in that first compile and the update heals itself.
 
 ```text
 Unity-MCP/
@@ -27,7 +46,9 @@ Unity-MCP/
     ├── 2022.3.62f3/                                  shared core + all extensions
     ├── 6000.0.85f1/                                  separate project/Library
     ├── 6000.3.27f1/                                   separate project/Library
-    └── 6000.6.7f1/                                   separate project/Library
+    ├── 6000.6.7f1/                                   separate project/Library
+    ├── 6000.7.0f1/                                   separate project/Library
+    └── 7000.0.0a11/                                  separate project/Library
 ```
 
 ## Tests and isolation
@@ -39,20 +60,25 @@ python commands/extensions.py prepare --project Unity-Tests/2022.3.62f3
 ```
 
 This adds local UPM packages, their `testables` entries and the original installer test assets.
+It defines `UNITY_MCP_RUNTIME`, so players include Unity-MCP; with `--players-without-mcp` it removes it (the
+default of a consumer project). CI builds the standalone player of every Unity version both ways (`without-mcp` legs on `base`), and
+`tests/player-build` checks what each player holds.
 It sets the current NuGet assembly gate after checking the bundled DLLs exist, disables
 installer self-installation in the test project, and materializes platform-specific fixture
 newlines. It preserves newer Unity package versions already selected by a project. Tests that render
 (screenshots, editor views) are marked `[RequiresGraphicsDevice]` (category `Graphics`): with
 `-nographics` they are ignored, so run the suite without it to cover them.
 
-The four SDKs, both platform images and the original extension modes EditMode, PlayMode and
+The four released SDKs, both platform images and the original extension modes EditMode, PlayMode and
 Standalone remain covered. The core's 16 existing editor legs stay; eight shared PlayMode legs
 restore the coverage present in the old extension repositories. There are 24 editor legs for the
 entire monorepo, rather than 16 core legs plus 24 for each extension (256 total). Each leg launches
 one shared editor for core and every extension. EditMode legs run with `-nographics`: the runners
 render on the CPU, where each new scene costs seconds. One more EditMode leg per Unity version (on
 `base`) runs only the `Graphics` category with the renderer. Standalone retains player build/runtime checks.
-There is no per-extension editor matrix. The four projects never share a Library directory.
+There is no per-extension editor matrix. Unity 7 adds the same modes on `base` only: game-ci publishes no image of
+its alphas, so each leg builds one from Unity's own Linux editor (`.github/actions/unity-editor-image`). The five
+projects never share a Library directory.
 
 The EditMode isolation test uses the running editor's actual compilation graph, resolved UPM
 package graph, source files, defines and bundled Roslyn compiler. It recompiles every extension
@@ -124,10 +150,107 @@ Original `.meta` GUIDs and installer asset bytes produce the installer archive w
 another editor. Native archives must contain an attestation and the exact component sources;
 draft retries reuse already uploaded archives and refuse changed existing assets.
 
+### Published versions
+
+A published module version never changes, and its assemblies compile only with the core release
+they name. `python commands/extensions.py validate` fails when a module's asmdefs do not name the
+core floor of its `package.json`. `python commands/extensions.py check-published` reads the release
+tags of the remote and fails when:
+
+- a file of a published version (package or installer) differs from that release: the version must move;
+- a module's core floor is not the core version of this tree: the modules are tested and published
+  with the core they sit beside.
+
+It runs on every pull request and in the core release. Before a publication the check is strict:
+the floor must also be a released core with the same gate generation, so a module is never published
+ahead of the core it needs. While the generation has moved but no core release ships it yet, the
+ordinary check only prints a note: the next core release takes the modules along. (The change that
+moves the generation rewrites every module's asmdefs, so it still needs `settle` for the new module
+versions.)
+
+Publish the modules of a core release before the next core release is prepared: `settle` moves an
+unpublished module version on to the new core (it prints a note), and the previous core then keeps
+only what was published for it before.
+
+`python commands/extensions.py settle [--core-version <core>]` repairs all of it: it writes the
+core floor into the asmdefs, patch-bumps each published module whose files changed and, given the
+core version of this tree (after `bump_version.py`), moves every floor to it. The release train runs
+it for every core release, so each core release has its own module versions; the module release
+follows the core release (`extensions release --engine unity`).
+
+### Installed extensions follow the plugin
+
+The plugin version is the anchor: every way of changing it leaves the project with the extension
+versions built for it, and an extension built for another plugin release moves to the one for the
+plugin the project runs.
+
+Which plugin a project runs is not only what its manifest says. Unity resolves a package to the
+highest version anything in the project requires, the manifest's own entry included (measured in
+2022.3.62f3: a manifest with plugin 1.12.0 and an extension that depends on plugin 1.13.0 runs
+plugin 1.13.0, and the manifest entry stays 1.12.0). So:
+
+- installing or updating one extension to a version built for a newer plugin upgrades the plugin
+  with it, without the plugin's own update steps. The other installed extensions were built for the
+  previous plugin: they are the ones the startup check then moves;
+- lowering the plugin entry in the manifest does nothing while an installed extension names a newer
+  plugin;
+- the plugin knows the version that runs (`UnityMcpPlugin.Version`). The CLI works it out the same
+  way Unity does (`runningPluginRelease`): the highest of the manifest entry and the plugin versions
+  the installed extensions name, read from `Packages/packages-lock.json` and, for an extension
+  the lock does not hold at the manifest's version, from OpenUPM. It never moves an extension to an
+  older version, and an entry that names no release (`file:`, git, a pre-release) runs as it is.
+
+| The plugin changes through | The extensions |
+|---|---|
+| the plugin's update notification | move in the same package request to their versions for the new plugin; the notification of a release waits, at most 24 hours from its publication, until they are all published (a manual check does not wait) |
+| `unity-mcp-cli update` (`updateProject`) | move in the same run to their versions for the plugin it installs; a plugin release whose extensions are not all published yet is held back until they are |
+| `install-plugin` (`installPlugin`: the CLI, the desktop App) | are skipped by Unity and moved by the startup check |
+| Package Manager, a manifest edit, a pull | are skipped by Unity (a paired one: never a compile error) and moved by the startup check |
+
+An extension published before the pairing (2.1.2 and older) is not skipped on its own. The CLI
+covers it: a change of the plugin version removes `UNITY_MCP_READY` from the project's scripting
+defines (`closePluginGate`, as the plugin's own update does), so nothing built on the plugin compiles
+before the new plugin has restored its dependencies. What can still compile such an extension
+without the plugin is a plugin change that goes around both updaters: a hand edit of the manifest,
+or one extension moved to a version built for a newer plugin (Package Manager, the Extensions
+section of plugin 1.13.0 and older, `--extension-version`) when that plugin also moves the gate
+generation.
+
+The version built for a plugin is the highest published one whose dependency on the plugin names
+exactly that plugin version (`ExtensionCompatibility.VersionFor`; `extensionVersionForPlugin` in the
+CLI), never `dist-tags.latest`: that one may be built for another plugin release.
+
+`ExtensionAutoUpdater` is the startup check. On plugin startup, after every domain reload (once a
+compile or Play Mode has ended):
+
+- It reads the asmdefs of the installed packages that depend on the plugin (no network). An
+  extension whose `UNITY_MCP_DEPS_<n>` or core version does not match the plugin is skipped by Unity.
+- A skipped first-party extension installed from the registry moves to the version for this plugin.
+  One with no published version for this plugin yet is checked again 30 minutes later and in the
+  next editor session.
+- A first-party registry extension that compiles but does not name its core release (published
+  before the pairing) moves to the version for this plugin that does: otherwise the next plugin
+  update would break the compile on it.
+- Every skipped extension it does not move is named in a console warning with what to do: an extension from
+  `file:` or git, a third-party one, one with no published version for this plugin, and everything
+  it would move in a project that turned update notifications off for the team. A batch-mode editor
+  moves nothing and asks no registry: it warns at once (`unity-mcp-cli update --no-plugin` moves the
+  extensions to their versions for the installed plugin).
+
+Between a plugin release and its extension release no version for the new plugin exists: an
+extension stays skipped, is reported, and moves once the matching version is published.
+
+The Extensions section of the plugin window installs and offers the same version
+(`UpdateChecker.FetchExtensionVersionAsync`). An installed extension that Unity skips shows
+**Update** (to the version for this plugin) or, when none is published, **Inactive** with the reason.
+`unity-mcp-cli install-extension` installs the version for the plugin release the project runs and
+fails with the reason when none is published.
+
 OpenUPM registrations point to this repository with each package's literal `gitTagPrefix` and
 its signed archive's filename prefix. The core registration excludes extension tags. OpenUPM
 continues to serve unchanged historical versions. CLI installation keeps the existing package
-IDs and resolves each package's own OpenUPM latest; source code is not cloned to install it.
+IDs and resolves each package's OpenUPM version for the plugin the project runs; source code is not
+cloned to install it.
 
 Add a module from the inert scaffold under `templates/extension/`, register its package in
 `extensions/manifest.json` and the shared editor/CLI catalog, and generate new `.meta` files in

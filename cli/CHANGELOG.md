@@ -7,6 +7,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — `test` fails when no test ran
+
+A run that executed no test (none matched `--filter` / `--category` / `--assembly`, the project has none for the mode,
+or every one was skipped) now exits `6` with the error code `NO_TESTS_RAN` and verdict `no-tests`, and the message and
+`data.selection` echo the mode and filters; it used to exit `0` with a warning. The library's `runTests` returns that
+verdict with a `message`; its completed result no longer has `warnings` (they only ever carried the zero-test warning).
+
+### Added — `tools` shows whether a tool reads or changes the project
+
+`tools` keeps each tool's MCP behaviour hints from `tools/list` (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
+`openWorldHint`): the list marks a tool `[read-only]`, `[modifies]` or `[destructive]`, `tools <name>` prints the hints,
+and `--format json` and the saved `tools.json` carry them (`annotations`), so a harness can gate mutating tools without
+a hand-made list (DEV-361). A tool that is not read-only and does not say `destructiveHint: false` counts as
+destructive, as in the MCP spec. Through the cloud the list comes from the plugin's `unity-tool-list`, which now carries
+`readOnlyHint` and `destructiveHint` when asked with `includeHints` (DEV-369), so the cloud shows the same marks; a plugin
+before that change shows none there. Hidden tools are listed by name only, without hints. `run-tool` of an unknown tool
+adds that the tools of versions before 1.0.0 were replaced by RQL, with a link to the old-id table.
+
+### Changed — `exec` and `compile` call `csharp-exec`
+
+The plugin renamed `script-execute` to `csharp-exec` (DEV-314). `exec`, `compile` and the library's `execCode` /
+`compileProject` call `csharp-exec`; a plugin from before the rename answers that it has no such tool, and the call is
+sent again as `script-execute`. The library exports `buildCSharpExecInput`; `buildScriptExecuteInput` stays as a
+deprecated alias.
+
+### Added — library: `installUnityEditor` installs a Unity Editor version
+
+`installUnityEditor({ version, hubPath?, onProgress?, signal? })` is the library form of `install-unity`: an editor
+already installed (on disk first, then via the Hub CLI) returns `alreadyInstalled: true`; otherwise Unity Hub installs
+it (`-- --headless install`, with the changeset read from unity.com for a version off the Hub's releases list) and the
+result carries the installed editor's executable. Progress phases: `start`, `hub-located`, `already-installed`,
+`resolving-changeset`, `downloading` (with `percent`), `validating`, `installing`, `installed`. `signal` kills the Hub
+process and the processes it started; a Hub still running when the host process exits is killed with it, and the Hub
+runs without `ELECTRON_RUN_AS_NODE` / `NODE_OPTIONS` (an Electron host's settings would break it). It never installs
+Unity Hub: without it the result is `reason: 'hub-not-found'`. Failures carry a `reason` (`invalid-version`,
+`hub-not-found`, `changeset-not-found`, `install-failed`, `not-found-after-install`, `aborted`). The `install-unity`
+command now runs on the same Hub install core; its terminal output is unchanged.
+
+### Fixed — a Unity Hub AppImage installed by `install-unity` is found again on Linux
+
+`install-unity` saves the Hub as `~/Applications/UnityHub.AppImage`, but only `~/Applications/Unity Hub.AppImage` was
+looked for, so every later command installed the Hub again. Both names are found now.
+
+### Fixed — finding the installed Unity editor no longer blocks on Unity Hub
+
+The editor of a project's version is looked up on disk first: the Hub's editor folders (default and
+`secondaryInstallPath.json`, also a suffixed folder such as `2022.3.4f1-x86_64`) and now the editors Unity Hub lists
+in `editors-v2.json` (ones added with "Locate"; on Linux also under `$XDG_CONFIG_HOME/UnityHub`). Only when none of them
+has it does the CLI ask Unity Hub (`-- --headless editors --installed`), now asynchronously and for at most 30 s (was
+a blocking call of up to 120 s, which hung while the Hub app was open); a list the Hub printed before it hung is kept.
+`install-unity` and the "not installed" help list the editors on disk first too. Library: `listEditorsImpl` of
+`createProject` may return a promise.
+
+### Fixed — a copied project's lease no longer counts as a live session
+
+`.ai-game-dev/session.json` copied along with a project names the original project's editor. With
+`@baizor/gamedev-cli-core` 0.12 (which records the lease's project folder and checks the editor's command line), the
+copy's `close`, `open` and `run-tests` never close that editor: the lease is stale in the copy, which starts its own.
+
 ### Changed — Node.js 22.14 or later is required
 
 `engines.node` is now `>=22.14.0` (was `^20.19.0 || >=22.12.0`): Node.js 20 is no longer supported. chalk 6, commander 15,

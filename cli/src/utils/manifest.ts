@@ -4,7 +4,8 @@ import { isNewerVersion, isNumericVersion } from '@baizor/gamedev-cli-core';
 import { silentLogger, type LibLogger } from '../lib/logger.js';
 import { unityExtensionDependencies } from './extension-compatibility.js';
 
-const PACKAGE_ID = 'com.ivanmurzak.unity.mcp';
+/** The Unity-MCP plugin's package id. */
+export const PLUGIN_PACKAGE_ID = 'com.ivanmurzak.unity.mcp';
 const REGISTRY_NAME = 'package.openupm.com';
 const REGISTRY_URL = 'https://package.openupm.com';
 const REQUIRED_SCOPES = [
@@ -33,7 +34,7 @@ interface Manifest {
  *   styled logger adapter explicitly to preserve the historical output.
  */
 export async function resolveLatestVersion(logger: LibLogger = silentLogger): Promise<string> {
-  return resolveLatestPackageVersion(PACKAGE_ID, logger);
+  return resolveLatestPackageVersion(PLUGIN_PACKAGE_ID, logger);
 }
 
 /**
@@ -57,6 +58,26 @@ export async function resolveLatestPackageVersion(
   logger: LibLogger = silentLogger,
   versionFlag = '--plugin-version',
 ): Promise<string> {
+  const latest = await readRegistryDocument(packageId, versionFlag, (document) => document['dist-tags']?.latest || undefined);
+  logger.info(`Resolved latest version from OpenUPM: ${latest}`);
+  return latest;
+}
+
+/** What OpenUPM serves for a package: its latest tag and every version with its own dependencies. */
+interface RegistryDocument {
+  'dist-tags'?: { latest?: string };
+  versions?: Record<string, { dependencies?: Record<string, string> } | undefined>;
+}
+
+/**
+ * Fetch a package's OpenUPM document and return what `pick` reads from it. `undefined` from `pick` means the
+ * document does not hold the answer, which fails like a failed request: with the same actionable error.
+ */
+async function readRegistryDocument<T>(
+  packageId: string,
+  versionFlag: string,
+  pick: (document: RegistryDocument) => T | undefined,
+): Promise<T> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
 
@@ -67,12 +88,8 @@ export async function resolveLatestPackageVersion(
     });
 
     if (res.ok) {
-      const data = (await res.json()) as { 'dist-tags'?: { latest?: string } };
-      const latest = data?.['dist-tags']?.latest;
-      if (latest) {
-        logger.info(`Resolved latest version from OpenUPM: ${latest}`);
-        return latest;
-      }
+      const picked = pick(((await res.json()) ?? {}) as RegistryDocument);
+      if (picked !== undefined) return picked;
     }
 
     throw new Error(
@@ -89,6 +106,116 @@ export async function resolveLatestPackageVersion(
     );
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+/**
+ * The plugin release a manifest entry stands for: its `major.minor.patch` (build metadata changes nothing), or
+ * null for anything else (`file:`, git, a range, a pre-release: no extension is built for a pre-release plugin,
+ * Unity orders it below its release).
+ */
+export function pluginRelease(spec: string): string | null {
+  const match = /^(\d+\.\d+\.\d+)(?:\+.*)?$/.exec(spec.trim());
+  return match ? match[1] : null;
+}
+
+/**
+ * The plugin release a project runs. Unity resolves a package to the highest version anything in the project
+ * requires, the manifest's own entry included: with plugin 1.12.0 in the manifest and an installed extension that
+ * names plugin 1.13.0, Unity runs 1.13.0 and the entry stays as it was. So it is the highest of the manifest entry
+ * and the plugin versions the installed extensions name (`named`: unreadable ones are skipped). Null when the
+ * manifest's plugin names no release (a local source such as `file:` or git, a pre-release: that one runs,
+ * whatever is named) or nothing names a release.
+ */
+export function runningPluginRelease(entry: string | undefined, named: Iterable<string | null | undefined>): string | null {
+  let running = pluginRelease(entry ?? '');
+  // An entry that names no release (a local source, a pre-release) runs as it is, whatever is named.
+  if (entry !== undefined && running === null) return null;
+  for (const spec of named) {
+    const release = pluginRelease(spec ?? '');
+    if (release !== null && (running === null || isNewerVersion(running, release))) running = release;
+  }
+  return running;
+}
+
+/**
+ * The plugin version each installed package names, by package id, as Unity recorded it in
+ * `Packages/packages-lock.json`: no network. Only for a package the lock holds at the very version the manifest
+ * asks for (a version's dependencies never change; an entry the manifest has moved past says nothing). Empty
+ * when there is no readable lock, as in a project Unity has not opened yet.
+ */
+export function lockedPluginVersions(projectPath: string, dependencies: Record<string, string>): Map<string, string> {
+  const named = new Map<string, string>();
+  try {
+    const lock = JSON.parse(fs.readFileSync(path.join(projectPath, 'Packages', 'packages-lock.json'), 'utf-8')) as {
+      dependencies?: Record<string, { version?: unknown; dependencies?: Record<string, unknown> } | null>;
+    };
+    for (const [packageId, entry] of Object.entries(lock.dependencies ?? {})) {
+      const plugin = entry?.dependencies?.[PLUGIN_PACKAGE_ID];
+      if (typeof plugin === 'string' && typeof entry?.version === 'string' && entry.version === dependencies[packageId]) named.set(packageId, plugin);
+    }
+  } catch {
+    // No lock, or not what Unity writes: nothing is known offline.
+  }
+  return named;
+}
+
+/**
+ * The highest published stable version of an extension built for plugin release `plugin`: the one whose
+ * dependency on the plugin names exactly that version. An extension works with exactly one plugin release
+ * (its assemblies name it), so any other version is skipped by Unity without an error.
+ */
+export function extensionVersionForPlugin(
+  versions: NonNullable<RegistryDocument['versions']>,
+  plugin: string,
+): string | null {
+  let best: string | null = null;
+  for (const [version, info] of Object.entries(versions)) {
+    if (!isNumericVersion(version) || info?.dependencies?.[PLUGIN_PACKAGE_ID] !== plugin) continue;
+    if (best === null || isNewerVersion(best, version)) best = version;
+  }
+  return best;
+}
+
+/** What OpenUPM publishes of an extension: its latest version and every version with its dependencies. */
+export interface PublishedExtension {
+  latest: string | null;
+  versions: NonNullable<RegistryDocument['versions']>;
+}
+
+/**
+ * Read from OpenUPM what is published of an extension. Throws like {@link resolveLatestPackageVersion} when the
+ * registry cannot be read.
+ */
+export async function fetchPublishedExtension(packageId: string, versionFlag = '--extension-version'): Promise<PublishedExtension> {
+  return readRegistryDocument(packageId, versionFlag, (document) =>
+    document.versions ? { latest: document['dist-tags']?.latest || null, versions: document.versions } : undefined);
+}
+
+const READY_DEFINE = 'UNITY_MCP_READY';
+
+/**
+ * Remove the plugin's "dependencies are in place" define from the project's scripting defines, as the plugin's
+ * own update does before it swaps its files. The define outlives a plugin change, and until the new plugin has
+ * restored its dependencies it would let Unity compile what is built on the plugin (an extension published
+ * before extensions named their plugin release) while the plugin itself is still skipped: compile errors, Safe
+ * Mode. Without it Unity skips all of it, the plugin restores its dependencies and sets the define again.
+ * Best effort and never throws: an unreadable or binary settings file is left alone. True when the file changed.
+ */
+export function closePluginGate(projectPath: string): boolean {
+  const file = path.join(projectPath, 'ProjectSettings', 'ProjectSettings.asset');
+  try {
+    const before = fs.readFileSync(file, 'utf-8');
+    const after = before.replace(/^(  scriptingDefineSymbols:\r?\n)((?:    .*\r?\n)*)/m, (_match, head: string, block: string) =>
+      head + block.replace(/^(    [^:\r\n]+:)(.*)$/gm, (line: string, key: string, value: string) => {
+        const defines = value.trim().split(';').filter((define) => define !== '');
+        return defines.includes(READY_DEFINE) ? `${key} ${defines.filter((define) => define !== READY_DEFINE).join(';')}` : line;
+      }));
+    if (after === before) return false;
+    fs.writeFileSync(file, after);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -157,7 +284,7 @@ export function addPluginToManifest(
   force = false,
   logger: LibLogger = silentLogger,
 ): AddPluginResult {
-  return addPackageToManifest(projectPath, PACKAGE_ID, version, force, logger);
+  return addPackageToManifest(projectPath, PLUGIN_PACKAGE_ID, version, force, logger);
 }
 
 /**
@@ -165,7 +292,7 @@ export function addPluginToManifest(
  * the plugin itself, or one of the catalogue extensions.
  *
  * This is the generalisation of {@link addPluginToManifest}, which now delegates
- * here with `PACKAGE_ID`. Keeping ONE implementation matters because the
+ * here with `PLUGIN_PACKAGE_ID`. Keeping ONE implementation matters because the
  * scoped-registry rules (registry name, URL, and the `REQUIRED_SCOPES` pair
  * `com.ivanmurzak` / `extensions.unity`) must be identical for the plugin and for
  * every extension — the extensions live under the `com.ivanmurzak` scope, so an
@@ -303,13 +430,13 @@ export function removePluginFromManifest(
   const rawJson = fs.readFileSync(manifestPath, 'utf-8');
   const manifest: Manifest = JSON.parse(rawJson);
 
-  if (!manifest.dependencies || !(PACKAGE_ID in manifest.dependencies)) {
+  if (!manifest.dependencies || !(PLUGIN_PACKAGE_ID in manifest.dependencies)) {
     logger.info('Unity-MCP plugin is not installed. Nothing to remove.');
     return { removed: false, manifestPath };
   }
 
-  delete manifest.dependencies[PACKAGE_ID];
+  delete manifest.dependencies[PLUGIN_PACKAGE_ID];
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-  logger.success(`Removed ${PACKAGE_ID} from ${manifestPath}`);
+  logger.success(`Removed ${PLUGIN_PACKAGE_ID} from ${manifestPath}`);
   return { removed: true, manifestPath };
 }

@@ -142,6 +142,10 @@ jobs:
         run: |
           python commands/extensions.py validate
           python -m unittest discover -s commands/tests -v
+      # A published component version is immutable and its assemblies are gated on one NuGet gate generation:
+      # changed files need a new version, and its core floor must be a core that sets that generation.
+      - name: Check extensions against their published versions
+        run: python commands/extensions.py check-published
       - name: Test the docs-only gate
         run: node --test .github/scripts/docs-only.test.mjs
 
@@ -166,13 +170,14 @@ jobs:
           dotnet-version: "8.0.x"
 
       # --- chain feed (chain_feed.py §C4): a no-op on an ordinary PR run ---------------------------------------
-      - name: Setup .NET 9 (chain feed)
+      - name: Setup .NET (chain feed)
         if: ${{ inputs.lock != '' || contains(join(github.event.pull_request.labels.*.name, ' '), 'train/') }}
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
             8.0.x
             9.0.x
+            10.0.x
 
       # Chain interpreter (chain_feed.py print-fragment): resolved ONCE per job to an ABSOLUTE,
       # space-free sys.executable and invoked through ${{ env.CHAIN_PY }}, never a bare name.
@@ -292,6 +297,32 @@ jobs:
       lock_hash8: ${{ inputs.lock_hash8 }}
     secrets: inherit
 
+  test-unity-6000-7-0f1-editmode:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/6000.7.0f1"
+      unityVersion: "6000.7.0f1"
+      testMode: "editmode"
+      gameCiImageVersion: "4" # game-ci publishes 6000.7 editors as images v4 only
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
+  test-unity-7000-0-0a11-editmode:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/7000.0.0a11"
+      unityVersion: "7000.0.0a11"
+      testMode: "editmode"
+      gameCiImage: false
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
   # --- PLAY MODE (preserve the original extension matrix) ---
 
   test-unity-2022-3-62f3-playmode:
@@ -342,6 +373,32 @@ jobs:
       lock_hash8: ${{ inputs.lock_hash8 }}
     secrets: inherit
 
+  test-unity-6000-7-0f1-playmode:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/6000.7.0f1"
+      unityVersion: "6000.7.0f1"
+      testMode: "playmode"
+      gameCiImageVersion: "4" # game-ci publishes 6000.7 editors as images v4 only
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
+  test-unity-7000-0-0a11-playmode:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/7000.0.0a11"
+      unityVersion: "7000.0.0a11"
+      testMode: "playmode"
+      gameCiImage: false
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
   # --- STANDALONE ---
 
   test-unity-2022-3-62f3-standalone:
@@ -388,6 +445,32 @@ jobs:
       projectPath: "./Unity-Tests/6000.6.7f1"
       unityVersion: "6000.6.7f1"
       testMode: "standalone"
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
+  test-unity-6000-7-0f1-standalone:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/6000.7.0f1"
+      unityVersion: "6000.7.0f1"
+      testMode: "standalone"
+      gameCiImageVersion: "4" # game-ci publishes 6000.7 editors as images v4 only
+      lock: ${{ inputs.lock }}
+      lock_hash8: ${{ inputs.lock_hash8 }}
+    secrets: inherit
+
+  test-unity-7000-0-0a11-standalone:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    uses: ./.github/workflows/test_unity_plugin.yml
+    with:
+      projectPath: "./Unity-Tests/7000.0.0a11"
+      unityVersion: "7000.0.0a11"
+      testMode: "standalone"
+      gameCiImage: false
       lock: ${{ inputs.lock }}
       lock_hash8: ${{ inputs.lock_hash8 }}
     secrets: inherit

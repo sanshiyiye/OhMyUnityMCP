@@ -8,9 +8,19 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = 'com.ivanmurzak.unity.mcp'
+CORE_PACKAGE = 'Unity-MCP-Plugin/Packages/' + CORE
+NUGET_CONFIG = CORE_PACKAGE + '/Editor/DependencyResolver/NuGetConfig.cs'
+GENERATION_RE = r'public const string DependencyGenerationDefine = DependencyGenerationDefinePrefix \+ "(\d+)";'
+VERSION_RE = r'\d+\.\d+\.\d+'
+READY_DEFINE = 'UNITY_MCP_READY'
+RUNTIME_DEFINE = 'UNITY_MCP_RUNTIME'
+# Set by Unity for an extension assembly only while the installed core is the release the extension is
+# published for (an asmdef `versionDefines` entry on the core package).
+CORE_MATCH_DEFINE = 'UNITY_MCP_CORE_MATCH'
 
 
 def read(path):
@@ -18,7 +28,15 @@ def read(path):
 
 
 def write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    # In the style the file already has (newline, indent, final newline): /extensions/** is `-text` in
+    # .gitattributes, so its bytes are committed as written and a host-dependent newline would rewrite every
+    # line of a CRLF file on Linux.
+    path = Path(path)
+    before = path.read_bytes() if path.is_file() else b''
+    newline = '\r\n' if b'\r\n' in before else '\n'
+    indent = re.search(rb'\n( +)"', before)
+    text = json.dumps(value, indent=len(indent[1]) if indent else 2) + ('\n' if before.endswith(b'\n') or not before else '')
+    path.write_bytes(text.replace('\n', newline).encode('utf-8'))
 
 
 def dependency_floor(prior, version):
@@ -76,6 +94,13 @@ def validate(root=ROOT):
     for row in rows:
         package = root / row['package']
         dependencies = read(package / 'package.json')['dependencies']
+        if not re.fullmatch(VERSION_RE, dependencies[CORE]):
+            raise ValueError(f'{row["name"]}: core dependency {dependencies[CORE]} must be one core version: a component '
+                             'works with exactly one core release')
+        loose = [path.name for path, _ in unpaired(package, dependencies[CORE])]
+        if loose:
+            raise ValueError(f'{row["name"]}: {", ".join(loose)} must compile only with core {dependencies[CORE]}, the '
+                             f'floor of its package ({CORE_MATCH_DEFINE}): run `python commands/extensions.py settle`')
         for path in package.rglob('*.asmdef'):
             for reference in read(path).get('references', []):
                 owner = owners.get(reference)
@@ -91,9 +116,12 @@ def validate(root=ROOT):
             if name.startswith('Tests/') and name.endswith(('.cs', '.asmdef')):
                 source = (package / name).read_bytes()
                 if name.endswith('.asmdef'):
-                    # Keep migration provenance immutable. Only the new opt-out constraint is permitted;
-                    # removing its exact added bytes must recover the original test assembly definition.
-                    source = re.sub(rb',\r?\n[ \t]*"!UNITY_MCP_EXCLUDE_FROM_COMPILATION"', b'', source)
+                    # Keep migration provenance immutable. Only the opt-out constraint and the player opt-in
+                    # constraint are permitted, and the retired ReflectorNet.dll reference replaced where it stood;
+                    # undoing exactly that must recover the original test assembly definition.
+                    source = re.sub(rb',\r?\n[ \t]*"(?:!UNITY_MCP_EXCLUDE_FROM_COMPILATION|UNITY_EDITOR \|\| UNITY_MCP_RUNTIME)"',
+                                    b'', source)
+                    source = source.replace(b'"McpPlugin.Rql.dll"', b'"ReflectorNet.dll"')
                 if hashlib.sha256(source).hexdigest() != digest:
                     raise ValueError(f'Original extension test changed: {package / name}')
         installer = read(package.parents[1] / 'migration-source.json').get('installerFiles', {})
@@ -162,14 +190,16 @@ def bump(name, version, root=ROOT):
         installer[0].write_bytes(source)
         readme = module / 'README.md'
         if readme.is_file():
-            text = readme.read_text(encoding='utf-8')
-            text = text.replace(row['packageId'] + '%2F' + previous, row['packageId'] + '%2F' + version)
-            readme.write_text(text, encoding='utf-8')
+            # As bytes: every other byte of the file, newlines included, stays as it is.
+            readme.write_bytes(readme.read_bytes().replace(f'{row["packageId"]}%2F{previous}'.encode(),
+                                                           f'{row["packageId"]}%2F{version}'.encode()))
         print(f'{row["name"]}: {previous} -> {version}')
 
 
-def prepare(project: Path, root=ROOT):
-    """Wire all modules into one *version-specific* project; no shared Library directory."""
+def prepare(project: Path, root=ROOT, players_without_mcp=False):
+    """Wire all modules into one *version-specific* project; no shared Library directory.
+    Its players include Unity-MCP, whose player tests need it; `players_without_mcp` leaves the opt-in off, as in a
+    consumer project by default. Such a player holds only the tests of tests/player-build."""
     rows = validate(root)
     manifest_path = project / 'Packages/manifest.json'
     manifest = read(manifest_path)
@@ -219,8 +249,7 @@ def prepare(project: Path, root=ROOT):
     block = match.group(1)
     standalone = re.search(r'(?m)^    Standalone: *(.*)$', block)
     defines = set(filter(None, standalone.group(1).split(';'))) if standalone else set()
-    config = (root / 'Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Editor/DependencyResolver/NuGetConfig.cs').read_text()
-    generation = re.search(r'public const string DependencyGenerationDefine = DependencyGenerationDefinePrefix \+ "(\d+)";', config)
+    generation = gate_generation((root / NUGET_CONFIG).read_text(encoding='utf-8'))
     if not generation:
         raise ValueError('Cannot read current NuGet assembly gate')
     dll_root = project / 'Assets/Plugins/NuGet'
@@ -230,13 +259,17 @@ def prepare(project: Path, root=ROOT):
             if not (dll_root / dll).is_file():
                 raise ValueError(f'Test project is missing bundled dependency: {dll}')
     defines = {value for value in defines if not value.startswith('UNITY_MCP_DEPS_')}
-    defines.update(('IVAN_MURZAK_INSTALLER_PROJECT', 'UNITY_MCP_READY', 'UNITY_MCP_DEPS_' + generation.group(1)))
+    defines.update(('IVAN_MURZAK_INSTALLER_PROJECT', READY_DEFINE, 'UNITY_MCP_DEPS_' + generation))
+    defines.discard(RUNTIME_DEFINE)
+    if not players_without_mcp:
+        defines.add(RUNTIME_DEFINE)
     value = '    Standalone: ' + ';'.join(sorted(defines))
     block = re.sub(r'(?m)^    Standalone:.*$', value, block) if standalone else block + value + '\n'
     text = text[:match.start(1)] + block + text[match.end(1):]
     text = re.sub(r'(?m)^  activeInputHandler: \d+$', '  activeInputHandler: 2', text)
     settings.write_text(text, encoding='utf-8')
     shutil.copytree(root / 'tests/extensions/Editor', project / 'Assets/ExtensionIsolation', dirs_exist_ok=True)
+    shutil.copytree(root / 'tests/player-build/Runtime', project / 'Assets/PlayerBuild', dirs_exist_ok=True)
     print(f'{project.name}: prepared {len(rows)} extension packages and their installer tests')
 
 
@@ -261,40 +294,226 @@ def collect_metas(project, root=ROOT):
     print(f'Collected {count} Unity-generated installer metadata files; existing GUIDs untouched')
 
 
+def gate_generation(config):
+    """The NuGet gate generation a core's NuGetConfig.cs declares (None: that core has no generation gate)."""
+    match = re.search(GENERATION_RE, config)
+    return match[1] if match else None
+
+
+def next_version(version, policy='patch'):
+    major, minor, patch = map(int, version.split('.'))
+    return f'{major}.{minor + 1}.0' if policy == 'minor' else f'{major}.{minor}.{patch + 1}'
+
+
+def gated_asmdefs(package):
+    """The assembly definitions of a component that consumers compile and that need the core (all but its
+    tests), each as (path, content)."""
+    found = ((path, read(path)) for path in sorted(package.rglob('*.asmdef')) if 'Tests' not in path.relative_to(package).parts)
+    return [(path, asmdef) for path, asmdef in found if READY_DEFINE in asmdef.get('defineConstraints', [])]
+
+
+def paired_with(asmdef, core_version):
+    """The assembly definition constrained to core `core_version` exactly. The gate defines live in the
+    consumer's ProjectSettings and outlive a core update: until the new core's resolver has run they still
+    satisfy an extension built for the previous core, which Unity then compiles while the core itself is
+    skipped (CS0103, Safe Mode). The core package's version is static data Unity reads before it compiles."""
+    asmdef = dict(asmdef)
+    match = {'name': CORE, 'expression': f'[{core_version}]', 'define': CORE_MATCH_DEFINE}
+    asmdef['versionDefines'] = [e for e in asmdef.get('versionDefines', []) if e.get('define') != CORE_MATCH_DEFINE] + [match]
+    asmdef['defineConstraints'] = [c for c in asmdef.get('defineConstraints', []) if c != CORE_MATCH_DEFINE] + [CORE_MATCH_DEFINE]
+    return asmdef
+
+
+def is_paired(asmdef, core_version):
+    """Is the assembly constrained to core `core_version` exactly? Whatever else it lists, in any order."""
+    matches = [entry for entry in asmdef.get('versionDefines', []) if entry.get('define') == CORE_MATCH_DEFINE]
+    return (matches == [{'name': CORE, 'expression': f'[{core_version}]', 'define': CORE_MATCH_DEFINE}]
+            and asmdef.get('defineConstraints', []).count(CORE_MATCH_DEFINE) == 1)
+
+
+def unpaired(package, core_version):
+    """The component's assembly definitions not constrained to core `core_version`, each as (path, constrained content)."""
+    return [(path, paired_with(asmdef, core_version)) for path, asmdef in gated_asmdefs(package) if not is_paired(asmdef, core_version)]
+
+
+def set_core_floor(row, core_version, root=ROOT):
+    """Make core `core_version` the one release the component works with: its dependency and its assemblies."""
+    package = root / row['package']
+    info = read(package / 'package.json')
+    info['dependencies'][CORE] = core_version
+    write(package / 'package.json', info)
+    for path, paired in unpaired(package, core_version):
+        write(path, paired)
+
+
 def sync_core(core_version, only='all', policy='patch', dry_run=False, root=ROOT):
-    if not re.fullmatch(r'\d+\.\d+\.\d+', core_version):
+    if not re.fullmatch(VERSION_RE, core_version):
         raise ValueError('Expected a stable core dependency version')
     selector = only.removeprefix('Unity-AI-')
     rows = [row for row in inventory(root) if selector in ('all', row['name'], row['packageId'])]
     if not rows:
         raise ValueError('Unknown extension selection: ' + only)
     for row in rows:
-        path = root / row['package'] / 'package.json'
-        package = read(path)
+        package = read(root / row['package'] / 'package.json')
         previous = package['dependencies'][CORE]
         if previous == core_version or dependency_floor(previous, core_version) != core_version:
             print(row['name'] + ': core floor already current/newer; unchanged')
             continue
-        major, minor, patch = map(int, package['version'].split('.'))
-        version = f'{major}.{minor + 1}.0' if policy == 'minor' else f'{major}.{minor}.{patch + 1}'
+        version = next_version(package['version'], policy)
         print(f'{row["name"]}: core {previous} -> {core_version}; component -> {version}')
         if not dry_run:
-            package['dependencies'][CORE] = core_version
-            write(path, package)
+            set_core_floor(row, core_version, root)
             bump(row['name'], version, root)
+
+
+def git(root, *args, stdin=None):
+    result = subprocess.run(['git', *args], cwd=root, text=True, encoding='utf-8', input=stdin,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.returncode:
+        raise ValueError(f'git {args[0]} failed: {result.stderr.strip()[:300]}')
+    return result.stdout
+
+
+class Published:
+    """What the remote has released, read from its tags: a core release is `<version>`, a component
+    release `<packageId>/<version>`. A remote that cannot be read fails; it is never "unpublished"."""
+
+    def __init__(self, root=ROOT, remote='origin', only=None):
+        """`only`: the component names to read (default all)."""
+        self.root = root
+        self.rows = [row for row in inventory(root) if only is None or row['name'] in only]
+        self.core_version = read(root / CORE_PACKAGE / 'package.json')['version']
+        self.generation = gate_generation((root / NUGET_CONFIG).read_text(encoding='utf-8'))
+        if not self.generation:
+            raise ValueError('Cannot read current NuGet assembly gate')
+        for row in self.rows:
+            package = read(root / row['package'] / 'package.json')
+            row['version'], row['floor'] = package['version'], package['dependencies'][CORE]
+            row['tag'] = row['tagPrefix'] + row['version']
+        tags = {self.core_version, *(row['tag'] for row in self.rows)}
+        listed = git(root, 'ls-remote', '--tags', remote, *sorted('refs/tags/' + tag for tag in tags))
+        self.shas = {ref.removeprefix('refs/tags/'): sha for sha, ref in map(str.split, listed.splitlines())}
+        # A CI checkout is shallow and has no tags: fetch the releases it lacks (a full clone stays full).
+        tags = sorted(self.shas)
+        present = git(root, 'cat-file', '--batch-check', stdin=''.join(self.shas[tag] + '^{tree}\n' for tag in tags))
+        absent = [tag for tag, line in zip(tags, present.splitlines()) if line.endswith(' missing')]
+        if absent:
+            shallow = git(root, 'rev-parse', '--is-shallow-repository').strip() == 'true'
+            git(root, 'fetch', '--no-tags', *(['--depth', '1'] if shallow else []), remote,
+                *('refs/tags/' + tag for tag in absent))
+
+    def changed(self, row):
+        """Files of this component's published version that differ here (none: unpublished or unchanged)."""
+        if row['tag'] not in self.shas:
+            return []
+        paths = (row['package'], f'extensions/{row["name"]}/Installer/Assets')
+        # `git diff` leaves out a new file until it is added to the index: list those too.
+        tracked = git(self.root, 'diff', '--name-only', self.shas[row['tag']], '--', *paths).splitlines()
+        untracked = git(self.root, 'ls-files', '--others', '--exclude-standard', '--', *paths).splitlines()
+        return sorted({*tracked, *untracked})
+
+    def gate_moved_since_release(self):
+        """The gate moved after this tree's core version was released: no core release ships the generation
+        the component assemblies here require, and on the released core Unity skips them without an error.
+        An unreleased core version ships it with its release."""
+        sha = self.shas.get(self.core_version)
+        if sha is None:
+            return False
+        # A core older than the resolver has no NuGetConfig.cs, hence no generation.
+        exists = git(self.root, 'ls-tree', '--name-only', sha, '--', NUGET_CONFIG).strip()
+        return (gate_generation(git(self.root, 'show', f'{sha}:{NUGET_CONFIG}')) if exists else None) != self.generation
+
+
+def check_published(root=ROOT, strict=False, only=None, remote='origin'):
+    """Problems that leave a component (all, or the `only` names) stale or unusable for its consumers.
+    `strict` (before a publication): every core floor must be a released core that sets this gate generation."""
+    state = Published(root, remote, only)
+    moved = state.gate_moved_since_release()
+    problems = []
+    for row in state.rows:
+        changed = state.changed(row)
+        if changed:
+            problems.append(f'{row["name"]} {row["version"]} is published, but {len(changed)} of its files changed '
+                            f'since (e.g. {changed[0]}): the change reaches nobody until the version moves')
+        if row['floor'] != state.core_version:
+            problems.append(f'{row["name"]}: core floor {row["floor"]} is not core {state.core_version} of this tree: '
+                            'a component compiles only with the core release it is published for')
+        elif strict and row['floor'] not in state.shas:
+            problems.append(f'{row["name"]}: core floor {row["floor"]} is not a released core version')
+        # Only before a publication: until the next core release no version can replace it.
+        elif strict and moved:
+            problems.append(f'{row["name"]}: core floor {row["floor"]} does not set UNITY_MCP_DEPS_{state.generation}, '
+                            'which its assemblies require: on that core Unity skips them without an error')
+    if moved and not strict and not problems:
+        print(f'Note: the NuGet gate moved to UNITY_MCP_DEPS_{state.generation} after core {state.core_version}. '
+              'The next core release must run `extensions.py settle --core-version <it>` (the release train does)')
+    return problems
+
+
+def settle(core_version=None, root=ROOT, dry_run=False, remote='origin'):
+    """Make every component publishable again. A component works with exactly one core release: every core
+    floor moves to `core_version` (the core of this tree), the assemblies are constrained to their floor, and
+    a published version whose files changed gets a patch bump."""
+    if core_version and not re.fullmatch(VERSION_RE, core_version):
+        raise ValueError('Expected a stable core dependency version')
+    state = Published(root, remote)
+    if core_version and core_version != state.core_version:
+        raise ValueError(f'Core {core_version} is not the core of this tree ({state.core_version}): the components '
+                         'are tested and published with the core they sit beside')
+    if core_version and state.gate_moved_since_release():
+        raise ValueError(f'Core {core_version} is released and does not ship UNITY_MCP_DEPS_{state.generation}: '
+                         'the next core release does (bump the core version first)')
+    for row in state.rows:
+        floor = core_version or row['floor']
+        refloor = floor != row['floor']
+        # A floor that is no core version (a hand edit) is reported by check-published, not rewritten here.
+        repair = refloor or (re.fullmatch(VERSION_RE, floor) and unpaired(root / row['package'], floor))
+        bumped = row['tag'] in state.shas and (repair or state.changed(row))
+        if refloor:
+            print(f'{row["name"]}: core floor {row["floor"]} -> {core_version}')
+            if row['tag'] not in state.shas:
+                # Its version number moves on with it: nothing can be published for the previous core any more.
+                print(f'Note: {row["name"]} {row["version"]} was never published for core {row["floor"]}: that core keeps '
+                      'the component versions published for it before')
+        elif repair:
+            print(f'{row["name"]}: assemblies constrained to core {floor}')
+        if repair and not dry_run:
+            set_core_floor(row, floor, root)
+        if bumped:
+            version = next_version(row['version'])
+            if dry_run:
+                print(f'{row["name"]}: {row["version"]} -> {version}')
+            else:
+                bump(row['name'], version, root)
+    waiting = [row['name'] for row in state.rows if not core_version and row['floor'] != state.core_version]
+    if waiting:
+        print(f'Note: core floors left as they are ({", ".join(waiting)}): pass --core-version {state.core_version}')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['validate', 'prepare', 'prepare-all', 'list', 'bump', 'collect-metas', 'sync-core'])
+    parser.add_argument('command', choices=['validate', 'prepare', 'prepare-all', 'list', 'bump', 'collect-metas', 'sync-core',
+                                            'check-published', 'settle'])
     parser.add_argument('--project', type=Path)
     parser.add_argument('--only', default='all')
     parser.add_argument('--version')
     parser.add_argument('--core-version')
     parser.add_argument('--bump-policy', choices=['patch', 'minor'], default='patch')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--players-without-mcp', action='store_true',
+                        help='prepare: leave UNITY_MCP_RUNTIME undefined, so player builds exclude Unity-MCP')
     args = parser.parse_args()
-    if args.command == 'sync-core':
+    if args.command in ('check-published', 'settle') and args.only != 'all':
+        parser.error(args.command + ' covers every extension; it takes no --only')
+    if args.command == 'check-published':
+        problems = check_published()
+        if problems:
+            raise SystemExit('\n'.join(['FAIL: ' + problem for problem in problems] + [
+                'Fix: python commands/extensions.py settle [--core-version <the core version of this tree>]']))
+        print('Published extension versions match this tree; each is paired with the core of this tree')
+    elif args.command == 'settle':
+        settle(args.core_version, dry_run=args.dry_run)
+    elif args.command == 'sync-core':
         if not args.core_version:
             parser.error('sync-core requires --core-version')
         sync_core(args.core_version, args.only, args.bump_policy, args.dry_run)
@@ -310,7 +529,10 @@ def main():
     elif args.command in ('prepare', 'collect-metas'):
         if not args.project:
             parser.error(args.command + ' requires --project')
-        (prepare if args.command == 'prepare' else collect_metas)(args.project.resolve())
+        if args.command == 'prepare':
+            prepare(args.project.resolve(), players_without_mcp=args.players_without_mcp)
+        else:
+            collect_metas(args.project.resolve())
     elif args.command == 'validate':
         print(f'Validated {len(validate())} independent extension packages')
     else:

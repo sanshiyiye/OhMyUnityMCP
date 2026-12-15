@@ -13,7 +13,7 @@
 [![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&labelColor=333A41)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE)
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
-  <b>[English](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/Development.md) | [日本語](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/Development.ja.md) | [中文](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/Development.zh-CN.md)</b>
+  [English](Development.md) | [中文](Development.zh-CN.md) | [日本語](Development.ja.md) | <b>Español</b> | [فارسی](Development.fa.md) | [हिन्दी](Development.hi.md) | [العربية](Development.ar.md)
 
 </div>
 
@@ -239,11 +239,10 @@ El componente Runtime proporciona la infraestructura principal compartida entre 
    - Ejecución basada en cola en el bucle Update de Unity
    - Fundamental para la ejecución segura de operaciones MCP
 
-3. **Serialización de tipos Unity** ([ReflectionConverters/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Runtime/ReflectionConverters/), [JsonConverters/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Runtime/JsonConverters/))
-   - Serialización JSON personalizada para tipos de Unity (GameObject, Component, Transform, Vector3, Quaternion, etc.)
-   - Convierte objetos de Unity a formato de referencia (`GameObjectRef`, `ComponentRef`) con seguimiento de instanceID
-   - Se integra con ReflectorNet para la introspección de objetos y la serialización de componentes
-   - Proporciona esquemas JSON para las definiciones de tipos del protocolo MCP
+3. **Valores de las herramientas: RQL** ([Runtime/Rql/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Runtime/Rql/), [Editor/Scripts/Rql/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Editor/Scripts/Rql/))
+   - Los esquemas, argumentos y resultados de las herramientas son valores RQL (`RqlToolBinding`), en el Editor y en las builds del juego
+   - Los adaptadores de tipos de Unity (GameObject, Component, Transform, Vector3, Color, Scene, etc.) se comparten entre el Editor y el reproductor; el Editor añade los miembros de Undo, prefabs y assets
+   - McpPlugin invoca los métodos de las herramientas; `UnityRqlHost` le describe Unity a su capa RQL (McpPlugin.Rql)
 
 4. **Registro y diagnósticos** ([Logger/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Runtime/Logger/), [Unity/Logs/](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/Runtime/Unity/Logs/))
    - Conecta Microsoft.Extensions.Logging con la consola de Unity con niveles codificados por color
@@ -291,7 +290,7 @@ public static class Prompt_ScriptingCode
 {
     [AiPrompt(Name = "add-event-system", Role = Role.User)]
     [Description("Implement UnityEvent-based communication system between GameObjects.")]
-    public string AddEventSystem()
+    public static string AddEventSystem()
     {
         return "Create event system using UnityEvents, UnityActions, or custom event delegates for decoupled communication between game systems and components.";
     }
@@ -484,7 +483,7 @@ Provide position, rotation, and scale to minimize subsequent operations.")]
 
 # Ejecutar pruebas
 
-Las pruebas cubren tres modos en cuatro versiones de Unity (2022.3, 6000.0, 6000.3, 6000.6) y dos sistemas operativos (Windows, Ubuntu) — 24 combinaciones en total.
+Las pruebas cubren tres modos en cinco versiones de Unity (2022.3, 6000.0, 6000.3, 6000.6, 6000.7) y dos sistemas operativos (Windows, Ubuntu) — 30 combinaciones en total.
 
 ## Ejecución local
 
@@ -572,7 +571,7 @@ gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                  
 1. **Verificación de versión** - Extrae la versión de [package.json](../../Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json). Una ejecución real falla si no es sobre `main` o si el tag de release ya existe; un dry run avisa y continúa
 2. **Compilación del Installer de Unity** - Prueba y exporta el instalador del paquete Unity (`AI-Game-Dev-Installer.unitypackage`)
 4. **Pruebas del Plugin de Unity** - Ejecuta pruebas completas en:
-   - 4 versiones de Unity: `2022.3.62f3`, `6000.0.85f1`, `6000.3.27f1`, `6000.6.7f1`
+   - 6 versiones de Unity: `2022.3.62f3`, `6000.0.85f1`, `6000.3.27f1`, `6000.6.7f1`, `6000.7.0f1`, `7000.0.0a11`
    - 3 modos de prueba: `editmode`, `playmode`, `standalone`
    - 2 sistemas operativos: `windows-latest`, `ubuntu-latest`
    - Total: **18 combinaciones en la matriz de pruebas**

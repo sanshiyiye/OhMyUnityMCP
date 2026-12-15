@@ -76,6 +76,7 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Tests.Rql.Adapters
         public void UnknownPropertiesAreRejected() =>
             AssertFails(M(Mat + " | set properties[\"_NoSuchProperty\"] = 1"), "invalid-value", "no entry");
 
+#if UNITY_2022_3_OR_NEWER
         // A Material Variant: parent is writable, isVariant reports it; null makes it a plain material again.
         [Test]
         public void ParentMakesAMaterialVariant()
@@ -106,6 +107,15 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Tests.Rql.Adapters
             }
             finally { Object.DestroyImmediate(child); }
         }
+#else
+        [Test]
+        public void MaterialVariantMembersAreUnavailable()
+        {
+            var schema = Schema("Material");
+            StringAssert.DoesNotContain("isVariant", schema);
+            StringAssert.DoesNotContain("parent", schema);
+        }
+#endif
 
         private static string RefOf(Object o) => com.IvanMurzak.Unity.MCP.Editor.Rql.RqlUnity.Engine.RefOf(o)!;
 
@@ -143,20 +153,21 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Tests.Rql.Adapters
         {
             var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene);
             Assert.IsFalse(scene.isDirty);
-            var builtIn = UnityEngine_Material_Adapter.BuiltinMaterial(UnityEngine_Material_Adapter.DefaultMaterialName);
+            var builtIn = UnityEngine_Material_EditorAdapter.BuiltinMaterial(UnityEngine_Material_EditorAdapter.DefaultMaterialName);
             Assert.IsNotNull(builtIn);
             Assert.IsFalse(scene.isDirty, "resolving the default material dirtied the scene");
             Assert.AreEqual(0, scene.rootCount);
             var probe = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            try { Assert.AreSame(probe.GetComponent<MeshRenderer>().sharedMaterial, builtIn, "not the material a new primitive gets"); }
+            // AreEqual, not AreSame: a material asset of a render pipeline can be reloaded behind another wrapper.
+            try { Assert.AreEqual(probe.GetComponent<MeshRenderer>().sharedMaterial, builtIn, "not the material a new primitive gets"); }
             finally { Object.DestroyImmediate(probe); }
         }
 
         [Test]
         public void EveryListedBuiltInMaterialExists()
         {
-            foreach (var name in UnityEngine_Material_Adapter.Builtins)
-                Assert.IsNotNull(UnityEngine_Material_Adapter.BuiltinMaterial(name), name);
+            foreach (var name in UnityEngine_Material_EditorAdapter.Builtins)
+                Assert.IsNotNull(UnityEngine_Material_EditorAdapter.BuiltinMaterial(name), name);
         }
 
         // color / mainTexture: the shader's main color and texture, the properties Material.color / mainTexture use.
@@ -223,7 +234,7 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Tests.Rql.Adapters
 
         [Test]
         public void ALegacyNameThatIsTheMainPropertyIsWrittenOnce() =>
-            Assert.IsNull(UnityEngine_Material_Adapter.LegacyAliasOf(_mat, "_Color"), "Standard renders _Color itself");
+            Assert.IsNull(Runtime.Rql.Adapters.UnityEngine_Material_Adapter.LegacyAliasOf(_mat, "_Color"), "Standard renders _Color itself");
 
         // Each case: a shader source, then a check on the material made with it.
         private void WithShader(string source, System.Action check)

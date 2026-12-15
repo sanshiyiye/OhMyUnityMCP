@@ -124,8 +124,11 @@ export async function runToolAction(
   toolName: string,
   positionalPath: string | undefined,
   options: RunToolCliOptions,
-  /** After a successful call printed its answer: when the call went out, and whether the editor runs on this machine. */
-  onSuccess?: (call: { calledAt: number; local: boolean }) => void,
+  /**
+   * After a call the tool answered printed that answer (success or the tool's own error; the CLI then exits): when the
+   * call went out, whether the editor runs on this machine, and whether the tool succeeded.
+   */
+  onAnswered?: (call: { calledAt: number; local: boolean; ok: boolean }) => void,
 ): Promise<void> {
   const format = parseFormat(options.format);
   // Explicitly typed: `out.fail` returns `never`, which narrows only through a declared type.
@@ -217,8 +220,8 @@ export async function runToolAction(
       if (response.ok) console.log(response.text);
       else ui.error(withRqlHint(toolName, `${toolName} reported an error: ${response.text}`));
     }
+    onAnswered?.({ calledAt, local: isLoopbackUrl(baseUrl), ok: response.ok });
     if (!response.ok) process.exit(ExitCode.CommandFailed);
-    onSuccess?.({ calledAt, local: isLoopbackUrl(baseUrl) });
     return;
   }
 
@@ -268,6 +271,11 @@ export function handleFailure(failure: RunToolFailure, ctx: FailureContext): nev
   process.exit(exitCode);
 }
 
+/** Where the one-tool-per-action ids of versions before 1.0.0 (`gameobject-find`, `scene-open`, ...) went. */
+const REMOVED_TOOLS_HINT = 'Tools of versions before 1.0.0 (gameobject-*, scene-*, assets-*, ...) were replaced by RQL: '
+  + 'rql-query reads, rql-mutate changes, rql-schema describes (old id to RQL: '
+  + 'https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md#-tools-removed-in-100-and-their-rql-equivalents).';
+
 /** What to do next after a failed call, when there is a clear next step. */
 export function failureHint(failure: RunToolFailure, toolName: string): string | undefined {
   const rqlHint = failure.reason === 'http-error' ? rqlErrorHint(toolName, serverError(failure.data) ?? '') : undefined;
@@ -275,7 +283,7 @@ export function failureHint(failure: RunToolFailure, toolName: string): string |
   if (failure.reason !== 'http-error') return undefined;
   // The hint follows the shared classification: an unknown tool, or arguments the server rejected.
   const { code } = classifyToolFailure(failure);
-  if (code === 'NOT_FOUND') return `No tool named "${toolName}". List the available tools with: unity-mcp-cli tools`;
+  if (code === 'NOT_FOUND') return `No tool named "${toolName}". List the available tools with: unity-mcp-cli tools. ${REMOVED_TOOLS_HINT}`;
   if (code === 'USAGE') return `See the inputs of ${toolName} with: unity-mcp-cli tools ${toolName}`;
   return undefined;
 }

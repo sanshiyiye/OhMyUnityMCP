@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using com.IvanMurzak.Unity.MCP.Runtime.Rql;
 using com.IvanMurzak.Unity.MCP.Runtime.Utils;
 using Rql.Execution;
 using UnityEditor;
@@ -24,7 +25,7 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
 {
     /// <summary>
     /// The RQL engine over the live Editor state: engine factory, stable references, and the Editor integration for writes
-    /// (one Undo group per mutation, SetDirty / scene dirty after). Sources, functions and adapters come from modules
+    /// (one Undo group per mutation statement, SetDirty / scene dirty after). Sources, functions and adapters come from modules
     /// (<see cref="UnityCoreModule"/> plus any installed module). One engine per domain (static fields reset on domain
     /// reload). Every call must run on the main thread.
     /// </summary>
@@ -33,12 +34,15 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
         /// <summary>Most assets <c>unity.assets(...)</c> loads per call (loading assets is expensive).</summary>
         public const int MaxAssets = 200;
 
-        /// <summary>Targets one rql-mutate call may change without <c>max_targets</c>.</summary>
+        /// <summary>Targets one rql-mutate statement may change without <c>max_targets</c>.</summary>
         public const int DefaultMaxTargets = 200;
 
-        private static RqlEngine? _engine;
+        private static volatile RqlEngine? _engine;
 
         public static RqlEngine Engine => _engine ??= Create();
+
+        /// <summary>What the Editor's tool binding and JSON converter share.</summary>
+        public static UnityRqlHost Host { get; } = new UnityRqlHost(() => Engine, () => _engine, assetPaths: true);
 
         /// <summary>Drop the engine (tests, or after changing adapters).</summary>
         public static void Reset() => _engine = null;
@@ -64,16 +68,17 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
             engine.ResolveStableRef = ResolveStableRef;
 
             engine.Mutations.Enabled = true;
-            // One mutation is one Undo step, so the limit guards breadth only (RQL spec §8: editor hosts default to ~200).
+            // One mutation statement is one Undo step, so the limit guards breadth only (RQL spec §8: editor hosts default to ~200).
             engine.Mutations.MaxTargets = DefaultMaxTargets;
             engine.Mutations.LimitArgument = "max_targets";
             // Scene objects and most assets are engine objects (never built from a literal; data ScriptableObjects and Materials
             // are values, see their adapters): the refusal names Unity's ways to pass an existing one.
-            engine.Mutations.LiteralRefusalHint = Adapters.UnityEngine_Object_Adapter.RefusalHint;
+            engine.Mutations.LiteralRefusalHint = Adapters.UnityEngine_Object_EditorAdapter.RefusalHint;
             // Checks that span the targets of one set / call stage (two SaveAsPrefab to one path; a component removed with or
             // without the components that require it), before anything runs, dry runs included.
             engine.Mutations.ValidateBatch = ValidateBatch;
-            // One Undo group per mutation: recorded owners, created / destroyed objects and added components undo together.
+            // One Undo group per mutation statement (RQL runs these hooks once per ;-separated statement): recorded owners, created /
+            // destroyed objects and added components undo together.
             engine.Mutations.BeforeWrite = records =>
             {
                 Undo.IncrementCurrentGroup();
@@ -86,10 +91,10 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
             // later call threw. A set the engine rolled back never gets here, so it does not trigger Mutate's save.
             engine.Mutations.Committed = records =>
             {
+                CloseUndoGroup(); // first: the next statement's BeforeWrite opens its own group even if a line below throws
                 Destroying = null;
                 KeepLiterals(); // the objects literals built are referenced now
                 if (records.Any(ChangesProjectState)) _wrote = true; // Mutate saves only after writes that change project state
-                CloseUndoGroup();
                 var scenes = new HashSet<Scene>();
                 var owners = Owners(records, out var sceneSettings);
                 foreach (var o in owners)
@@ -106,9 +111,10 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
                 if (sceneSettings != null && active.IsValid() && scenes.Add(active) && !EditorApplication.isPlaying) EditorSceneManager.MarkSceneDirty(active);
             };
 
-            // Everything else — sources, adapters, exclusions — comes from modules: the core module in this package plus any
-            // module in an installed extension package or an optional-package assembly (e.g. Particle System). TypeCache
-            // already indexes them, so there is no assembly scan.
+            // Everything else — sources, adapters, exclusions — comes from modules: the value layer shared with players
+            // (Runtime.Rql.UnityRuntimeModule), the Editor core module in this package plus any module in an installed extension
+            // package or an optional-package assembly (e.g. Particle System). TypeCache already indexes them, so there is no
+            // assembly scan.
             var reports = engine.AddModules(TypeCache.GetTypesDerivedFrom<IRqlModule>());
             foreach (var failed in reports.Where(r => !r.Ok)) Debug.LogWarning($"[RQL] module skipped: {failed}");
             return engine;
@@ -212,29 +218,14 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
 
         // ------------------------------------------------------------ sources
 
-        public static List<Scene> Scenes() => SceneUtils.GetAllOpenedScenes().ToList();
+        public static List<Scene> Scenes() => RqlRuntime.Scenes();
 
         public static List<Object> SelectedObjects() => Selection.objects.Where(o => o != null).ToList();
 
-        public static List<GameObject> RootGameObjects()
-        {
-            var roots = new List<GameObject>();
-            foreach (var s in Scenes()) roots.AddRange(s.GetRootGameObjects());
-            return roots;
-        }
+        public static List<GameObject> RootGameObjects() => RqlRuntime.RootGameObjects();
 
         /// <summary>Every GameObject of the loaded scenes, depth-first, inactive ones included (one native call per root).</summary>
-        public static List<GameObject> AllGameObjects()
-        {
-            var all = new List<GameObject>();
-            var transforms = new List<Transform>();
-            foreach (var root in RootGameObjects())
-            {
-                root.GetComponentsInChildren(true, transforms);
-                foreach (var t in transforms) all.Add(t.gameObject);
-            }
-            return all;
-        }
+        public static List<GameObject> AllGameObjects() => RqlRuntime.AllGameObjects();
 
         // ------------------------------------------------------------ functions
 
@@ -303,33 +294,6 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Rql
             }
         }
 
-        /// <summary>
-        /// <c>unity.find("Player")</c> / <c>unity.find("Level/Pillar_1")</c>: the GameObject with that hierarchy path or that
-        /// unique name in the loaded scenes (inactive ones included); an error when there is none or several.
-        /// </summary>
-        public static object? FindGameObject(object?[] args)
-        {
-            if (args.Length != 1 || !(args[0] is string key) || key.Length == 0)
-                return new RqlError("type-mismatch", "unity.find(name) expects a GameObject name or hierarchy path such as \"Level/Pillar_1\"");
-            // A path match ends with the object's own name: build paths only for those candidates.
-            var candidates = AllGameObjects().Where(g => key.EndsWith(g.name, StringComparison.Ordinal)).ToList();
-            var byPath = candidates.Where(g => g.GetPath() == key).ToList();
-            var hits = byPath.Count > 0 ? byPath : candidates.Where(g => g.name == key).ToList();
-            if (hits.Count == 1) return hits[0];
-            return hits.Count == 0
-                ? new RqlError("not-found", $"no GameObject named '{key}' in the loaded scenes")
-                : new RqlError("ambiguous", $"{hits.Count} GameObjects are named '{key}': use one of them {Candidates(hits)}");
-        }
-
-        // The ambiguous hits as follow-up arguments: their hierarchy path where it is unique, else their ref.
-        private static string Candidates(List<GameObject> hits)
-        {
-            const int Shown = 5;
-            var paths = hits.Select(g => g.GetPath() ?? g.name).ToList();
-            var parts = hits.Take(Shown).Select((g, i) =>
-                paths.Count(p => p == paths[i]) == 1 ? $"unity.find(\"{paths[i]}\")" : $"ref(\"{Engine.RefOf(g)}\") ({paths[i]})");
-            return string.Join(", ", parts) + (hits.Count > Shown ? $" … (+{hits.Count - Shown})" : "");
-        }
 
         /// <summary><c>unity.asset("Assets/…/Red.mat")</c>: the main asset at a path; an error when there is none.</summary>
         public static object? LoadAsset(object?[] args)

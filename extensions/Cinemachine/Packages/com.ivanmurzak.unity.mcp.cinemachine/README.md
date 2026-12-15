@@ -33,7 +33,7 @@ AI-powered tools for the Unity [Cinemachine](https://docs.unity3d.com/Packages/c
 
 ## AI Cinemachine Tools
 
-14 tools, grouped by purpose:
+Tools, grouped by purpose:
 
 ### Camera lifecycle
 
@@ -59,7 +59,6 @@ AI-powered tools for the Unity [Cinemachine](https://docs.unity3d.com/Packages/c
 
 - `cinemachine-set-default-blend` - Set the Brain's default blend (style + time)
 - `cinemachine-get` - Generic read: serialize any Cinemachine component on a GameObject
-- `cinemachine-modify` - Generic write: apply a `SerializedMember` diff to any Cinemachine component via ReflectorNet (escape hatch for fields not covered by the dedicated tools)
 
 ## Installation
 

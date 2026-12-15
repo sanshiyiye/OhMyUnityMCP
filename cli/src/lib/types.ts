@@ -63,6 +63,15 @@ export type ProgressEvent =
     }
   // openProject `headless`: editor-session progress ("Starting the editor (headless)...").
   | { phase: 'session-status'; message: string }
+  // installUnityEditor phases, in order (`already-installed` ends the run early).
+  | { phase: 'hub-located'; message: string; hubPath: string }
+  | { phase: 'already-installed'; message: string; version: string; editorPath: string }
+  | { phase: 'resolving-changeset'; message: string; version: string }
+  /** Emitted each time the Hub reports a new download percentage (0–100). */
+  | { phase: 'downloading'; message: string; version: string; percent: number }
+  | { phase: 'validating'; message: string; version: string }
+  | { phase: 'installing'; message: string; version: string }
+  | { phase: 'installed'; message: string; version: string; editorPath: string }
   | { phase: 'done'; message: string };
 
 export type ProgressCallback = (event: ProgressEvent) => void;
@@ -161,10 +170,12 @@ export interface InstallExtensionOptions {
    */
   extensionId: string;
   /**
-   * Version to install. When omitted, OpenUPM's `dist-tags.latest` is resolved
-   * live at install time — which is the normal path, because every catalogue
-   * entry is unpinned (`version: null`). Supplying a value also permits a
-   * downgrade, mirroring `installPlugin`'s explicit-version semantics.
+   * Version to install. When omitted, the version OpenUPM publishes for the
+   * plugin release in the project's manifest is resolved live at install time
+   * (an extension works with exactly one plugin release; without a plugin
+   * release there, `dist-tags.latest`) — which is the normal path, because every
+   * catalogue entry is unpinned (`version: null`). Supplying a value also permits
+   * a downgrade, mirroring `installPlugin`'s explicit-version semantics.
    */
   version?: string;
   /**
@@ -693,7 +704,7 @@ export interface CreateProjectOptions {
    * hold no match. Defaults to invoking the Unity Hub CLI
    * (`--headless editors --installed`).
    */
-  listEditorsImpl?: (hubPath: string) => CreateProjectEditorInfo[];
+  listEditorsImpl?: (hubPath: string) => CreateProjectEditorInfo[] | Promise<CreateProjectEditorInfo[]>;
   /**
    * Test injection — resolve an editor install path to its executable.
    * Defaults to the cross-platform executable resolution plus an

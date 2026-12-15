@@ -54,7 +54,8 @@ namespace com.IvanMurzak.Unity.MCP.Editor.API
             "- `testAssembly` / `testNamespace` / `testClass` / `testMethod` — optional filters, combined as Unity's Test Runner " +
             "combines them: every given filter must match, except that `testNamespace` and `testClass` match when either does. " +
             "`testMethod` is the case-sensitive full name (`Namespace.FixtureName.TestName`); a parameterized method runs all " +
-            "its cases. Filters that select no test are refused before the run.\n" +
+            "its cases. Filters that select no test are refused before the run with an error starting \"" + NoTestsRanPrefix + "\" " +
+            "that echoes them; a run whose every test is skipped or ignored is answered with that error too: nothing was verified.\n" +
             "- `query` — RQL over the `tests` source instead of the four filters: any selection, run as ONE Test Runner run, " +
             "e.g. `tests | where fixture == \"PlayerTests\" or categories contains \"Smoke\"`. One mode per run; the mode comes " +
             "from the selected tests. Explore first with rql-query: `tests | where fullName contains \"Spline\" | select fullName mode`.\n" +
@@ -254,6 +255,11 @@ namespace com.IvanMurzak.Unity.MCP.Editor.API
             names = new List<string>();
             mode = TestMode.EditMode;
             error = null;
+            if (global::Rql.RqlParser.SplitStatements(query).Count > 1)
+            {
+                error = "a test selection is one query: run the queries separated by ; in separate calls";
+                return false;
+            }
             // The whole selection is needed, not a page of it: lift the row / output budgets to the engine's hard limits.
             var r = Rql.RqlUnity.Engine.Execute(query, new global::Rql.Budgets { MaxRows = 10_000, MaxOutputBytes = 64 * 1024 * 1024 });
             if (!r.Ok)
@@ -460,7 +466,7 @@ namespace com.IvanMurzak.Unity.MCP.Editor.API
             {
                 var (testCount, unmatched) = await MatchTestTree(testRunnerApi, filter, filterParams);
                 if (testCount == 0)
-                    return Error.NoTestsFound(filterParams);
+                    return Error.NoTestsFound(filter.testMode, filterParams);
                 // Never run a silent subset of an RQL selection.
                 if (unmatched.Count > 0)
                     return Error.TestExecutionFailed($"{unmatched.Count} selected test(s) are not in Unity's {filter.testMode} test tree " +
