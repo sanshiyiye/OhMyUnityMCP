@@ -15,6 +15,7 @@
   - [在 CI 中禁用](/ci-disable.zh-CN.md)
 
 - **开发**
+  - [同步上游与兼容性检查](/dev/upstream-sync.md)
   - [开发指南](/dev/Development.zh-CN.md)
   - [扩展（英文）](/dev/extensions.md)
   - [版本管理（英文）](/version-management.md)
@@ -22,7 +23,7 @@
 
 - **相关链接**
   - [GitHub 仓库](https://github.com/sanshiyiye/OhMyUnityMCP)
-  - [CLI 参考](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/cli/docs/README.zh-CN.md)
+  - [CLI 参考](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.zh-CN.md)
   - [上游 Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
 
 - **语言**

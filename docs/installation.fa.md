@@ -21,7 +21,7 @@
 Git را نصب کنید و از مسیر پروژهٔ بدون فاصله استفاده کنید. نشانی زیر را در **Window → Package Manager → + → Add package from git URL** وارد کنید.
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 برای نسخهٔ محلی، **Add package from disk** را بزنید و این فایل را انتخاب کنید: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`

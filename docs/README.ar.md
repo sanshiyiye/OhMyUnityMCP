@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · **العربية**
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.hi.md) · **العربية**
 
 <div dir="rtl">
 
@@ -15,7 +15,7 @@
 ثبّت Git واستخدم مسار مشروع بلا مسافات، ثم الصق الرابط التالي في **Window → Package Manager → + → Add package from git URL**.
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 للنسخة المحلية، اختر **Add package from disk** وحدّد الملف: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -173,16 +173,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | الإضافة | ما تضيفه | المتطلبات |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClip وAnimatorController |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | الكاميرات الافتراضية والأهداف ومسار الكاميرا | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | أصول إجراءات الإدخال والخرائط والإجراءات والربط | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | أسطح NavMesh والخَبز والوكلاء والروابط | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | الانبعاث والشكل والمنحنيات والتدرجات في ParticleSystem |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | شبكات قابلة للتحرير: أشكال، بثق، شطف، مواد | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | حاويات المنحنيات والعُقد والمماسات | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | التضاريس: خرائط الارتفاع والنحت وأخذ العينات |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grid وTilemap: رسم البلاطات وتعبئتها وقراءتها | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | أصول Timeline والمسارات والمقاطع والعلامات | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClip وAnimatorController |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | الكاميرات الافتراضية والأهداف ومسار الكاميرا | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | أصول إجراءات الإدخال والخرائط والإجراءات والربط | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | أسطح NavMesh والخَبز والوكلاء والروابط | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | الانبعاث والشكل والمنحنيات والتدرجات في ParticleSystem |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | شبكات قابلة للتحرير: أشكال، بثق، شطف، مواد | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | حاويات المنحنيات والعُقد والمماسات | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | التضاريس: خرائط الارتفاع والنحت وأخذ العينات |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grid وTilemap: رسم البلاطات وتعبئتها وقراءتها | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | أصول Timeline والمسارات والمقاطع والعلامات | `com.unity.timeline` 1.8.12+ |
 
 تُثبَّت حزم Unity المطلوبة مع الإضافة. يمكنك أيضًا تثبيت الإضافات من قسم **Extensions** في نافذة AI Game Dev.
 
@@ -202,6 +202,6 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 ## الترخيص
 
-‏**مجاني لتطوير الألعاب، بما في ذلك الألعاب التجارية.** الإضافة مرخّصة بموجب [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE). وهي تستخدم [RQL](https://github.com/IvanMurzak/RQL) و[Code-Exec](https://github.com/IvanMurzak/Code-Exec)، المرخّصتين بموجب PolyForm Shield 1.0.0: وهذا الترخيص لا يقيّد إلا الشركات التي تبني أدوات ذكاء اصطناعي منافسة لتطوير الألعاب. ويمكن لمطوري الألعاب استخدام كل شيء بحرية.
+‏**مجاني لتطوير الألعاب، بما في ذلك الألعاب التجارية.** الإضافة مرخّصة بموجب [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE). وهي تستخدم [RQL](https://github.com/IvanMurzak/RQL) و[Code-Exec](https://github.com/IvanMurzak/Code-Exec)، المرخّصتين بموجب PolyForm Shield 1.0.0: وهذا الترخيص لا يقيّد إلا الشركات التي تبني أدوات ذكاء اصطناعي منافسة لتطوير الألعاب. ويمكن لمطوري الألعاب استخدام كل شيء بحرية.
 
 </div>

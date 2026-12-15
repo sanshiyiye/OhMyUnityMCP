@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · **हिन्दी** · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.fa.md) · **हिन्दी** · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ar.md)
 
 Unity Editor में अपने AI सहायक से सीन की जाँच करवाएँ, प्रीफ़ैब के टूटे संदर्भ खोजें और EditMode टेस्ट चलाएँ।
 
@@ -13,7 +13,7 @@ Unity Editor में अपने AI सहायक से सीन की �
 Git इंस्टॉल करें और प्रोजेक्ट पाथ में स्पेस न रखें। **Window → Package Manager → + → Add package from git URL** में यह URL पेस्ट करें।
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 लोकल कॉपी के लिए **Add package from disk** में यह फ़ाइल चुनें: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -151,16 +151,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | एक्सटेंशन | क्या जोड़ता है | ज़रूरत |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClip और AnimatorController |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | वर्चुअल कैमरा, टारगेट और कैमरा पाइपलाइन | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | इनपुट एक्शन एसेट, मैप, एक्शन और बाइंडिंग | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | NavMesh सरफ़ेस, बेकिंग, एजेंट और लिंक | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | ParticleSystem का एमिशन, शेप, कर्व और ग्रेडिएंट |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | एडिट करने योग्य मेश: शेप, एक्सट्रूड, बेवल, मटीरियल | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | स्प्लाइन कंटेनर, नॉट और टैंजेंट | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | टेरेन: हाइटमैप, स्कल्प्टिंग और सैंपलिंग |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grid और Tilemap: टाइल पेंट, फ़िल और पढ़ना | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | Timeline एसेट, ट्रैक, क्लिप और मार्कर | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClip और AnimatorController |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | वर्चुअल कैमरा, टारगेट और कैमरा पाइपलाइन | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | इनपुट एक्शन एसेट, मैप, एक्शन और बाइंडिंग | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | NavMesh सरफ़ेस, बेकिंग, एजेंट और लिंक | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | ParticleSystem का एमिशन, शेप, कर्व और ग्रेडिएंट |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | एडिट करने योग्य मेश: शेप, एक्सट्रूड, बेवल, मटीरियल | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | स्प्लाइन कंटेनर, नॉट और टैंजेंट | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | टेरेन: हाइटमैप, स्कल्प्टिंग और सैंपलिंग |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grid और Tilemap: टाइल पेंट, फ़िल और पढ़ना | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | Timeline एसेट, ट्रैक, क्लिप और मार्कर | `com.unity.timeline` 1.8.12+ |
 
 ज़रूरी Unity पैकेज एक्सटेंशन के साथ इंस्टॉल हो जाते हैं। आप AI Game Dev विंडो के **Extensions** सेक्शन से भी एक्सटेंशन इंस्टॉल कर सकते हैं।
 
@@ -180,4 +180,4 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 ## लाइसेंस
 
-**गेम डेवलपमेंट के लिए मुफ़्त, व्यावसायिक गेम सहित।** प्लगइन [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE) के तहत है। यह [RQL](https://github.com/IvanMurzak/RQL) और [Code-Exec](https://github.com/IvanMurzak/Code-Exec) का उपयोग करता है, जो PolyForm Shield 1.0.0 के तहत लाइसेंस हैं: यह लाइसेंस केवल उन कंपनियों पर रोक लगाता है जो गेम डेवलपमेंट के लिए प्रतिस्पर्धी AI टूल बनाती हैं। गेम डेवलपर सब कुछ स्वतंत्र रूप से इस्तेमाल कर सकते हैं।
+**गेम डेवलपमेंट के लिए मुफ़्त, व्यावसायिक गेम सहित।** प्लगइन [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE) के तहत है। यह [RQL](https://github.com/IvanMurzak/RQL) और [Code-Exec](https://github.com/IvanMurzak/Code-Exec) का उपयोग करता है, जो PolyForm Shield 1.0.0 के तहत लाइसेंस हैं: यह लाइसेंस केवल उन कंपनियों पर रोक लगाता है जो गेम डेवलपमेंट के लिए प्रतिस्पर्धी AI टूल बनाती हैं। गेम डेवलपर सब कुछ स्वतंत्र रूप से इस्तेमाल कर सकते हैं।

@@ -19,7 +19,7 @@
 安装 Git，确保项目路径不含空格。在 Unity 中打开 **Window → Package Manager → + → Add package from git URL**，粘贴下方地址。
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 已有本地仓库？选择 **Add package from disk**，打开 `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`

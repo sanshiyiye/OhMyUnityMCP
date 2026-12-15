@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · **English** · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · **English** · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ar.md)
 
 Connect your AI assistant to the Unity Editor. Ask it to inspect a scene, find broken prefab references or run EditMode tests before you change anything.
 
@@ -13,7 +13,7 @@ We maintain this fork of [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Un
 In **Window → Package Manager → + → Add package from git URL**, paste the following URL. Git must be installed and the project path must not contain spaces.
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 Local checkout: choose **Add package from disk** and select `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -45,7 +45,7 @@ Find every enemy prefab without a Rigidbody and add one
 | Packages and Asset Store | `package-*`, `assetstore-*` | *"Install Cinemachine"* |
 | Tool list | `unity-tool-list` | *"Which tools can you use here?"* |
 
-You do not learn RQL: the agent writes it and asks `rql-schema` for every source, type and call it needs. Measured in the Unity Editor: the same tasks took about 5× fewer prompt tokens and fewer tool calls than one-tool-per-action tools, at the same success rate ([benchmark](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/benchmark.md)). On a sandbox game world, with RQL an agent needs about 2–3 tool calls and 7–8k tokens per task at 100% success, versus 30–37 calls and 125–170k tokens at 67–91% success with plain reflection tools ([results](https://github.com/IvanMurzak/RQL/blob/main/RESULTS.md#33-rql-vs-conventional-reflection-tools)). More tools are installed but hidden until you show them. Full list: **[Default MCP tools](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/default-mcp-tools.md)** or [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools).
+You do not learn RQL: the agent writes it and asks `rql-schema` for every source, type and call it needs. Measured in the Unity Editor: the same tasks took about 5× fewer prompt tokens and fewer tool calls than one-tool-per-action tools, at the same success rate ([benchmark](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/benchmark.md)). On a sandbox game world, with RQL an agent needs about 2–3 tool calls and 7–8k tokens per task at 100% success, versus 30–37 calls and 125–170k tokens at 67–91% success with plain reflection tools ([results](https://github.com/IvanMurzak/RQL/blob/main/RESULTS.md#33-rql-vs-conventional-reflection-tools)). More tools are installed but hidden until you show them. Full list: **[Default MCP tools](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/default-mcp-tools.md)** or [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools).
 
 **From the terminal** (starts a headless editor when none is running):
 
@@ -74,7 +74,7 @@ public class Tool_Score
 }
 ```
 
-Keep editor-only tools in an `Editor` folder; elsewhere wrap them in `#if UNITY_EDITOR || UNITY_MCP_RUNTIME ... #endif`, because player builds leave OhMyUnityMCP out by default. Prompts, runtime (in-game) tools and a full example: **[Custom tools and runtime](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/custom-tools.md)**.
+Keep editor-only tools in an `Editor` folder; elsewhere wrap them in `#if UNITY_EDITOR || UNITY_MCP_RUNTIME ... #endif`, because player builds leave OhMyUnityMCP out by default. Prompts, runtime (in-game) tools and a full example: **[Custom tools and runtime](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/custom-tools.md)**.
 
 ## Client setup
 
@@ -126,7 +126,7 @@ tool_timeout_sec = 300
 
 </details>
 
-Other agents and manual setup: [Installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/installation.md).
+Other agents and manual setup: [Installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md).
 
 ## Security and privacy
 
@@ -139,7 +139,7 @@ Other agents and manual setup: [Installation guide](https://github.com/sanshiyiy
 ✅ **Cloud relay** — a stateless relay: it routes tool calls between your agent and the Editor without inspecting or persisting their contents, and does not collect conversations, source code, project files, assets or scene data. It records MCP event metadata (event type, timing, status, session identifiers, the tool, prompt or resource name, error details), used within a rolling 90-day window ([Privacy Policy](https://ai-game.dev/legal/privacy)).\
 ⚠️ **Not protected** — in `none` mode any process on your machine that reaches the port can call tools, and tools run with Editor rights (`csharp-exec` runs C#). Use `token` mode on shared machines.
 
-Server options and Docker: [MCP server and connection](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/mcp-server.md).
+Server options and Docker: [MCP server and connection](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/mcp-server.md).
 
 ## Extensions
 
@@ -151,16 +151,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | Extension | Adds | Requires |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClips and AnimatorControllers |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | Virtual cameras, targets and the camera pipeline | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | Input action assets, maps, actions and bindings | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | NavMesh surfaces, baking, agents and links | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | ParticleSystem emission, shape, curves and gradients |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | Editable meshes: shapes, extrude, bevel, materials | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | Spline containers, knots and tangents | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | Terrains: heightmaps, sculpting and sampling |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grids and tilemaps: paint, fill and read tiles | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | Timeline assets, tracks, clips and markers | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClips and AnimatorControllers |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | Virtual cameras, targets and the camera pipeline | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | Input action assets, maps, actions and bindings | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | NavMesh surfaces, baking, agents and links | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | ParticleSystem emission, shape, curves and gradients |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | Editable meshes: shapes, extrude, bevel, materials | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | Spline containers, knots and tangents | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | Terrains: heightmaps, sculpting and sampling |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grids and tilemaps: paint, fill and read tiles | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | Timeline assets, tracks, clips and markers | `com.unity.timeline` 1.8.12+ |
 
 Required Unity packages install with the extension. You can also install extensions from the **Extensions** section of the AI Game Dev window.
 
@@ -168,16 +168,16 @@ Required Unity packages install with the extension. You can also install extensi
 
 | Page | What is in it |
 | --- | --- |
-| [Installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/installation.md) | Install options, connecting an agent, manual MCP config, team settings, uninstall |
-| [Benchmark](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/benchmark.md) | Unity Editor and sandbox measurements: tokens, tool calls and success with RQL tools |
-| [Default MCP tools](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/default-mcp-tools.md) | Every built-in tool, RQL sources, tools removed in 1.0.0 and their RQL equivalents |
-| [Custom tools and runtime](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/custom-tools.md) | Write tools and prompts; use MCP inside your game |
-| [MCP server and connection](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/mcp-server.md) | Cloud and Custom modes, plugin environment variables, local server |
-| [Docker deployment](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/DOCKER_DEPLOYMENT.md) | Run the MCP server in a container |
-| [Disable in CI](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/ci-disable.md) | Keep the plugin out of ordinary CI test runs |
-| [CLI reference](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/cli/README.md) | Every `unity-mcp-cli` command and option |
-| [Development guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/dev/Development.md) | Repository layout, code style, tests and CI for contributors |
+| [Installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md) | Install options, connecting an agent, manual MCP config, team settings, uninstall |
+| [Benchmark](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/benchmark.md) | Unity Editor and sandbox measurements: tokens, tool calls and success with RQL tools |
+| [Default MCP tools](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/default-mcp-tools.md) | Every built-in tool, RQL sources, tools removed in 1.0.0 and their RQL equivalents |
+| [Custom tools and runtime](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/custom-tools.md) | Write tools and prompts; use MCP inside your game |
+| [MCP server and connection](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/mcp-server.md) | Cloud and Custom modes, plugin environment variables, local server |
+| [Docker deployment](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/DOCKER_DEPLOYMENT.md) | Run the MCP server in a container |
+| [Disable in CI](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/ci-disable.md) | Keep the plugin out of ordinary CI test runs |
+| [CLI reference](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/README.md) | Every `unity-mcp-cli` command and option |
+| [Development guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/dev/Development.md) | Repository layout, code style, tests and CI for contributors |
 
 ## License
 
-**Free for game development, commercial games included.** The plugin is [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE). It uses [RQL](https://github.com/IvanMurzak/RQL) and [Code-Exec](https://github.com/IvanMurzak/Code-Exec), licensed under PolyForm Shield 1.0.0: that license restricts only companies that build competing AI tools for game development. Game developers can use everything freely.
+**Free for game development, commercial games included.** The plugin is [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE). It uses [RQL](https://github.com/IvanMurzak/RQL) and [Code-Exec](https://github.com/IvanMurzak/Code-Exec), licensed under PolyForm Shield 1.0.0: that license restricts only companies that build competing AI tools for game development. Game developers can use everything freely.

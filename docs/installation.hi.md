@@ -19,7 +19,7 @@
 Git इंस्टॉल करें और प्रोजेक्ट पाथ में स्पेस न रखें। **Window → Package Manager → + → Add package from git URL** में यह URL पेस्ट करें।
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 लोकल कॉपी के लिए **Add package from disk** में यह फ़ाइल चुनें: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`

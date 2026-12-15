@@ -19,7 +19,7 @@ We maintain this fork of [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Un
 In **Window → Package Manager → + → Add package from git URL**, paste the following URL. Git must be installed and the project path must not contain spaces.
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 Local checkout: choose **Add package from disk** and select `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`

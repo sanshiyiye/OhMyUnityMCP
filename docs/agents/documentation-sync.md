@@ -21,8 +21,8 @@ Refresh the two packaged README copies with `Unity-MCP-Plugin/Commands/copy_read
 
 The root README and the CLI READMEs are shown on OpenUPM and npm, which do not resolve relative paths:
 use absolute URLs for images and documents. For OhMyUnityMCP, use
-`https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/...`.
-Keep the Git package URL and absolute document links on the same branch until the fork ships from another ref.
+`https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/...`.
+Use `#main` for the Git package URL. See [upstream sync](../dev/upstream-sync.md) before merging upstream changes.
 Use upstream links for attribution and upstream releases, not for installing the fork.
 
 Regenerate the generated SVGs with `python docs/img/readme/build-svgs.py`; do not hand-edit them.

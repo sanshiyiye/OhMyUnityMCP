@@ -19,7 +19,7 @@ Mantenemos esta bifurcación de [IvanMurzak/Unity-MCP](https://github.com/IvanMu
 Instala Git y usa una ruta de proyecto sin espacios. En **Window → Package Manager → + → Add package from git URL**, pega esta URL:
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 Para una copia local, elige **Add package from disk** y selecciona `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`

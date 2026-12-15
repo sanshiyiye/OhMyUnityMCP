@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · **فارسی** · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.es.md) · **فارسی** · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ar.md)
 
 <div dir="rtl">
 
@@ -15,7 +15,7 @@
 Git را نصب کنید و از مسیر پروژهٔ بدون فاصله استفاده کنید. نشانی زیر را در **Window → Package Manager → + → Add package from git URL** وارد کنید.
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 برای نسخهٔ محلی، **Add package from disk** را بزنید و این فایل را انتخاب کنید: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -173,16 +173,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | افزونه | چه اضافه می‌کند | پیش‌نیاز |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClip و AnimatorController |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | دوربین‌های مجازی، هدف‌ها و خط لوله دوربین | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | دارایی‌های اکشن ورودی، نقشه‌ها، اکشن‌ها و اتصال‌ها | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | سطوح NavMesh، بیک، عامل‌ها و لینک‌ها | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | انتشار، شکل، منحنی‌ها و گرادیان‌های ParticleSystem |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | مش‌های قابل ویرایش: شکل‌ها، اکستروژن، بِوِل، متریال | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | کانتینرهای اسپلاین، گره‌ها و مماس‌ها | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | زمین‌ها: نقشه ارتفاع، حجاری و نمونه‌برداری |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grid و Tilemap: نقاشی، پر کردن و خواندن تایل‌ها | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | دارایی‌های Timeline، ترک‌ها، کلیپ‌ها و نشانگرها | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClip و AnimatorController |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | دوربین‌های مجازی، هدف‌ها و خط لوله دوربین | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | دارایی‌های اکشن ورودی، نقشه‌ها، اکشن‌ها و اتصال‌ها | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | سطوح NavMesh، بیک، عامل‌ها و لینک‌ها | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | انتشار، شکل، منحنی‌ها و گرادیان‌های ParticleSystem |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | مش‌های قابل ویرایش: شکل‌ها، اکستروژن، بِوِل، متریال | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | کانتینرهای اسپلاین، گره‌ها و مماس‌ها | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | زمین‌ها: نقشه ارتفاع، حجاری و نمونه‌برداری |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grid و Tilemap: نقاشی، پر کردن و خواندن تایل‌ها | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | دارایی‌های Timeline، ترک‌ها، کلیپ‌ها و نشانگرها | `com.unity.timeline` 1.8.12+ |
 
 پکیج‌های لازم Unity همراه افزونه نصب می‌شوند. افزونه‌ها را از بخش **Extensions** در پنجره AI Game Dev هم می‌توانید نصب کنید.
 
@@ -202,6 +202,6 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 ## مجوز
 
-**برای توسعه بازی رایگان است، از جمله بازی‌های تجاری.** مجوز پلاگین [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE) است. پلاگین از [RQL](https://github.com/IvanMurzak/RQL) و [Code-Exec](https://github.com/IvanMurzak/Code-Exec) استفاده می‌کند که تحت مجوز PolyForm Shield 1.0.0 هستند: این مجوز فقط شرکت‌هایی را محدود می‌کند که ابزارهای هوش مصنوعی رقیب برای توسعه بازی می‌سازند. توسعه‌دهندگان بازی می‌توانند آزادانه از همه چیز استفاده کنند.
+**برای توسعه بازی رایگان است، از جمله بازی‌های تجاری.** مجوز پلاگین [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE) است. پلاگین از [RQL](https://github.com/IvanMurzak/RQL) و [Code-Exec](https://github.com/IvanMurzak/Code-Exec) استفاده می‌کند که تحت مجوز PolyForm Shield 1.0.0 هستند: این مجوز فقط شرکت‌هایی را محدود می‌کند که ابزارهای هوش مصنوعی رقیب برای توسعه بازی می‌سازند. توسعه‌دهندگان بازی می‌توانند آزادانه از همه چیز استفاده کنند.
 
 </div>

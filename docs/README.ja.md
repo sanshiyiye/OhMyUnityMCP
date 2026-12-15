@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · **日本語** · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.en.md) · **日本語** · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ar.md)
 
 AI アシスタントから Unity のシーンを調べ、Prefab の参照切れを探し、EditMode テストを実行できます。
 
@@ -13,7 +13,7 @@ AI アシスタントから Unity のシーンを調べ、Prefab の参照切れ
 Git をインストールし、空白を含まないプロジェクトパスを使います。**Window → Package Manager → + → Add package from git URL** に次の URL を貼り付けます。
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 ローカルの場合は **Add package from disk** で次のファイルを選択します： `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -151,16 +151,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | 拡張 | 追加されるもの | 必要なもの |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClip と AnimatorController |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | バーチャルカメラ、ターゲット、カメラパイプライン | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | 入力アクションアセット、マップ、アクション、バインディング | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | NavMesh サーフェス、ベイク、エージェント、リンク | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | ParticleSystem の放出、形状、カーブ、グラデーション |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | 編集可能メッシュ: 形状、押し出し、ベベル、マテリアル | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | スプラインコンテナ、ノット、タンジェント | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | テレイン: ハイトマップ、スカルプト、サンプリング |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grid と Tilemap: タイルの描画、塗りつぶし、読み取り | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | Timeline アセット、トラック、クリップ、マーカー | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClip と AnimatorController |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | バーチャルカメラ、ターゲット、カメラパイプライン | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | 入力アクションアセット、マップ、アクション、バインディング | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | NavMesh サーフェス、ベイク、エージェント、リンク | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | ParticleSystem の放出、形状、カーブ、グラデーション |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | 編集可能メッシュ: 形状、押し出し、ベベル、マテリアル | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | スプラインコンテナ、ノット、タンジェント | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | テレイン: ハイトマップ、スカルプト、サンプリング |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grid と Tilemap: タイルの描画、塗りつぶし、読み取り | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | Timeline アセット、トラック、クリップ、マーカー | `com.unity.timeline` 1.8.12+ |
 
 必要な Unity パッケージは拡張と一緒にインストールされます。AI Game Dev ウィンドウの **Extensions** セクションからもインストールできます。
 
@@ -180,4 +180,4 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 ## ライセンス
 
-**ゲーム開発には無料で使えます。商用ゲームも含みます。** プラグインは [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE) です。[RQL](https://github.com/IvanMurzak/RQL) と [Code-Exec](https://github.com/IvanMurzak/Code-Exec) を使用しており、これらは PolyForm Shield 1.0.0 でライセンスされています。このライセンスが制限するのは、ゲーム開発向けの競合 AI ツールを作る企業だけです。ゲーム開発者はすべてを自由に使えます。
+**ゲーム開発には無料で使えます。商用ゲームも含みます。** プラグインは [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE) です。[RQL](https://github.com/IvanMurzak/RQL) と [Code-Exec](https://github.com/IvanMurzak/Code-Exec) を使用しており、これらは PolyForm Shield 1.0.0 でライセンスされています。このライセンスが制限するのは、ゲーム開発向けの競合 AI ツールを作る企業だけです。ゲーム開発者はすべてを自由に使えます。

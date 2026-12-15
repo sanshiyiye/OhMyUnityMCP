@@ -1,6 +1,6 @@
 # OhMyUnityMCP
 
-[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · **Español** · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
+[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/README.md) · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ja.md) · **Español** · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/README.ar.md)
 
 Conecta tu asistente de IA al editor de Unity para inspeccionar escenas, detectar referencias rotas en prefabs y ejecutar pruebas de EditMode.
 
@@ -13,7 +13,7 @@ Mantenemos esta bifurcación de [IvanMurzak/Unity-MCP](https://github.com/IvanMu
 Instala Git y usa una ruta de proyecto sin espacios. En **Window → Package Manager → + → Add package from git URL**, pega esta URL:
 
 ```text
-https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main
 ```
 
 Para una copia local, elige **Add package from disk** y selecciona `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
@@ -151,16 +151,16 @@ unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityPr
 
 | Extensión | Añade | Requiere |
 | --- | --- | --- |
-| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClips y AnimatorControllers |  |
-| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | Cámaras virtuales, objetivos y el pipeline de cámara | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | Assets de acciones de entrada, mapas, acciones y bindings | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | Superficies NavMesh, horneado, agentes y enlaces | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | Emisión, forma, curvas y gradientes de ParticleSystem |  |
-| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | Mallas editables: formas, extrusión, bisel, materiales | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | Contenedores de splines, nudos y tangentes | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | Terrenos: heightmaps, esculpido y muestreo |  |
-| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grids y tilemaps: pintar, rellenar y leer tiles | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | Assets de Timeline, pistas, clips y marcadores | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Animation/README.md) | AnimationClips y AnimatorControllers |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Cinemachine/README.md) | Cámaras virtuales, objetivos y el pipeline de cámara | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/InputSystem/README.md) | Assets de acciones de entrada, mapas, acciones y bindings | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Navigation/README.md) | Superficies NavMesh, horneado, agentes y enlaces | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ParticleSystem/README.md) | Emisión, forma, curvas y gradientes de ParticleSystem |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/ProBuilder/README.md) | Mallas editables: formas, extrusión, bisel, materiales | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/README.md) | Contenedores de splines, nudos y tangentes | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Terrain/README.md) | Terrenos: heightmaps, esculpido y muestreo |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Tilemap/README.md) | Grids y tilemaps: pintar, rellenar y leer tiles | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/README.md) | Assets de Timeline, pistas, clips y marcadores | `com.unity.timeline` 1.8.12+ |
 
 Los paquetes de Unity necesarios se instalan con la extensión. También puedes instalar extensiones desde la sección **Extensions** de la ventana de AI Game Dev.
 
@@ -180,4 +180,4 @@ Los paquetes de Unity necesarios se instalan con la extensión. También puedes 
 
 ## Licencia
 
-**Gratis para el desarrollo de juegos, incluidos los juegos comerciales.** El plugin usa la licencia [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE). Utiliza [RQL](https://github.com/IvanMurzak/RQL) y [Code-Exec](https://github.com/IvanMurzak/Code-Exec), con licencia PolyForm Shield 1.0.0: esa licencia solo restringe a las empresas que crean herramientas de IA competidoras para el desarrollo de juegos. Los desarrolladores de juegos pueden usarlo todo libremente.
+**Gratis para el desarrollo de juegos, incluidos los juegos comerciales.** El plugin usa la licencia [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE). Utiliza [RQL](https://github.com/IvanMurzak/RQL) y [Code-Exec](https://github.com/IvanMurzak/Code-Exec), con licencia PolyForm Shield 1.0.0: esa licencia solo restringe a las empresas que crean herramientas de IA competidoras para el desarrollo de juegos. Los desarrolladores de juegos pueden usarlo todo libremente.
