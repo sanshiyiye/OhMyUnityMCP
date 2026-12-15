@@ -4,17 +4,29 @@
 
 # دليل التثبيت
 
-ثبّت إضافة **AI Game Developer** في مشروع Unity، واربط بها وكيل ذكاء اصطناعي، ثم أزلها مجددًا عند الحاجة. العودة إلى [README](README.ar.md).
+نحافظ على هذا الفرع من [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) لدعم Unity 2021.3 مع إبقاء معرّف الحزمة `com.ivanmurzak.unity.mcp`. لا يتيح هذا الإصدار معلومات متغيرات المواد أو العناصر الفرعية المحذوفة من Prefab.
 
 ## المتطلبات
 
-- ‏**Unity 2022.3** أو أحدث على **Windows أو macOS أو Linux** (الأنظمة الثلاثة كلها مُختبَرة ومدعومة).
+- **OhMyUnityMCP: Unity 2021.3+**
 - مسار مشروع **بدون مسافات**. تسجّل الإضافة خطأً عند بدء التشغيل إذا احتوى المسار على مسافة.
   - ‏✅ `C:/MyProjects/MyProject`
   - ‏❌ `C:/My Projects/MyProject`
 - لواجهة سطر الأوامر (CLI): [Node.js](https://nodejs.org/) 22.14 أو أحدث.
 
 ## 1. تثبيت الإضافة
+
+### OhMyUnityMCP
+
+ثبّت Git واستخدم مسار مشروع بلا مسافات، ثم الصق الرابط التالي في **Window → Package Manager → + → Add package from git URL**.
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+للنسخة المحلية، اختر **Add package from disk** وحدّد الملف: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — تثبّت الأدوات التالية (المثبّت وOpenUPM وCLI) نسخة Unity-MCP الأصلية التي تتطلب Unity 2022.3 أو أحدث. إذا ثبّتّ OhMyUnityMCP فتجاوزها إلى الخطوة 2.
 
 ### الخيار 1: المثبّت
 

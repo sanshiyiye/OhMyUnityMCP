@@ -2,17 +2,29 @@
 
 # Guía de instalación
 
-Instala el plugin **AI Game Developer** en un proyecto de Unity, conecta un agente de IA y desinstálalo de nuevo si lo necesitas. Volver al [README](README.es.md).
+Mantenemos esta bifurcación de [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) para proyectos con Unity 2021.3. Conservamos el identificador `com.ivanmurzak.unity.mcp`. En 2021.3 no se exponen las variantes de material ni los hijos eliminados de prefabs.
 
 ## Requisitos
 
-- **Unity 2022.3** o posterior en **Windows, macOS o Linux** (los tres están probados y son compatibles).
+- **OhMyUnityMCP: Unity 2021.3+**
 - Una ruta de proyecto **sin espacios**. El plugin registra un error al iniciarse cuando la ruta contiene alguno.
   - ✅ `C:/MyProjects/MyProject`
   - ❌ `C:/My Projects/MyProject`
 - Para la CLI: [Node.js](https://nodejs.org/) 22.14 o posterior.
 
 ## 1. Instalar el plugin
+
+### OhMyUnityMCP
+
+Instala Git y usa una ruta de proyecto sin espacios. En **Window → Package Manager → + → Add package from git URL**, pega esta URL:
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+Para una copia local, elige **Add package from disk** y selecciona `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — El instalador, OpenUPM y la CLI que aparecen a continuación instalan Unity-MCP original (Unity 2022.3+). Si ya instalaste OhMyUnityMCP, pasa al paso 2.
 
 ### Opción 1: Instalador
 

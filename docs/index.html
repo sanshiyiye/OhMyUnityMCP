@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Game Developer — Unity MCP</title>
-  <meta name="description" content="AI-powered game development assistant for Unity Editor & Runtime. Connect Claude, Cursor, & Copilot to Unity via MCP.">
-  <link rel="icon" href="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/unity/unity-logo.png">
+  <title>OhMyUnityMCP — 面向 AI 助手的 Unity 编辑器工具</title>
+  <meta name="description" content="通过 MCP 连接 Unity，检查场景、运行测试、编写项目专用的 C# 工具。包含 Unity 2021.3 兼容说明。">
+  <link rel="icon" href="img/unity/unity-logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css">
   <style>
     :root {
@@ -137,26 +137,26 @@
   </style>
 </head>
 <body>
-  <div id="app">Loading...</div>
+  <div id="app">加载中…</div>
   <script>
     window.$docsify = {
-      name: 'AI Game Developer — Unity MCP',
-      repo: 'https://github.com/IvanMurzak/Unity-MCP',
-      // The root README.md is not inside docs/, so the home page loads it from main.
-      homepage: 'https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/README.md',
+      name: 'OhMyUnityMCP',
+      repo: 'https://github.com/sanshiyiye/OhMyUnityMCP',
+      homepage: 'README.zh-CN.md',
       loadSidebar: true,
       subMaxLevel: 3,
       auto2top: true,
       search: {
-        placeholder: 'Search...',
-        noData: 'No results',
+        placeholder: '搜索文档…',
+        noData: '未找到结果',
         depth: 3
       },
       copyCode: {
-        buttonText: 'Copy',
-        successText: 'Copied'
+        buttonText: '复制',
+        successText: '已复制'
       },
       alias: {
+        '/README.en': '/README.en.md',
         '/README.es': '/README.es.md',
         '/README.ja': '/README.ja.md',
         '/README.zh-CN': '/README.zh-CN.md',

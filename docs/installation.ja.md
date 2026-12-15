@@ -2,17 +2,29 @@
 
 # インストールガイド
 
-**AI Game Developer** プラグインを Unity プロジェクトにインストールし、AI エージェントを接続し、必要に応じて再び削除する方法を説明します。[README](README.ja.md) に戻る。
+[IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) を基に Unity 2021.3 対応を維持するフォークです。パッケージ ID は `com.ivanmurzak.unity.mcp` のままです。2021.3 ではマテリアルバリアントと Prefab から削除された子の情報は取得できません。
 
 ## 要件
 
-- **Windows、macOS、Linux** 上の **Unity 2022.3** 以降(3 つすべてでテスト済み・サポート対象)。
+- **OhMyUnityMCP: Unity 2021.3+**
 - **スペースを含まない**プロジェクトパス。パスにスペースが含まれていると、プラグインは起動時にエラーをログに出力します。
   - ✅ `C:/MyProjects/MyProject`
   - ❌ `C:/My Projects/MyProject`
 - CLI を使う場合: [Node.js](https://nodejs.org/) 22.14 以降。
 
 ## 1. プラグインをインストールする
+
+### OhMyUnityMCP
+
+Git をインストールし、空白を含まないプロジェクトパスを使います。**Window → Package Manager → + → Add package from git URL** に次の URL を貼り付けます。
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+ローカルの場合は **Add package from disk** で次のファイルを選択します： `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — 以下のインストーラー、OpenUPM、CLI は上流の Unity-MCP（Unity 2022.3 以降）用です。OhMyUnityMCP を導入済みなら手順 2 に進みます。
 
 ### 方法 1: インストーラー
 

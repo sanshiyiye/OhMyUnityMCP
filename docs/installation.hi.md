@@ -2,17 +2,29 @@
 
 # इंस्टॉलेशन गाइड
 
-Unity प्रोजेक्ट में **AI Game Developer** प्लगइन इंस्टॉल करें, एक AI एजेंट कनेक्ट करें, और ज़रूरत हो तो उसे फिर से हटा दें। [README](README.hi.md) पर वापस जाएँ।
+यह [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) का फ़ोर्क है जिसे हम Unity 2021.3 के लिए बनाए रखते हैं। पैकेज ID `com.ivanmurzak.unity.mcp` ही है। 2021.3 में मटीरियल वेरिएंट और प्रीफ़ैब से हटाए गए चाइल्ड की जानकारी उपलब्ध नहीं है।
 
 ## आवश्यकताएँ
 
-- **Windows, macOS या Linux** पर **Unity 2022.3** या उससे नया (तीनों टेस्ट किए गए हैं और समर्थित हैं)।
+- **OhMyUnityMCP: Unity 2021.3+**
 - एक प्रोजेक्ट पाथ **जिसमें स्पेस न हों**। पाथ में स्पेस होने पर प्लगइन स्टार्टअप पर एक एरर लॉग करता है।
   - ✅ `C:/MyProjects/MyProject`
   - ❌ `C:/My Projects/MyProject`
 - CLI के लिए: [Node.js](https://nodejs.org/) 22.14 या उससे नया।
 
 ## 1. प्लगइन इंस्टॉल करें
+
+### OhMyUnityMCP
+
+Git इंस्टॉल करें और प्रोजेक्ट पाथ में स्पेस न रखें। **Window → Package Manager → + → Add package from git URL** में यह URL पेस्ट करें।
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+लोकल कॉपी के लिए **Add package from disk** में यह फ़ाइल चुनें: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — नीचे दिए गए इंस्टॉलर, OpenUPM और CLI से मूल Unity-MCP (Unity 2022.3+) इंस्टॉल होता है। OhMyUnityMCP इंस्टॉल कर लिया है तो चरण 2 पर जाएँ।
 
 ### विकल्प 1: इंस्टॉलर
 

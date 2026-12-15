@@ -4,17 +4,29 @@
 
 # راهنمای نصب
 
-پلاگین **AI Game Developer** را در یک پروژه Unity نصب کنید، یک عامل هوش مصنوعی را به آن وصل کنید و در صورت نیاز دوباره حذفش کنید. بازگشت به [README](README.fa.md).
+این انشعاب از [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) را برای پروژه‌های Unity 2021.3 نگهداری می‌کنیم. شناسهٔ بسته همچنان `com.ivanmurzak.unity.mcp` است. در نسخهٔ 2021.3 اطلاعات گونه‌های متریال و فرزندان حذف‌شدهٔ Prefab در دسترس نیست.
 
 ## پیش‌نیازها
 
-- **Unity 2022.3** یا جدیدتر روی **Windows، macOS یا Linux** (هر سه آزمایش شده‌اند و پشتیبانی می‌شوند).
+- **OhMyUnityMCP: Unity 2021.3+**
 - مسیر پروژه **بدون فاصله**. اگر مسیر فاصله داشته باشد، پلاگین هنگام راه‌اندازی یک خطا ثبت می‌کند.
   - ‏✅ `C:/MyProjects/MyProject`
   - ‏❌ `C:/My Projects/MyProject`
 - برای CLI: [Node.js](https://nodejs.org/) نسخه 22.14 یا جدیدتر.
 
 ## 1. نصب پلاگین
+
+### OhMyUnityMCP
+
+Git را نصب کنید و از مسیر پروژهٔ بدون فاصله استفاده کنید. نشانی زیر را در **Window → Package Manager → + → Add package from git URL** وارد کنید.
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+برای نسخهٔ محلی، **Add package from disk** را بزنید و این فایل را انتخاب کنید: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — نصب‌کننده، OpenUPM و CLI زیر نسخهٔ اصلی Unity-MCP را برای Unity 2022.3 به بعد نصب می‌کنند. اگر OhMyUnityMCP را نصب کرده‌اید به مرحلهٔ ۲ بروید.
 
 ### گزینه 1: نصب‌کننده
 

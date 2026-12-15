@@ -2,17 +2,29 @@
 
 # 安装指南
 
-将 **AI Game Developer** 插件安装到 Unity 项目中，连接 AI 智能体，并在需要时将其卸载。返回 [README](README.zh-CN.md)。
+我们基于 [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
 
 ## 要求
 
-- **Unity 2022.3** 或更高版本，运行于 **Windows、macOS 或 Linux**（三者均已测试并支持）。
+- **OhMyUnityMCP: Unity 2021.3+**
 - 项目路径**不能包含空格**。路径中含有空格时，插件会在启动时记录一条错误。
   - ✅ `C:/MyProjects/MyProject`
   - ❌ `C:/My Projects/MyProject`
 - 使用 CLI 时：[Node.js](https://nodejs.org/) 22.14 或更高版本。
 
 ## 1. 安装插件
+
+### OhMyUnityMCP
+
+安装 Git，确保项目路径不含空格。在 Unity 中打开 **Window → Package Manager → + → Add package from git URL**，粘贴下方地址。
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
+```
+
+已有本地仓库？选择 **Add package from disk**，打开 `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
+
+> **Unity-MCP** — 下方安装器、OpenUPM 和 CLI 命令安装的是上游 Unity-MCP（Unity 2022.3+），不是本分支。已安装 OhMyUnityMCP 请直接跳至第 2 步。
 
 ### 方式 1：安装程序
 

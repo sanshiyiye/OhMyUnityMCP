@@ -1,131 +1,53 @@
-<div align="center" width="100%">
+# OhMyUnityMCP
 
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/hero.svg" alt="AI Game Developer for Unity: Skills, MCP tools and a CLI that connect AI agents to the Unity Editor and to your running game" width="100%"></p>
+**中文** · [English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.en.md) · [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ja.md) · [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.es.md) · [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.fa.md) · [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.hi.md) · [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/README.ar.md)
 
-[![OpenUPM version](https://img.shields.io/npm/v/com.ivanmurzak.unity.mcp?label=OpenUPM&registry_uri=https://package.openupm.com&style=for-the-badge&labelColor=0F172A&logoColor=white&color=2F6F9F)](https://openupm.com/packages/com.ivanmurzak.unity.mcp/) [![OpenUPM downloads per month](https://img.shields.io/badge/dynamic/json?label=Downloads&query=%24.downloads&suffix=%2Fmonth&url=https%3A%2F%2Fpackage.openupm.com%2Fdownloads%2Fpoint%2Flast-month%2Fcom.ivanmurzak.unity.mcp&style=for-the-badge&labelColor=0F172A&logoColor=white&color=2F6F9F)](https://openupm.com/packages/com.ivanmurzak.unity.mcp/) [![unity-mcp-cli on npm](https://img.shields.io/npm/v/unity-mcp-cli?label=CLI&logo=npm&style=for-the-badge&labelColor=0F172A&logoColor=white&color=BE185D)](https://www.npmjs.com/package/unity-mcp-cli) [![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-0E7490?logo=unity&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://unity.com/releases/editor/archive)\
-[![Release workflow status](https://img.shields.io/github/actions/workflow/status/IvanMurzak/Unity-MCP/release.yml?label=release&logo=github&color=15803D&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release.yml) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://discord.gg/cfbdMZX99G) [![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&style=for-the-badge&labelColor=0F172A&logoColor=white&color=047857)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE) [![Stand with Ukraine](https://raw.githubusercontent.com/IvanMurzak/IvanMurzak/main/images/ukraine/flag-badge.svg)](https://stand-with-ukraine.pp.ua)
+让 AI 助手直接读取 Unity 场景、排查 Prefab 引用、运行 EditMode 测试。比如，提交场景前，先让它找出哪些对象丢失了脚本，再决定是否修复。
 
-  <p>
-    <a href="https://claude.ai/download"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/claude-64.png" alt="Claude" title="Claude" height="36"></a>&nbsp;&nbsp;
-    <a href="https://openai.com/index/introducing-codex/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/codex-64.png" alt="Codex" title="Codex" height="36"></a>&nbsp;&nbsp;
-    <a href="https://www.cursor.com/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/cursor-64.png" alt="Cursor" title="Cursor" height="36"></a>&nbsp;&nbsp;
-    <a href="https://code.visualstudio.com/docs/copilot/overview"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/github-copilot-64.png" alt="GitHub Copilot" title="GitHub Copilot" height="36"></a>&nbsp;&nbsp;
-    <a href="https://gemini.google.com/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/gemini-64.png" alt="Gemini" title="Gemini" height="36"></a>&nbsp;&nbsp;
-    <a href="https://antigravity.google/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/antigravity-64.png" alt="Antigravity" title="Antigravity" height="36"></a>&nbsp;&nbsp;
-    <a href="https://code.visualstudio.com/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/vs-code-64.png" alt="VS Code" title="VS Code" height="36"></a>&nbsp;&nbsp;
-    <a href="https://www.jetbrains.com/rider/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/rider-64.png" alt="Rider" title="Rider" height="36"></a>&nbsp;&nbsp;
-    <a href="https://visualstudio.microsoft.com/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/visual-studio-64.png" alt="Visual Studio" title="Visual Studio" height="36"></a>&nbsp;&nbsp;
-    <a href="https://opencode.ai/"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/open-code-64.png" alt="Open Code" title="Open Code" height="36"></a>&nbsp;&nbsp;
-    <a href="https://github.com/cline/cline"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/cline-64.png" alt="Cline" title="Cline" height="36"></a>&nbsp;&nbsp;
-    <a href="https://github.com/Kilo-Org/kilocode"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/mcp-clients/kilo-code-64.png" alt="Kilo Code" title="Kilo Code" height="36"></a>
-  </p>
+团队可以用 `[AiTool]` 把项目里的 C# 方法变成可调用的工具，例如直接运行现有的资源检查流程。本仓库维护 Unity 插件和 CLI；本地连接使用共享的 [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server)。
 
-  <b>[中文](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.zh-CN.md) | [日本語](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.ja.md) | [Español](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.es.md) | [فارسی](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.fa.md) | [हिन्दी](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.hi.md) | [العربية](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/README.ar.md)</b>
+我们基于 [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
 
-</div>
+## 快速开始
 
-**AI Game Developer** (Unity-MCP) connects your AI agent to Unity. Claude Code, Codex, Cursor, GitHub Copilot, Gemini or any other [MCP](https://modelcontextprotocol.io/) client can read and change scenes, prefabs, assets and C# code, run tests and take screenshots in the **Unity Editor**, and call tools you write **inside your compiled game**. It ships as a free Unity package (`com.ivanmurzak.unity.mcp`), a command-line tool (`unity-mcp-cli`) and optional extensions.
-
-**Status:** [latest release](https://github.com/IvanMurzak/Unity-MCP/releases/latest) and [changelog](https://github.com/IvanMurzak/Unity-MCP/blob/main/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/CHANGELOG.md). The plugin and `unity-mcp-cli` share one version. Tested and supported on **Windows, macOS and Linux**. Requires Unity **2022.3** or newer; CI runs EditMode, PlayMode and standalone-build tests on Unity 2022.3, 6000.0, 6000.3, 6000.6 and 6000.7.
-
-## How it works
-
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/architecture.svg" alt="An AI agent or unity-mcp-cli talks MCP to a server, ai-game.dev Cloud by default or a local gamedev-mcp-server, which calls the tools of the Unity Editor plugin and of your running game" width="100%"></p>
-
-The plugin registers its tools with an MCP server; your agent calls them through that server. Instead of MCP tools, the agent can also use generated **Skills**. You choose where the server runs:
-
-| | **Local** (Custom mode, no account) | **Cloud** (default setting) |
-| --- | --- | --- |
-| Server | [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) started by the plugin on `127.0.0.1`, or one you host | `https://ai-game.dev/mcp` |
-| Account | Not needed | Sign in to ai-game.dev |
-| Your project data | Stays on your machine | Tool calls pass through a stateless relay that does not inspect or persist their contents; it records MCP event metadata, used within a rolling 90-day window ([Privacy Policy](https://ai-game.dev/legal/privacy)) |
-| Cost | Free | Free |
-
-**Why Cloud is the default:** it needs no open ports and avoids port conflicts with other programs, and it is free. Local is an equal option for offline or air-gapped work. Details: [Security and privacy](#security-and-privacy).
-
-## Features
-
-✅ **Covers the Editor** — the agent can do virtually anything you can do in the Unity Editor\
-✅ **Compact and efficient** — tools built for agents: fewer calls and fewer tokens, so the agent works faster and cheaper ([measured in the Unity Editor](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/benchmark.md))\
-✅ **RQL** — read and change scenes, objects, assets and settings with one query language\
-✅ **C# and tests** — compile and run C# with Roslyn; run EditMode and PlayMode tests\
-✅ **Skills or MCP** — generate Skills in one click, or connect as an MCP client\
-✅ **Any agent** — Claude Code, Codex, Cursor, Copilot, Gemini and other MCP clients\
-✅ **Runtime** — the same tools inside your built game (opt-in: `UNITY_MCP_RUNTIME`): NPC logic, live debugging\
-✅ **Your own tools** — any C# method becomes a tool with one `[AiTool]` attribute\
-✅ **CLI** — install, open, query, compile and test from the terminal or CI\
-✅ **Extensions** — optional tool packs, from Animation to Timeline
-
-## Quick start
-
-Requires **Unity 2022.3** or newer.
-
-**1. Install the plugin** (recommended: the Installer, nothing else to install):
-
-[![DOWNLOAD INSTALLER](https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/button/button_download.svg)](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)
-
-Open the downloaded `.unitypackage` with your project open (double-click it, or **Assets ▸ Import Package ▸ Custom Package**).
-
-<details>
-<summary>Other ways to install: OpenUPM / Package Manager, or the CLI for scripting and CI</summary>
-
-- **OpenUPM** — `openupm add com.ivanmurzak.unity.mcp`, or without any CLI: add a scoped registry in **Edit ▸ Project Settings ▸ Package Manager** (URL `https://package.openupm.com`, scopes `com.ivanmurzak` and `extensions.unity`), then **Window ▸ Package Manager ▸ + ▸ Add package by name** → `com.ivanmurzak.unity.mcp`.
-- **unity-mcp-cli** (Node.js 22.14+) — for scripts and CI, no Editor needed:
-
-  ```bash
-  npm install -g unity-mcp-cli
-  unity-mcp-cli install-plugin ./MyUnityProject   # add the plugin to Packages/manifest.json
-  unity-mcp-cli open ./MyUnityProject             # open the project in Unity
-  ```
-
-  <p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/terminal.svg" alt="Terminal session: install unity-mcp-cli, add the plugin, sign in, configure Claude Code and open the project" width="100%"></p>
-
-</details>
-
-**2. Connect your agent** — pick one; both are fully supported:
-
-| | **Local** (no account) | **Cloud** (default setting) |
-| --- | --- | --- |
-| In **Window ▸ AI Game Dev** | connection **Custom** | connection **Cloud**, then **Authorize** (browser sign-in) |
-| Agent config | **Configure** for your agent | **Configure** for your agent |
-| Same from the CLI | `unity-mcp-cli setup-mcp claude-code ./MyUnityProject --transport stdio` | `unity-mcp-cli login`, then `unity-mcp-cli setup-mcp claude-code ./MyUnityProject` |
-
-**Auto-generate** Skills in the same window is the alternative to MCP. Other agents: [client setup](#client-setup).
-
-**3. Local only: choose who may call your tools.** The local server starts with auth `none`: it listens only on `127.0.0.1` and rejects foreign browser origins, but any program on your machine can reach it. If other people or untrusted programs use the machine, switch to `token` in one step: **Window ▸ AI Game Dev** → **Authorization Token** → `token`. The server restarts with a generated secret; press **Configure** again so your agent sends it.
-
-![AI Game Developer window](https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/editor/ai-game-developer-windows.png)
-
-Ask your agent *"Create 3 cubes in a circle with radius 2"* and watch it happen. Full steps, manual MCP configuration and uninstall: **[Installation guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/installation.md)**.
-
-https://github.com/user-attachments/assets/228baf4d-4f00-4dce-939d-fb985ebdd8dd
-
-## Usage
-
-**Talk to your agent.** Describe the result you want; the more precise, the better.
+安装 Git，确保项目路径不含空格。在 Unity 中打开 **Window → Package Manager → + → Add package from git URL**，粘贴下方地址。
 
 ```text
-Explain my scene hierarchy
-Create metallic golden material and attach it to a new sphere
-Find every enemy prefab without a Rigidbody and add one
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#codex/unity-2021.3-compatibility
 ```
 
-**What your agent can do** (tools shown by default):
+已有本地仓库？选择 **Add package from disk**，打开 `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-| Capability | Tool | Example prompt |
+打开 **Window → AI Game Dev**。本地连接选 **Custom**；使用云服务选 **Cloud → Authorize**。找到你的客户端，点击 **Configure**。
+
+> 先发一条只读请求验证连接：“列出当前场景的根对象，不要修改任何内容。”
+
+## 使用
+
+**和智能体对话。** 描述你想要的结果,越具体越好。
+
+```text
+解释我的场景层级
+创建金属质感的金色材质并赋给一个新球体
+找到所有没有 Rigidbody 的敌人预制体并添加一个
+```
+
+**智能体能做什么**(默认显示的工具):
+
+| 能力 | 工具 | 示例提示词 |
 | --- | --- | --- |
-| Scenes and GameObjects | `rql-query`, `rql-mutate` | *"List every disabled GameObject in the open scene"* |
-| Assets and prefabs | `rql-query`, `rql-mutate` | *"Create a red material and assign it to all cubes"* |
-| Console and Editor state | `rql-query` | *"What errors are in the console?"* |
-| C# in the Editor | `csharp-exec` | *"Run C# that places 100 trees at random points on the terrain"* |
-| Tests | `tests-run` | *"Run the EditMode tests and fix what fails"* |
-| Screenshots | `screenshot-isolated` | *"Show me the Player model from the front"* |
-| Packages and Asset Store | `package-*`, `assetstore-*` | *"Install Cinemachine"* |
-| Tool list | `unity-tool-list` | *"Which tools can you use here?"* |
+| 场景和 GameObject | `rql-query`、`rql-mutate` | *“列出当前打开场景中所有被禁用的 GameObject”* |
+| 资源和预制体 | `rql-query`、`rql-mutate` | *“创建一个红色材质并赋给所有立方体”* |
+| 控制台和编辑器状态 | `rql-query` | *“控制台里有哪些错误?”* |
+| 编辑器中的 C# | `csharp-exec` | *“运行 C#,在地形上的随机位置放置 100 棵树”* |
+| 测试 | `tests-run` | *“运行 EditMode 测试并修复失败的部分”* |
+| 截图 | `screenshot-isolated` | *“给我看 Player 模型的正面”* |
+| 包和 Asset Store | `package-*`、`assetstore-*` | *“安装 Cinemachine”* |
+| 工具列表 | `unity-tool-list` | *“你在这里可以使用哪些工具?”* |
 
-You do not learn RQL: the agent writes it and asks `rql-schema` for every source, type and call it needs. Measured in the Unity Editor: the same tasks took about 5× fewer prompt tokens and fewer tool calls than one-tool-per-action tools, at the same success rate ([benchmark](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/benchmark.md)). On a sandbox game world, with RQL an agent needs about 2–3 tool calls and 7–8k tokens per task at 100% success, versus 30–37 calls and 125–170k tokens at 67–91% success with plain reflection tools ([results](https://github.com/IvanMurzak/RQL/blob/main/RESULTS.md#33-rql-vs-conventional-reflection-tools)). More tools are installed but hidden until you show them. Full list: **[Default MCP tools](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md)** or [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools).
+你不需要学习 RQL:智能体会自己编写,并向 `rql-schema` 查询所需的每个数据源、类型和调用。在 Unity 编辑器中实测:完成相同任务时,所需的提示 token 比每个操作一个工具的方式少约 5 倍,工具调用也更少,成功率相同([基准测试](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/benchmark.zh-CN.md))。在一个沙盒游戏世界中,使用 RQL 时,智能体每个任务约需 2–3 次工具调用和 7–8k token,成功率 100%;而使用普通反射工具时需要 30–37 次调用和 125–170k token,成功率 67–91%([结果](https://github.com/IvanMurzak/RQL/blob/main/RESULTS.md#33-rql-vs-conventional-reflection-tools))。其他工具已安装,但在你显示之前处于隐藏状态。完整列表:**[默认 MCP 工具](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/default-mcp-tools.zh-CN.md)** 或 [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools)。
 
-**From the terminal** (starts a headless editor when none is running):
+**在终端中**(没有编辑器运行时会启动一个无界面编辑器):
 
 ```bash
 unity-mcp-cli rql 'objects | where name starts-with "Tree" | count'
@@ -133,7 +55,7 @@ unity-mcp-cli compile ./MyGame
 unity-mcp-cli test ./MyGame --mode PlayMode
 ```
 
-**Your own tool.** A class with `[AiToolType]` and a method with `[AiTool]` is all it takes:
+**自定义工具。** 只需一个带 `[AiToolType]` 的类和一个带 `[AiTool]` 的方法:
 
 ```csharp
 [AiToolType]
@@ -152,14 +74,14 @@ public class Tool_Score
 }
 ```
 
-Keep editor-only tools in an `Editor` folder; elsewhere wrap them in `#if UNITY_EDITOR || UNITY_MCP_RUNTIME ... #endif`, because player builds leave Unity-MCP out by default. Prompts, runtime (in-game) tools and a full example: **[Custom tools and runtime](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/custom-tools.md)**.
+仅编辑器使用的工具请放在 `Editor` 文件夹中；其他位置请用 `#if UNITY_EDITOR || UNITY_MCP_RUNTIME ... #endif` 包裹，因为玩家构建默认不包含 OhMyUnityMCP。提示词、运行时(游戏内)工具和完整示例:**[自定义工具与运行时](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/custom-tools.zh-CN.md)**。
 
-## Client setup
+## 客户端设置
 
-The **Configure** button in the AI Game Developer window, or `unity-mcp-cli setup-mcp <agent> ./MyUnityProject`, writes these files for you (Cloud by default, local with `--transport stdio`). By hand, for a local server: set the plugin to **Custom**, take `<port>` from the window, and use the binary for your platform from `<project>/Library/mcp-server/<rid>/` (`win-x64/gamedev-mcp-server.exe`, `osx-arm64/gamedev-mcp-server`, `linux-x64/gamedev-mcp-server`, …).
+AI Game Dev 窗口中的 **Configure** 按钮,或 `unity-mcp-cli setup-mcp <agent> ./MyUnityProject`,会替你写好这些文件(默认使用 Cloud,加 `--transport stdio` 则使用本地)。若要手动配置本地服务器:把插件设为 **Custom**,从窗口中获取 `<port>`,并使用 `<project>/Library/mcp-server/<rid>/` 中对应你平台的二进制文件(`win-x64/gamedev-mcp-server.exe`、`osx-arm64/gamedev-mcp-server`、`linux-x64/gamedev-mcp-server` 等)。
 
 <details>
-<summary><b>Claude Code</b> — <code>.mcp.json</code> in the project root</summary>
+<summary><b>Claude Code</b> — 项目根目录下的 <code>.mcp.json</code></summary>
 
 ```json
 {
@@ -204,65 +126,58 @@ tool_timeout_sec = 300
 
 </details>
 
-Other agents and manual setup: [Installation guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/installation.md).
+其他智能体和手动设置:[安装指南](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/installation.zh-CN.md)。
 
-## Security and privacy
+## 安全与隐私
 
-**Most private setup:** connection **Custom** (local server on `127.0.0.1`, no account, project data stays on your machine) with **Authorization Token** set to `token` in **Window ▸ AI Game Dev**, then **Configure** again so your agent sends the secret.
+**最私密的设置:** 连接方式选 **Custom**(本地服务器运行在 `127.0.0.1`,无需账号,项目数据保留在你的电脑上),并在 **Window ▸ AI Game Dev** 中把 **Authorization Token** 设为 `token`,然后再次点击 **Configure**,让智能体发送该密钥。
 
-✅ **The plugin opens no port** — it connects out to the MCP server.\
-✅ **Local server on loopback** — `gamedev-mcp-server` binds to `127.0.0.1` unless you set `MCP_BIND` for hosting.\
-✅ **Origin checks** — browser requests with a non-allowed `Origin` are rejected (403) in every auth mode.\
-✅ **Auth modes** — `none` (local default), `token` (one shared secret the agent and the plugin must both send), `oauth` (ai-game.dev account).\
-✅ **Cloud relay** — a stateless relay: it routes tool calls between your agent and the Editor without inspecting or persisting their contents, and does not collect conversations, source code, project files, assets or scene data. It records MCP event metadata (event type, timing, status, session identifiers, the tool, prompt or resource name, error details), used within a rolling 90-day window ([Privacy Policy](https://ai-game.dev/legal/privacy)).\
-⚠️ **Not protected** — in `none` mode any process on your machine that reaches the port can call tools, and tools run with Editor rights (`csharp-exec` runs C#). Use `token` mode on shared machines.
+✅ **插件不开放任何端口** — 它主动向外连接 MCP 服务器。\
+✅ **本地服务器仅监听回环地址** — `gamedev-mcp-server` 绑定到 `127.0.0.1`,除非你为托管设置了 `MCP_BIND`。\
+✅ **来源检查** — 在所有认证模式下,带有不被允许的 `Origin` 的浏览器请求都会被拒绝(403)。\
+✅ **认证模式** — `none`(本地默认)、`token`(智能体和插件都必须发送的同一个共享密钥)、`oauth`(ai-game.dev 账号)。\
+✅ **Cloud 中继** — 无状态中继:它在你的智能体和编辑器之间转发工具调用,不检查也不持久保存其内容,也不收集对话、源代码、项目文件、资源或场景数据。它会记录 MCP 事件元数据(事件类型、时间、状态、会话标识符、工具、提示或资源名称、错误详情),这些数据在滚动的 90 天窗口内使用([隐私政策](https://ai-game.dev/legal/privacy))。\
+⚠️ **不受保护的情况** — 在 `none` 模式下,你电脑上任何能访问该端口的进程都可以调用工具,而工具以编辑器权限运行(`csharp-exec` 会运行 C#)。在共享电脑上请使用 `token` 模式。
 
-Server options and Docker: [MCP server and connection](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/mcp-server.md).
+服务器选项和 Docker:[MCP 服务器与连接](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/mcp-server.zh-CN.md)。
 
-## Extensions
+## 扩展
 
-Extensions are optional UPM packages that add tools for specific Unity features.
+扩展是可选的 UPM 包,为特定的 Unity 功能添加工具。
 
 ```bash
 unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine ./MyUnityProject
 ```
 
-| Extension | Adds | Requires |
+| 扩展 | 新增 | 依赖 |
 | --- | --- | --- |
-| [Animation](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Animation/README.md) | AnimationClips and AnimatorControllers |  |
-| [Cinemachine](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Cinemachine/README.md) | Virtual cameras, targets and the camera pipeline | `com.unity.cinemachine` 3.1.6+ |
-| [InputSystem](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/InputSystem/README.md) | Input action assets, maps, actions and bindings | `com.unity.inputsystem` 1.8.2+ |
-| [Navigation](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Navigation/README.md) | NavMesh surfaces, baking, agents and links | `com.unity.ai.navigation` 1.1.7+ |
-| [ParticleSystem](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/ParticleSystem/README.md) | ParticleSystem emission, shape, curves and gradients |  |
-| [ProBuilder](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/ProBuilder/README.md) | Editable meshes: shapes, extrude, bevel, materials | `com.unity.probuilder` 5.2.4+ |
-| [Splines](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Splines/README.md) | Spline containers, knots and tangents | `com.unity.splines` 2.8.4+ |
-| [Terrain](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Terrain/README.md) | Terrains: heightmaps, sculpting and sampling |  |
-| [Tilemap](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Tilemap/README.md) | Grids and tilemaps: paint, fill and read tiles | `com.unity.2d.tilemap.extras` 3.1.3+ |
-| [Timeline](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Timeline/README.md) | Timeline assets, tracks, clips and markers | `com.unity.timeline` 1.8.12+ |
+| [Animation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Animation/README.md) | AnimationClip 和 AnimatorController |  |
+| [Cinemachine](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Cinemachine/README.md) | 虚拟相机、目标和相机管线 | `com.unity.cinemachine` 3.1.6+ |
+| [InputSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/InputSystem/README.md) | 输入动作资源、映射、动作和绑定 | `com.unity.inputsystem` 1.8.2+ |
+| [Navigation](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Navigation/README.md) | NavMesh 表面、烘焙、代理和链接 | `com.unity.ai.navigation` 1.1.7+ |
+| [ParticleSystem](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ParticleSystem/README.md) | ParticleSystem 的发射、形状、曲线和渐变 |  |
+| [ProBuilder](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/ProBuilder/README.md) | 可编辑网格:形状、挤出、倒角、材质 | `com.unity.probuilder` 5.2.4+ |
+| [Splines](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Splines/README.md) | 样条容器、节点和切线 | `com.unity.splines` 2.8.4+ |
+| [Terrain](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Terrain/README.md) | 地形:高度图、雕刻和采样 |  |
+| [Tilemap](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Tilemap/README.md) | Grid 和 Tilemap:绘制、填充和读取瓦片 | `com.unity.2d.tilemap.extras` 3.1.3+ |
+| [Timeline](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/extensions/Timeline/README.md) | Timeline 资源、轨道、片段和标记 | `com.unity.timeline` 1.8.12+ |
 
-Required Unity packages install with the extension. You can also install extensions from the **Extensions** section of the AI Game Developer window.
+所需的 Unity 包会随扩展一起安装。也可以在 AI Game Dev 窗口的 **Extensions** 部分安装扩展。
 
-## Documentation
+## 文档
 
-| Page | What is in it |
+| 页面 | 内容 |
 | --- | --- |
-| [Installation guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/installation.md) | Install options, connecting an agent, manual MCP config, team settings, uninstall |
-| [Benchmark](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/benchmark.md) | Unity Editor and sandbox measurements: tokens, tool calls and success with RQL tools |
-| [Default MCP tools](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md) | Every built-in tool, RQL sources, tools removed in 1.0.0 and their RQL equivalents |
-| [Custom tools and runtime](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/custom-tools.md) | Write tools and prompts; use MCP inside your game |
-| [MCP server and connection](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/mcp-server.md) | Cloud and Custom modes, plugin environment variables, local server |
-| [Docker deployment](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/DOCKER_DEPLOYMENT.md) | Run the MCP server in a container |
-| [Disable in CI](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/ci-disable.md) | Keep the plugin out of ordinary CI test runs |
-| [CLI reference](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) | Every `unity-mcp-cli` command and option |
-| [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki) | Tutorials, guides and FAQ |
-| [Development guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/Development.md) | Repository layout, code style, tests and CI for contributors |
+| [安装指南](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/installation.zh-CN.md) | 安装方式、连接智能体、手动 MCP 配置、团队设置、卸载 |
+| [基准测试](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/benchmark.zh-CN.md) | Unity 编辑器和沙盒中的测量:使用 RQL 工具时的 token、工具调用和成功率 |
+| [默认 MCP 工具](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/default-mcp-tools.zh-CN.md) | 所有内置工具、RQL 数据源、1.0.0 中移除的工具及其 RQL 等价写法 |
+| [自定义工具与运行时](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/custom-tools.zh-CN.md) | 编写工具和提示词;在游戏中使用 MCP |
+| [MCP 服务器与连接](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/mcp-server.zh-CN.md) | Cloud 和 Custom 模式、插件环境变量、本地服务器 |
+| [Docker 部署](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/DOCKER_DEPLOYMENT.zh-CN.md) | 在容器中运行 MCP 服务器 |
+| [在 CI 中禁用](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/ci-disable.zh-CN.md) | 让插件不参与普通的 CI 测试运行 |
+| [CLI 参考](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/cli/docs/README.zh-CN.md) | `unity-mcp-cli` 的所有命令和选项 |
+| [开发指南](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/docs/dev/Development.zh-CN.md) | 面向贡献者:仓库结构、代码风格、测试和 CI |
 
-Related: [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) (the shared MCP server) · [ai-game.dev](https://ai-game.dev) · [Discord](https://discord.gg/cfbdMZX99G)
+## 许可证
 
-## Contributing
-
-Ideas, bug reports and pull requests are welcome. Read the [Development guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/Development.md), fork the repository, open `./Unity-MCP-Plugin` in Unity, and send a pull request to `main`. If the project helps you, please give it a star.
-
-## License
-
-**Free for game development, commercial games included.** The plugin is [Apache-2.0](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE). It uses [RQL](https://github.com/IvanMurzak/RQL) and [Code-Exec](https://github.com/IvanMurzak/Code-Exec), licensed under PolyForm Shield 1.0.0: that license restricts only companies that build competing AI tools for game development. Game developers can use everything freely.
+**可免费用于游戏开发,包括商业游戏。** 插件采用 [Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/codex/unity-2021.3-compatibility/LICENSE) 许可证。它使用了 [RQL](https://github.com/IvanMurzak/RQL) 和 [Code-Exec](https://github.com/IvanMurzak/Code-Exec),二者采用 PolyForm Shield 1.0.0 许可证:该许可证仅限制开发与之竞争的游戏开发 AI 工具的公司。游戏开发者可以自由使用全部内容。
