@@ -121,7 +121,7 @@ plain and buffered log storage; clearing retains a writable empty file if Window
 ## Independent releases
 
 ```text
-GitHub: IvanMurzak/Unity-MCP
+GitHub: sanshiyiye/OhMyUnityMCP
 ├── 1.1.0                                             core release, core CLI, signed core UPM
 ├── com.ivanmurzak.unity.mcp.animation/2.0.1
 │   ├── com.ivanmurzak.unity.mcp.animation-2.0.1.tgz     signed native UPM archive
@@ -142,10 +142,10 @@ python commands/extensions.py bump --only Terrain --version 2.0.2
 python commands/extension_release.py plan --only Terrain
 ```
 
-The bump updates only that package's version, installer constant and pinned README download.
-After green CI and review, publish through the workspace Train's `extensions release --engine
-unity` lever, which dispatches `release_extensions.yml` on an exact main commit. A dry run tests
-and signs without publishing. Signing uses the existing Unity-MCP UPM credentials and namespace.
+The bump updates the package version and installer constant.
+After green CI and review, dispatch `release_extensions.yml` on the OhMyUnityMCP repository.
+A dry run tests and signs with the configured UPM credentials. Publishing requires the
+OpenUPM registrations to route the selected packages to this repository.
 Original `.meta` GUIDs and installer asset bytes produce the installer archive without starting
 another editor. Native archives must contain an attestation and the exact component sources;
 draft retries reuse already uploaded archives and refuse changed existing assets.
@@ -246,8 +246,8 @@ The Extensions section of the plugin window installs and offers the same version
 `unity-mcp-cli install-extension` installs the version for the plugin release the project runs and
 fails with the reason when none is published.
 
-OpenUPM registrations point to this repository with each package's literal `gitTagPrefix` and
-its signed archive's filename prefix. The core registration excludes extension tags. OpenUPM
+Publishing requires OpenUPM registrations with each package's literal `gitTagPrefix` and its signed
+archive's filename prefix. The core registration excludes extension tags. OpenUPM
 continues to serve unchanged historical versions. CLI installation keeps the existing package
 IDs and resolves each package's OpenUPM version for the plugin the project runs; source code is not
 cloned to install it.

@@ -6,7 +6,7 @@ AI アシスタントから Unity のシーンを調べ、Prefab の参照切れ
 
 `[AiTool]` でプロジェクト固有の C# メソッドをツールとして公開できます。このリポジトリには Unity プラグインと CLI があり、ローカル接続には共有の [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) を使います。
 
-[IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) を基に Unity 2021.3 対応を維持するフォークです。パッケージ ID は `com.ivanmurzak.unity.mcp` のままです。2021.3 ではマテリアルバリアントと Prefab から削除された子の情報は取得できません。
+Unity-MCP (Ivan Murzak) を基に Unity 2021.3 対応を維持するフォークです。パッケージ ID は `com.ivanmurzak.unity.mcp` のままです。2021.3 ではマテリアルバリアントと Prefab から削除された子の情報は取得できません。
 
 ## クイックスタート
 

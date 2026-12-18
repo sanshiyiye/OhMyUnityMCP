@@ -8,7 +8,7 @@
 - **标签：** `latest` 以及发布版本号 `X.Y.Z`
 - **端口：** `8080`（已暴露）
 
-你的 Unity 项目中仍然需要安装 [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) 插件，并将其设置为 **Custom** 模式且填写服务器的 URL（参见[连接模式](mcp-server.zh-CN.md#连接模式)）。
+你的 Unity 项目中仍然需要安装 [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.zh-CN.md) 插件，并将其设置为 **Custom** 模式且填写服务器的 URL（参见[连接模式](mcp-server.zh-CN.md#连接模式)）。
 
 ![Docker 启动](img/editor/docker-launch.gif)
 

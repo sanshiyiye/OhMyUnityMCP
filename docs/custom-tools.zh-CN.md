@@ -271,5 +271,4 @@ public static class ChessGameAI
 ## 更多
 
 - 内置工具：[默认 MCP 工具](default-mcp-tools.zh-CN.md)
-- 作为工具包示例的扩展：[`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
+- 作为工具包示例的扩展：[`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)

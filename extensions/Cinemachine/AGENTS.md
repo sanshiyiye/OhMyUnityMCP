@@ -4,7 +4,7 @@ Unity package `com.ivanmurzak.unity.mcp.cinemachine` — **Cinemachine** (`com.u
 no MCP tools: an RQL module for Unity-MCP's `rql-query` /
 `rql-mutate` (the `cinemachine` source with `CreateCamera` / `EnsureBrain`, CinemachineCamera `SetBody` / `SetAim` /
 `SetNoise` / `SetTargets`, pipeline members `body` / `aim` / `noise` / `extensions`, and a guide rendered into the
-`unity-rql` skill). An extension of [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP)
+`unity-rql` skill). An extension of [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP)
 (`com.ivanmurzak.unity.mcp`), generated from `Unity-AI-Tools-Template`; the former tool → RQL table is in `README.md`.
 
 ## Layout and commands

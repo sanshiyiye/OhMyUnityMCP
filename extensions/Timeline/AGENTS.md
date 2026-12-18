@@ -3,7 +3,7 @@
 Unity package `com.ivanmurzak.unity.mcp.timeline` — **Unity Timeline** (`com.unity.timeline`) for AI agents. It
 ships no MCP tools: an RQL module for Unity-MCP's `rql-query` / `rql-mutate` (create `TimelineAsset`s, add/remove tracks,
 add and time clips, place markers, bind a `PlayableDirector` and its per-track scene bindings). An extension of
-[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`), generated from
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`), generated from
 `Unity-AI-Tools-Template`; the former tool → RQL table is in `README.md`.
 
 ## Layout and commands

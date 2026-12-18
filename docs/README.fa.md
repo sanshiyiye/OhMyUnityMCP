@@ -8,7 +8,7 @@
 
 با `[AiTool]` متدهای C# پروژه را به ابزار تبدیل کنید. این مخزن شامل افزونهٔ Unity و CLI است. اتصال محلی از سرور مشترک [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) استفاده می‌کند.
 
-این انشعاب از [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) را برای پروژه‌های Unity 2021.3 نگهداری می‌کنیم. شناسهٔ بسته همچنان `com.ivanmurzak.unity.mcp` است. در نسخهٔ 2021.3 اطلاعات گونه‌های متریال و فرزندان حذف‌شدهٔ Prefab در دسترس نیست.
+این انشعاب از Unity-MCP (Ivan Murzak) را برای پروژه‌های Unity 2021.3 نگهداری می‌کنیم. شناسهٔ بسته همچنان `com.ivanmurzak.unity.mcp` است. در نسخهٔ 2021.3 اطلاعات گونه‌های متریال و فرزندان حذف‌شدهٔ Prefab در دسترس نیست.
 
 ## شروع سریع
 

@@ -8,7 +8,7 @@ Ejecuta el servidor MCP en un contenedor, para alojamiento en la nube o un entor
 - **Etiquetas:** `latest` y versiones de lanzamiento `X.Y.Z`
 - **Puerto:** `8080` (expuesto)
 
-Sigues necesitando el plugin [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) en tu proyecto de Unity, configurado en modo **Custom** con la URL del servidor (consulta los [modos de conexión](mcp-server.es.md#modos-de-conexión)).
+Sigues necesitando el plugin [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.es.md) en tu proyecto de Unity, configurado en modo **Custom** con la URL del servidor (consulta los [modos de conexión](mcp-server.es.md#modos-de-conexión)).
 
 ![Docker launch](img/editor/docker-launch.gif)
 

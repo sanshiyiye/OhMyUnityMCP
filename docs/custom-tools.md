@@ -2,7 +2,7 @@
 
 # Custom tools and runtime
 
-Add your own **MCP tools** and **prompts** in project code, and use MCP inside a built game. Back to the [README](https://github.com/IvanMurzak/Unity-MCP#readme).
+Add your own **MCP tools** and **prompts** in project code, and use MCP inside a built game. Back to the [README](https://github.com/sanshiyiye/OhMyUnityMCP#readme).
 
 The plugin finds these by attribute and sends them to the MCP server, so every connected agent sees them. Agents that read Skills get them in the next skill generation.
 
@@ -271,5 +271,4 @@ public static class ChessGameAI
 ## More
 
 - Built-in tools: [Default MCP tools](default-mcp-tools.md)
-- Extensions as examples of tool packs: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
+- Extensions as examples of tool packs: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)

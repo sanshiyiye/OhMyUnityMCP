@@ -2,8 +2,7 @@
   "name": "com.ivanmurzak.unity.mcp.navigation",
   "displayName": "AI Navigation",
   "author": {
-    "name": "Ivan Murzak",
-    "url": "https://github.com/IvanMurzak"
+    "name": "Ivan Murzak"
   },
   "keywords": [
     "Navigation",

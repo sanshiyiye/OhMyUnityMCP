@@ -5,7 +5,7 @@ Unity package `com.ivanmurzak.unity.mcp.navigation` — wraps Unity's **AI Navig
 RQL module for Unity-MCP's `rql-query` / `rql-mutate` (surface `Bake()` / `Clear()`, agent `SetDestination`, agent-type
 bake settings and areas via the `navigation` source, name views of agent types / areas / masks, and a guide rendered
 into the `unity-rql` skill). An
-extension of [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`),
+extension of [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`),
 generated from `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands

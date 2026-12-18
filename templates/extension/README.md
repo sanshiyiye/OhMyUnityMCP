@@ -4,11 +4,11 @@
 > version-specific projects. Workflow files in this scaffold are inert `.yml-sample` examples.
 > Creating another first-party extension repository or activating its old release workflows is unnecessary.
 
-<h1 align="center"><a href="https://github.com/IvanMurzak/Unity-MCP/blob/main/templates/extension/README.md">Unity AI Tools Template</a></h1>
+<h1 align="center"><a href="https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/templates/extension/README.md">Unity AI Tools Template</a></h1>
 
 <img width="100%" alt="Stats" src="https://github.com/IvanMurzak/Unity-AI-Tools-Template/raw/main/docs/img/ai-template-glitch.gif"/>
 
-Template for AI MCP Tools for [AI Game Developer (Unity-MCP)](https://github.com/IvanMurzak/Unity-MCP). Use this template to create your custom MCP tools for Unity Engine in 30 minutes. Read more about custom MCP tools [here](https://github.com/IvanMurzak/Unity-MCP?tab=readme-ov-file#add-custom-mcp-tool).
+Template for AI MCP Tools for [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP). Use this template to create your custom MCP tools for Unity Engine in 30 minutes. Read more about custom MCP tools [here](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/custom-tools.md).
 
 This template repository is designed to be easily updated into a real Unity package. Please follow the instruction bellow, it will help you to go through the entire process of package creation, distribution and installing.
 
@@ -69,7 +69,7 @@ Open `Unity-Package/Packages/YOUR_PACKAGE_ID_LOWERCASE/package.json` and update:
 ### 6️⃣ Teach AI agents your feature (RQL first)
 
 AI Game Developer gives agents three generic tools: `rql-query`, `rql-mutate` and `rql-schema`
-([RQL](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/dev/rql.md), a query language over the Unity scene, assets and
+([RQL](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/dev/rql.md), a query language over the Unity scene, assets and
 Editor). An extension does **not** add MCP tools for reading or editing data. It adds an **RQL module** that teaches RQL its
 types, and a short guide that is rendered into the `unity-rql` skill agents read. The template ships a working example in
 `Unity-Package/Packages/YOUR_PACKAGE_ID_LOWERCASE/Editor/Scripts/Rql/` (replace it with your feature):
@@ -108,7 +108,7 @@ that span frames), or calls to external processes. Decide where it runs:
 - **Editor** (`Unity-Package/Packages/YOUR_PACKAGE_ID_LOWERCASE/Editor`): Edit and Play Mode, Editor API, not in game builds.
 - **Runtime** (`Unity-Package/Packages/YOUR_PACKAGE_ID_LOWERCASE/Runtime`): Edit and Play Mode, and game builds that define `UNITY_MCP_RUNTIME` (keep the asmdef constraint `UNITY_EDITOR || UNITY_MCP_RUNTIME`), no Editor API.
 
-> Read detailed instructions about custom tool development [here](https://github.com/IvanMurzak/Unity-MCP?tab=readme-ov-file#add-custom-mcp-tool).
+> Read detailed instructions about custom tool development [here](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/custom-tools.md).
 
 ```csharp
 [AiToolType]

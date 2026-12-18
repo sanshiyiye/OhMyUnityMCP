@@ -75,7 +75,7 @@ jobs:
             3. Upload the .alf, pick "Unity Personal", download the .ulf.
             4. Store the FULL CONTENTS of the .ulf as the UNITY_LICENSE secret
                (IvanMurzak is a personal account -> per-repo secret):
-                   gh secret set UNITY_LICENSE --repo IvanMurzak/Unity-MCP < Unity_vXXXX.ulf
+                   gh secret set UNITY_LICENSE --repo sanshiyiye/OhMyUnityMCP < Unity_vXXXX.ulf
             5. Ensure UNITY_EMAIL and UNITY_PASSWORD secrets are also set —
                game-ci requires all three for a Personal license.
 

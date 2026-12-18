@@ -15,7 +15,7 @@ import urllib.request
 
 from extensions import ROOT, check_published, read, validate
 
-SLUG = 'IvanMurzak/Unity-MCP'
+SLUG = 'sanshiyiye/OhMyUnityMCP'
 
 
 def run(args):
@@ -56,7 +56,7 @@ def release(row):
             return None
         raise RuntimeError('Cannot inspect component release: ' + result.stderr[:300])
     url = json.loads(result.stdout)['apiUrl']
-    if not re.fullmatch(r'https://api\.github\.com/repos/IvanMurzak/Unity-MCP/releases/\d+', url):
+    if not re.fullmatch(rf'https://api\.github\.com/repos/{re.escape(SLUG)}/releases/\d+', url):
         raise ValueError('Unexpected component release identity')
     return json.loads(checked(['gh', 'api', url]))
 

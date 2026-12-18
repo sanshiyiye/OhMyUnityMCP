@@ -3,7 +3,7 @@
 Unity package `com.ivanmurzak.unity.mcp.inputsystem` — makes Unity's **Input System** (`com.unity.inputsystem`)
 available to Unity-MCP's RQL tools (`rql-query` / `rql-mutate`; no extension MCP tools): the `input` source
 (assets, layouts, interactions, processors, `CreateAsset`), and InputActionAsset maps / actions / bindings / control
-schemes as writable views with add / remove methods. An extension of [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP)
+schemes as writable views with add / remove methods. An extension of [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP)
 (`com.ivanmurzak.unity.mcp`), generated from `Unity-AI-Tools-Template`; the user-facing tool list is in
 `README.md`.
 

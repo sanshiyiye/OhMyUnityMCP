@@ -6,7 +6,7 @@ Unity Editor में अपने AI सहायक से सीन की �
 
 `[AiTool]` से अपने प्रोजेक्ट के C# मेथड को टूल बनाएँ। इस रिपॉज़िटरी में Unity प्लगइन और CLI हैं। लोकल कनेक्शन साझा [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) इस्तेमाल करता है।
 
-यह [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) का फ़ोर्क है जिसे हम Unity 2021.3 के लिए बनाए रखते हैं। पैकेज ID `com.ivanmurzak.unity.mcp` ही है। 2021.3 में मटीरियल वेरिएंट और प्रीफ़ैब से हटाए गए चाइल्ड की जानकारी उपलब्ध नहीं है।
+यह Unity-MCP (Ivan Murzak) का फ़ोर्क है जिसे हम Unity 2021.3 के लिए बनाए रखते हैं। पैकेज ID `com.ivanmurzak.unity.mcp` ही है। 2021.3 में मटीरियल वेरिएंट और प्रीफ़ैब से हटाए गए चाइल्ड की जानकारी उपलब्ध नहीं है।
 
 ## जल्दी शुरू करें
 

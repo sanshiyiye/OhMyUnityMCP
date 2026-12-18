@@ -10,7 +10,7 @@
 - **الوسوم:** `latest` وإصدارات الإطلاق `X.Y.Z`
 - **المنفذ:** `8080` (مكشوف)
 
-ما زلت بحاجة إلى إضافة [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) في مشروع Unity الخاص بك، مضبوطة على وضع **Custom** مع عنوان URL للخادم (راجع [أوضاع الاتصال](mcp-server.ar.md#أوضاع-الاتصال)).
+ما زلت بحاجة إلى إضافة [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.ar.md) في مشروع Unity الخاص بك، مضبوطة على وضع **Custom** مع عنوان URL للخادم (راجع [أوضاع الاتصال](mcp-server.ar.md#أوضاع-الاتصال)).
 
 </div>
 

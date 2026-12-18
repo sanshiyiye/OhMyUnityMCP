@@ -279,13 +279,11 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
 
         private void SetupSocialButtons(VisualElement root)
         {
-            var discordIcon = EditorAssetLoader.LoadAssetAtPath<Texture2D>(_discordIconPaths);
             var githubIcon = EditorAssetLoader.LoadAssetAtPath<Texture2D>(_githubIconPaths);
             var starIcon = EditorAssetLoader.LoadAssetAtPath<Texture2D>(_starIconPaths);
 
             SetupSocialButton(root, "btnGitHubStar", "btnGitHubStarIcon", starIcon, URL_GitHub, "Star on GitHub");
-            SetupSocialButton(root, "btnGitHubIssue", "btnGitHubIssueIcon", githubIcon, URL_GitHubIssues, "Report an issue on GitHub");
-            SetupSocialButton(root, "btnDiscordHelp", "btnDiscordHelpIcon", discordIcon, URL_Discord, "Get help on Discord");
+            SetupSocialButton(root, "btnDocumentation", "btnDocumentationIcon", githubIcon, URL_Documentation, "Open the OhMyUnityMCP installation guide");
         }
 
         private static void SetupSocialButton(VisualElement root, string buttonName, string iconName, Texture2D? icon, string url, string tooltip)

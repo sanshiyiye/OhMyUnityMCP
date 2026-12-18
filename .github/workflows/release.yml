@@ -14,8 +14,8 @@ name: release
 # deploy-cli-to-npm) -> tag + GitHub Release (the signed UPM tarball OpenUPM picks up) -> Discord ->
 # post-publish registry verification.
 #
-#   gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main -f dry_run=true   # tests + builds, publishes nothing
-#   gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                   # real release
+#   gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main -f dry_run=true   # tests + builds, publishes nothing
+#   gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main                   # real release
 on:
   workflow_dispatch:
     inputs:
@@ -254,7 +254,7 @@ jobs:
   # signed UPM tarball. This reverses PR #776's soft-fail design (see
   # docs/openupm-signing.md for the blocking-semantics rationale).
   #
-  # Required repo secrets (configure via `gh secret set --repo IvanMurzak/Unity-MCP <NAME>`):
+  # Required repo secrets (configure via `gh secret set --repo sanshiyiye/OhMyUnityMCP <NAME>`):
   #   - UPM_SERVICE_ACCOUNT_KEY_ID
   #   - UPM_SERVICE_ACCOUNT_KEY_SECRET
   #   - UPM_ORG_ID

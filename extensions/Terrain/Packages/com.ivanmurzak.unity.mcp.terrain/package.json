@@ -2,8 +2,7 @@
   "name": "com.ivanmurzak.unity.mcp.terrain",
   "displayName": "AI Terrain",
   "author": {
-    "name": "Ivan Murzak",
-    "url": "https://github.com/IvanMurzak"
+    "name": "Ivan Murzak"
   },
   "keywords": [
     "Terrain",

@@ -6,11 +6,10 @@
 [![Docker Image](https://img.shields.io/docker/image-size/aigamedeveloper/mcp-server/latest?label=Docker%20Image&logo=docker&labelColor=333A41 'Docker Image')](https://hub.docker.com/r/aigamedeveloper/mcp-server)
 [![Unity Editor](https://img.shields.io/badge/Editor-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Editor supported')](https://unity.com/releases/editor/archive)
 [![Unity Runtime](https://img.shields.io/badge/Runtime-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Runtime supported')](https://unity.com/releases/editor/archive)
-[![r](https://github.com/IvanMurzak/Unity-MCP/workflows/release/badge.svg 'Tests Passed')](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release.yml)</br>
-[![Discord](https://img.shields.io/badge/Discord-Join-7289da?logo=discord&logoColor=white&labelColor=333A41 'Join')](https://discord.gg/cfbdMZX99G)
+[![r](https://github.com/sanshiyiye/OhMyUnityMCP/workflows/release/badge.svg 'Tests Passed')](https://github.com/sanshiyiye/OhMyUnityMCP/actions/workflows/release.yml)</br>
 [![OpenUPM](https://img.shields.io/badge/dynamic/json?labelColor=333A41&label=Downloads&query=%24.downloads&suffix=%2Fmonth&url=https%3A%2F%2Fpackage.openupm.com%2Fdownloads%2Fpoint%2Flast-month%2Fcom.ivanmurzak.unity.mcp)](https://openupm.com/packages/com.ivanmurzak.unity.mcp/)
-[![Stars](https://img.shields.io/github/stars/IvanMurzak/Unity-MCP 'Stars')](https://github.com/IvanMurzak/Unity-MCP/stargazers)
-[![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&labelColor=333A41)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/sanshiyiye/OhMyUnityMCP 'Stars')](https://github.com/sanshiyiye/OhMyUnityMCP/stargazers)
+[![License](https://img.shields.io/github/license/sanshiyiye/OhMyUnityMCP?label=License&labelColor=333A41)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
   [English](Development.md) | [中文](Development.zh-CN.md) | <b>日本語</b> | [Español](Development.es.md) | [فارسی](Development.fa.md) | [हिन्दी](Development.hi.md) | [العربية](Development.ar.md)
@@ -18,8 +17,6 @@
 </div>
 
 このドキュメントでは、Unity-MCP の内部構造、設計、コードスタイル、および主要な原則について説明します。コントリビューターの方、またはプロジェクトを深く理解したい方はご活用ください。
-
-> **[💬 Discord サーバーに参加](https://discord.gg/cfbdMZX99G)** - 質問したり、作品を紹介したり、他の開発者と交流しましょう！
 
 ## 目次
 
@@ -56,8 +53,6 @@
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # ビジョン & ゴール
 
 AI はゲーム開発において重要な役割を果たしている（もしくは既にそうなっている）と私たちは考えています。`Claude`、`Copilot`、`Cursor` など、常に進化し続ける優れた AI インターフェースが存在します。私たちはゲーム開発をこれらのツールと「対立」させるのではなく「連携」させます。Unity MCP は孤立したチャットウィンドウではなく、Unity Engine エコシステムにおける AI システムの基盤です。
@@ -70,8 +65,6 @@ AI はゲーム開発において重要な役割を果たしている（もし�
 - Unity Engine を中心とした最先端の AI 技術を維持・サポートし続ける
 
 ---
-
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 # 前提条件
 
@@ -89,14 +82,12 @@ AI はゲーム開発において重要な役割を果たしている（もし�
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # ローカル開発環境のセットアップ
 
 1. **リポジトリをクローンする**
    ```bash
-   git clone https://github.com/IvanMurzak/Unity-MCP.git
-   cd Unity-MCP
+   git clone https://github.com/sanshiyiye/OhMyUnityMCP.git
+   cd OhMyUnityMCP
    ```
 
 2. **Unity でプラグインを開く**
@@ -127,17 +118,13 @@ AI はゲーム開発において重要な役割を果たしている（もし�
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # コントリビュート
 
 一緒に輝かしいゲーム開発の未来を作りましょう。プロジェクトにコントリビュートしてください。このドキュメントを参考にプロジェクトの構造と仕組みを理解してください。
 
-1. [プロジェクトをフォークする](https://github.com/IvanMurzak/Unity-MCP/fork)
+1. [プロジェクトをフォークする](https://github.com/sanshiyiye/OhMyUnityMCP/fork)
 2. 改善を加え、コードスタイルに従う
-3. [プルリクエストを作成する](https://github.com/IvanMurzak/Unity-MCP/compare)
-
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
+3. [プルリクエストを作成する](https://github.com/sanshiyiye/OhMyUnityMCP/compare)
 
 # プロジェクト構造
 
@@ -320,8 +307,6 @@ graph LR
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # コードスタイル
 
 このプロジェクトは一貫した C# コーディングパターンに従います。すべての新しいコードはこれらの規約に従う必要があります。
@@ -479,8 +464,6 @@ Provide position, rotation, and scale to minimize subsequent operations.")]
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # テストの実行
 
 テストは5つの Unity バージョン（2022.3、6000.0、6000.3、6000.6、6000.7）と2つの OS（Windows、Ubuntu）の組み合わせで3つのモードをカバーし、合計30の組み合わせがあります。
@@ -536,8 +519,6 @@ python commands/run_unity_tests.py --unity-path "<path to the Unity editor execu
 
 ---
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
-
 # CI/CD
 
 このプロジェクトは、ビルド、テスト、デプロイプロセスを調整する複数のワークフローを持つ GitHub Actions を使用した包括的な CI/CD パイプラインを実装しています。
@@ -562,8 +543,8 @@ python commands/run_unity_tests.py --unity-path "<path to the Unity editor execu
 **目的:** リリースプロセス全体を調整するメインリリースワークフロー
 
 ```bash
-gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main -f dry_run=true   # すべてのテストとビルドを実行し、何も公開しない
-gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                   # 本番リリース
+gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main -f dry_run=true   # すべてのテストとビルドを実行し、何も公開しない
+gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main                   # 本番リリース
 ```
 
 **プロセス:**
@@ -610,7 +591,6 @@ gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                  
 
 > MCP Server の NuGet パッケージと Docker イメージのデプロイは共有リポジトリ [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) に移動しました（Docker: [`aigamedeveloper/mcp-server`](https://hub.docker.com/r/aigamedeveloper/mcp-server)）。
 
-
 ## 技術スタック
 
 - **CI プラットフォーム:** GitHub Actions
@@ -632,5 +612,3 @@ gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                  
 1. **GitHub Releases** - Unity インストーラーパッケージと署名済み UPM パッケージ
 2. **npm** - `unity-mcp-cli` パッケージ
 3. **OpenUPM** - Unity プラグインパッケージ（GitHub リリースから自動同期）
-
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)

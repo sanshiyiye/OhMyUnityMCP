@@ -2,8 +2,7 @@
   "name": "com.ivanmurzak.unity.mcp.inputsystem",
   "displayName": "AI InputSystem",
   "author": {
-    "name": "Ivan Murzak",
-    "url": "https://github.com/IvanMurzak"
+    "name": "Ivan Murzak"
   },
   "keywords": [
     "Input System",

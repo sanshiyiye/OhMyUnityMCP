@@ -301,7 +301,5 @@ public static class ChessGameAI
 ## المزيد
 
 - الأدوات المدمجة: [أدوات MCP الافتراضية](default-mcp-tools.ar.md)
-- الإضافات كأمثلة على حزم الأدوات: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- ‏[Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
-
+- الإضافات كأمثلة على حزم الأدوات: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)
 </div>

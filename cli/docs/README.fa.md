@@ -1,17 +1,18 @@
 <div align="center">
 
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/cli-hero.svg" alt="unity-mcp-cli: نصب Unity و پلاگین AI Game Developer، اتصال عامل‌های هوش مصنوعی، اجرای ابزارها، کامپایل و تست از ترمینال" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sanshiyiye/OhMyUnityMCP/main/docs/img/readme/cli-hero.svg" alt="unity-mcp-cli: نصب Unity و پلاگین AI Game Developer، اتصال عامل‌های هوش مصنوعی، اجرای ابزارها، کامپایل و تست از ترمینال" width="100%"></p>
 
 [![unity-mcp-cli on npm](https://img.shields.io/npm/v/unity-mcp-cli?label=CLI&logo=npm&style=for-the-badge&labelColor=0F172A&logoColor=white&color=BE185D)](https://www.npmjs.com/package/unity-mcp-cli) [![Node.js 22.14 or newer](https://img.shields.io/badge/Node.js-22.14%2B-0E7490?logo=nodedotjs&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://nodejs.org/) [![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-0E7490?logo=unity&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://unity.com/releases/editor/archive)\
-[![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&style=for-the-badge&labelColor=0F172A&logoColor=white&color=047857)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://discord.gg/cfbdMZX99G) [![Stand with Ukraine](https://raw.githubusercontent.com/IvanMurzak/IvanMurzak/main/images/ukraine/flag-badge.svg)](https://stand-with-ukraine.pp.ua)
+[![License](https://img.shields.io/github/license/sanshiyiye/OhMyUnityMCP?label=License&style=for-the-badge&labelColor=0F172A&logoColor=white&color=047857)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)
 
-<b>[English](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) | [中文](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.zh-CN.md) | [日本語](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.ja.md) | [Español](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.es.md) | [हिन्दी](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.hi.md) | [العربية](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.ar.md)</b>
+
+<b>[English](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/README.md) | [中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.zh-CN.md) | [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.ja.md) | [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.es.md) | [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.hi.md) | [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.ar.md)</b>
 
 </div>
 
 <div dir="rtl">
 
-‏`unity-mcp-cli` ابزار خط فرمان **[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP)** (Unity-MCP) است. این ابزار از ترمینال یا CI ویرایشگرهای Unity را نصب می‌کند، پروژه می‌سازد، پلاگین را اضافه می‌کند، عامل‌های هوش مصنوعی را وصل می‌کند، ابزارهای MCP را اجرا می‌کند و پروژه‌های Unity را کامپایل و تست می‌کند.
+‏`unity-mcp-cli` ابزار خط فرمان **[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP)** (Unity-MCP) است. این ابزار از ترمینال یا CI ویرایشگرهای Unity را نصب می‌کند، پروژه می‌سازد، پلاگین را اضافه می‌کند، عامل‌های هوش مصنوعی را وصل می‌کند، ابزارهای MCP را اجرا می‌کند و پروژه‌های Unity را کامپایل و تست می‌کند.
 
 ## ویژگی‌ها
 
@@ -24,6 +25,8 @@
 ‏✅ ‏**چندسکویی** — Windows، macOS و Linux
 
 ## شروع سریع
+
+دستور `install-plugin` به‌طور پیش‌فرض بستهٔ بالادستی OpenUPM را نصب می‌کند. برای نصب OhMyUnityMCP از سورس، [راهنمای نصب از Git](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.fa.md) را ببینید.
 
 </div>
 
@@ -43,7 +46,7 @@ unity-mcp-cli wait-for-ready ./MyGame        # until tools can be called
 
 </div>
 
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/terminal.svg" alt="نمونه ترمینال: نصب unity-mcp-cli، افزودن پلاگین، ورود، پیکربندی Claude Code و باز کردن پروژه" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sanshiyiye/OhMyUnityMCP/main/docs/img/readme/terminal.svg" alt="نمونه ترمینال: نصب unity-mcp-cli، افزودن پلاگین، ورود، پیکربندی Claude Code و باز کردن پروژه" width="100%"></p>
 
 <div dir="rtl">
 
@@ -76,7 +79,7 @@ unity-mcp-cli install-extension Tilemap ./MyGame
 | ساخت و تست | `compile` · `test` |
 | کشف | `commands` |
 
-همه گزینه‌ها، کدهای خروج و خروجی JSON: **[مرجع دستورها](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/commands.fa.md)**، یا `unity-mcp-cli <command> --help`.
+همه گزینه‌ها، کدهای خروج و خروجی JSON: **[مرجع دستورها](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/commands.fa.md)**، یا `unity-mcp-cli <command> --help`.
 
 ## کتابخانه
 
@@ -95,10 +98,10 @@ if (result.kind === 'success') console.log(`Installed v${result.installedVersion
 
 ## پیوندها
 
-[Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) · [راهنمای نصب](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/installation.fa.md) · [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki) · [Changelog](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/CHANGELOG.md) · [Discord](https://discord.gg/cfbdMZX99G)
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) · [راهنمای نصب](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.fa.md) · [Changelog](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/CHANGELOG.md)
 
 ## مجوز
 
-[Apache-2.0](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE)
+[Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)
 
 </div>

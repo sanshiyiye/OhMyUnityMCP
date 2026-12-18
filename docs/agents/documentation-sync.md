@@ -23,6 +23,6 @@ The root README and the CLI READMEs are shown on OpenUPM and npm, which do not r
 use absolute URLs for images and documents. For OhMyUnityMCP, use
 `https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/...`.
 Use `#main` for the Git package URL. See [upstream sync](../dev/upstream-sync.md) before merging upstream changes.
-Use upstream links for attribution and upstream releases, not for installing the fork.
+Use the OhMyUnityMCP repository for installation, documentation and project navigation. Preserve upstream URLs for source attribution, historical references and dependency artifacts still distributed upstream.
 
 Regenerate the generated SVGs with `python docs/img/readme/build-svgs.py`; do not hand-edit them.

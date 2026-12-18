@@ -2,7 +2,7 @@
 
 # Benchmark: compact tools in the Unity Editor
 
-Back to the [README](https://github.com/IvanMurzak/Unity-MCP#readme).
+Back to the [README](https://github.com/sanshiyiye/OhMyUnityMCP#readme).
 
 AI Game Developer gives the agent a few compact tools built on **RQL**, a query language over the Editor's data, instead of one tool per action. We ran the same tasks in the real Unity Editor with both tool catalogs. The agent solved the same number of tasks with **about 5× fewer prompt tokens**, fewer turns and fewer tool calls, and finished each task faster. A second, larger test on a sandbox game world shows the same pattern.
 

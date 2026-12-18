@@ -27,7 +27,7 @@ namespace com.IvanMurzak.Unity.MCP.Editor.DependencyResolver
     static class NuGetRetiredPackages
     {
         const string Tag = NuGetConfig.LogTag;
-        const string Help = "https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/migration-reflectornet.md";
+        const string Help = "https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/migration-reflectornet.md";
 
         /// <summary>Whether the manifest entry is of a retired package (a locked file of it may still be there).</summary>
         internal static bool IsRetired(string id) => NuGetConfig.RetiredPackages.Any(r => IsOf(r, id));

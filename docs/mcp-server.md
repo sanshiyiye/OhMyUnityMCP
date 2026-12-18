@@ -2,7 +2,7 @@
 
 # MCP server and connection
 
-How the plugin reaches an MCP server, the environment variables that override its settings, and how to run a server yourself. Back to the [README](https://github.com/IvanMurzak/Unity-MCP#readme).
+How the plugin reaches an MCP server, the environment variables that override its settings, and how to run a server yourself. Back to the [README](https://github.com/sanshiyiye/OhMyUnityMCP#readme).
 
 <div align="center">
 

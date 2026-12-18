@@ -6,7 +6,7 @@ Conecta tu asistente de IA al editor de Unity para inspeccionar escenas, detecta
 
 Expón métodos de C# de tu proyecto con `[AiTool]`. Este repositorio contiene el plugin de Unity y la CLI. La conexión local usa el servidor compartido [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server).
 
-Mantenemos esta bifurcación de [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) para proyectos con Unity 2021.3. Conservamos el identificador `com.ivanmurzak.unity.mcp`. En 2021.3 no se exponen las variantes de material ni los hijos eliminados de prefabs.
+Mantenemos esta bifurcación de Unity-MCP (Ivan Murzak) para proyectos con Unity 2021.3. Conservamos el identificador `com.ivanmurzak.unity.mcp`. En 2021.3 no se exponen las variantes de material ni los hijos eliminados de prefabs.
 
 ## Inicio rápido
 

@@ -61,7 +61,7 @@
   </defs>
   
   <!-- Animated hazard background -->
-  <a href="https://github.com/IvanMurzak/Unity-MCP" target="_blank">
+  <a href="https://github.com/sanshiyiye/OhMyUnityMCP" target="_blank">
     <g clip-path="url(#viewportClip)">
       <rect x="-240" y="0" width="1664" height="40" fill="url(#hazardStripes)">
         <animateTransform

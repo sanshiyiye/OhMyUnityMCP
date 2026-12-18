@@ -35,7 +35,6 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
         private static readonly string[] _windowUxmlPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/UI/uxml/MainWindow.uxml");
         private static readonly string[] _windowUssPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/UI/uss/MainWindow.uss");
 
-        private static readonly string[] _discordIconPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/Gizmos/discord_icon.png");
         private static readonly string[] _githubIconPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/Gizmos/github_icon.png");
         private static readonly string[] _starIconPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/Gizmos/star_icon.png");
 
@@ -56,9 +55,8 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
         private const string ServerButtonText_Disconnect = "Disconnect";
         private const string ServerButtonText_Stop = "Stop";
 
-        private const string URL_GitHub = "https://github.com/IvanMurzak/Unity-MCP";
-        private const string URL_GitHubIssues = "https://github.com/IvanMurzak/Unity-MCP/issues";
-        private const string URL_Discord = "https://discord.gg/cfbdMZX99G";
+        private const string URL_GitHub = "https://github.com/sanshiyiye/OhMyUnityMCP";
+        private const string URL_Documentation = URL_GitHub + "/blob/main/docs/installation.zh-CN.md";
 
         // ── Shared tooltip building blocks ──────────────────────────────────────────
         //

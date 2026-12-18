@@ -6,7 +6,7 @@
 
 团队可以用 `[AiTool]` 把项目里的 C# 方法变成可调用的工具，例如直接运行现有的资源检查流程。本仓库维护 Unity 插件和 CLI；本地连接使用共享的 [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server)。
 
-我们基于 [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
+我们基于 Unity-MCP (Ivan Murzak) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
 
 ## 快速开始
 

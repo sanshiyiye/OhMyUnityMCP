@@ -6,22 +6,18 @@
 [![Docker Image](https://img.shields.io/docker/image-size/aigamedeveloper/mcp-server/latest?label=Docker%20Image&logo=docker&labelColor=333A41 'Docker Image')](https://hub.docker.com/r/aigamedeveloper/mcp-server)
 [![Unity Editor](https://img.shields.io/badge/Editor-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Editor supported')](https://unity.com/releases/editor/archive)
 [![Unity Runtime](https://img.shields.io/badge/Runtime-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Runtime supported')](https://unity.com/releases/editor/archive)
-[![r](https://github.com/IvanMurzak/Unity-MCP/workflows/release/badge.svg 'Tests Passed')](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release.yml)</br>
-[![Discord](https://img.shields.io/badge/Discord-Join-7289da?logo=discord&logoColor=white&labelColor=333A41 'Join')](https://discord.gg/cfbdMZX99G)
+[![r](https://github.com/sanshiyiye/OhMyUnityMCP/workflows/release/badge.svg 'Tests Passed')](https://github.com/sanshiyiye/OhMyUnityMCP/actions/workflows/release.yml)</br>
 [![OpenUPM](https://img.shields.io/badge/dynamic/json?labelColor=333A41&label=Downloads&query=%24.downloads&suffix=%2Fmonth&url=https%3A%2F%2Fpackage.openupm.com%2Fdownloads%2Fpoint%2Flast-month%2Fcom.ivanmurzak.unity.mcp)](https://openupm.com/packages/com.ivanmurzak.unity.mcp/)
-[![Stars](https://img.shields.io/github/stars/IvanMurzak/Unity-MCP 'Stars')](https://github.com/IvanMurzak/Unity-MCP/stargazers)
-[![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&labelColor=333A41)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/sanshiyiye/OhMyUnityMCP 'Stars')](https://github.com/sanshiyiye/OhMyUnityMCP/stargazers)
+[![License](https://img.shields.io/github/license/sanshiyiye/OhMyUnityMCP?label=License&labelColor=333A41)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
   <span dir="rtl">[English](Development.md) | [中文](Development.zh-CN.md) | [日本語](Development.ja.md) | [Español](Development.es.md) | [فارسی](Development.fa.md) | [हिन्दी](Development.hi.md) | <b>العربية</b></span>
 
 </div>
-
 <div dir="rtl">
 
 تشرح هذه الوثيقة البنية الداخلية لـ Unity-MCP وتصميمه وأسلوب كتابة الشيفرة فيه ومبادئه الرئيسية. استخدمها إذا كنت مساهمًا أو ترغب في فهم المشروع بعمق.
-
-> **[💬 انضم إلى خادم Discord الخاص بنا](https://discord.gg/cfbdMZX99G)** - اطرح الأسئلة، واعرض أعمالك، وتواصل مع مطورين آخرين!
 
 ## المحتويات
 
@@ -60,7 +56,6 @@
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -79,7 +74,6 @@
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -101,7 +95,6 @@
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -112,8 +105,8 @@
 </div>
 
    ```bash
-   git clone https://github.com/IvanMurzak/Unity-MCP.git
-   cd Unity-MCP
+   git clone https://github.com/sanshiyiye/OhMyUnityMCP.git
+   cd OhMyUnityMCP
    ```
 
 <div dir="rtl">
@@ -159,7 +152,6 @@
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -167,13 +159,12 @@
 
 لنبنِ معًا مستقبلًا مشرقًا لتطوير الألعاب، وساهم في المشروع. استخدم هذه الوثيقة لفهم بنية المشروع وكيف يعمل بالضبط.
 
-1. [انسخ المشروع (Fork)](https://github.com/IvanMurzak/Unity-MCP/fork)
+1. [انسخ المشروع (Fork)](https://github.com/sanshiyiye/OhMyUnityMCP/fork)
 2. أجرِ تحسيناتك، والتزم بأسلوب كتابة الشيفرة
-3. [أنشئ Pull Request](https://github.com/IvanMurzak/Unity-MCP/compare)
+3. [أنشئ Pull Request](https://github.com/sanshiyiye/OhMyUnityMCP/compare)
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -384,7 +375,6 @@ graph LR
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -551,7 +541,6 @@ Provide position, rotation, and scale to minimize subsequent operations.")]
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -621,7 +610,6 @@ python commands/run_unity_tests.py --unity-path "<path to the Unity editor execu
 
 </div>
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
 
 <div dir="rtl">
 
@@ -651,8 +639,8 @@ python commands/run_unity_tests.py --unity-path "<path to the Unity editor execu
 </div>
 
 ```bash
-gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main -f dry_run=true   # every test + build, publishes nothing
-gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                   # real release
+gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main -f dry_run=true   # every test + build, publishes nothing
+gh workflow run release.yml -R sanshiyiye/OhMyUnityMCP --ref main                   # real release
 ```
 
 <div dir="rtl">
@@ -725,5 +713,3 @@ gh workflow run release.yml -R IvanMurzak/Unity-MCP --ref main                  
 > يُصدر خادم MCP نفسه (الملفات التنفيذية، وأداة NuGet، وصورة Docker) من المستودع المشترك [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server).
 
 </div>
-
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)

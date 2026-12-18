@@ -2,13 +2,13 @@
 
 # Docker deployment
 
-Run the MCP server in a container, for cloud hosting or an isolated environment. Back to the [README](https://github.com/IvanMurzak/Unity-MCP#readme) · [MCP server and connection](mcp-server.md).
+Run the MCP server in a container, for cloud hosting or an isolated environment. Back to the [README](https://github.com/sanshiyiye/OhMyUnityMCP#readme) · [MCP server and connection](mcp-server.md).
 
 - **Image:** [`aigamedeveloper/mcp-server`](https://hub.docker.com/r/aigamedeveloper/mcp-server), built from the shared [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) repository
 - **Tags:** `latest` and release versions `X.Y.Z`
 - **Port:** `8080` (exposed)
 
-You still need the [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) plugin in your Unity project, set to **Custom** mode with the server's URL (see [connection modes](mcp-server.md#connection-modes)).
+You still need the [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md) plugin in your Unity project, set to **Custom** mode with the server's URL (see [connection modes](mcp-server.md#connection-modes)).
 
 ![Docker launch](img/editor/docker-launch.gif)
 

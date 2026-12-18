@@ -428,7 +428,7 @@ class ReleaseArtifactTests(unittest.TestCase):
     def test_route_metadata_ignores_yaml_only_description_escapes(self):
         # OpenUPM ParticleSystem has YAML \\x escapes, which are invalid JSON.
         text = r'''description: "ParticleSystem commands\x80\x94configure emission"
-repoUrl: https://github.com/IvanMurzak/Unity-MCP
+repoUrl: https://github.com/sanshiyiye/OhMyUnityMCP
 trackingMode: "githubRelease"
 gitTagPrefix: 'com.ivanmurzak.unity.mcp.particlesystem/'
 githubReleaseAssetName: 'com.ivanmurzak.unity.mcp.particlesystem-'
@@ -437,7 +437,7 @@ gitTagIgnore: ''
         with patch.object(release.urllib.request, 'urlopen', return_value=io.BytesIO(text.encode())):
             metadata = release.openupm_metadata('com.ivanmurzak.unity.mcp.particlesystem')
         self.assertEqual(metadata, {
-            'repoUrl': 'https://github.com/IvanMurzak/Unity-MCP',
+            'repoUrl': 'https://github.com/sanshiyiye/OhMyUnityMCP',
             'trackingMode': 'githubRelease',
             'gitTagPrefix': 'com.ivanmurzak.unity.mcp.particlesystem/',
             'githubReleaseAssetName': 'com.ivanmurzak.unity.mcp.particlesystem-',
@@ -486,7 +486,7 @@ gitTagIgnore: ''
     def test_signer_generated_repository_is_bound_without_loosening_native_metadata(self):
         original = extensions.read(extensions.ROOT / self.row['package'] / 'package.json')
         sha = 'a' * 40
-        provenance = {'url': 'https://github.com/IvanMurzak/Unity-MCP', 'type': 'git', 'revision': sha}
+        provenance = {'url': 'https://github.com/sanshiyiye/OhMyUnityMCP', 'type': 'git', 'revision': sha}
         metadata = {**original, 'repository': provenance}
         with patch.object(release, 'checked', return_value=sha):
             release.verify_archive(self.archive(metadata=metadata), self.row)
@@ -534,7 +534,7 @@ gitTagIgnore: ''
 
     def test_route_gate_rejects_old_repository_and_unfiltered_core_tags(self):
         core = {'gitTagIgnore': r'^com\.ivanmurzak\.unity\.mcp\.'}
-        component = {'repoUrl': 'https://github.com/IvanMurzak/Unity-MCP',
+        component = {'repoUrl': 'https://github.com/sanshiyiye/OhMyUnityMCP',
                      'trackingMode': 'githubRelease', 'gitTagPrefix': self.row['tagPrefix'],
                      'githubReleaseAssetName': self.row['packageId'] + '-'}
         def lookup(name):

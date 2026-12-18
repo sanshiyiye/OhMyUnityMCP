@@ -8,7 +8,7 @@
 - **टैग:** `latest` और रिलीज़ वर्ज़न `X.Y.Z`
 - **पोर्ट:** `8080` (एक्सपोज़्ड)
 
-आपको फिर भी अपने Unity प्रोजेक्ट में [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) प्लगइन चाहिए, जो सर्वर के URL के साथ **Custom** मोड पर सेट हो (देखें [कनेक्शन मोड](mcp-server.hi.md))।
+आपको फिर भी अपने Unity प्रोजेक्ट में [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.hi.md) प्लगइन चाहिए, जो सर्वर के URL के साथ **Custom** मोड पर सेट हो (देखें [कनेक्शन मोड](mcp-server.hi.md))।
 
 ![Docker launch](img/editor/docker-launch.gif)
 

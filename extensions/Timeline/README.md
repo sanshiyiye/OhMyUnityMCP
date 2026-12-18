@@ -1,37 +1,25 @@
-<h1 align="center"><a href="https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Timeline/README.md">Unity AI Timeline</a></h1>
+# Timeline extension for OhMyUnityMCP
 
 <div align="center" width="100%">
 
 [![MCP](https://badge.mcpx.dev 'MCP Server')](https://modelcontextprotocol.io/introduction)
 [![OpenUPM](https://img.shields.io/npm/v/com.ivanmurzak.unity.mcp.timeline?label=OpenUPM&registry_uri=https://package.openupm.com&labelColor=333A41 'OpenUPM package')](https://openupm.com/packages/com.ivanmurzak.unity.mcp.timeline/)
 [![Unity Editor](https://img.shields.io/badge/Editor-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Editor supported')](https://unity.com/releases/editor/archive)
-[![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg 'Tests Passed')](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)</br>
-[![Discord](https://img.shields.io/badge/Discord-Join-7289da?logo=discord&logoColor=white&labelColor=333A41 'Join')](https://discord.gg/cfbdMZX99G)
-[![Stars](https://img.shields.io/github/stars/IvanMurzak/Unity-MCP 'Stars')](https://github.com/IvanMurzak/Unity-MCP/stargazers)
-[![License](https://img.shields.io/badge/License-MIT-green?labelColor=333A41)](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Timeline/LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green?labelColor=333A41)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Timeline/LICENSE)
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
 </div>
 
-<img width="100%" alt="Timeline" src="https://github.com/IvanMurzak/Unity-MCP/raw/main/extensions/Timeline/docs/promo/promo-timeline.gif"/>
+<img width="100%" alt="Timeline" src="https://github.com/sanshiyiye/OhMyUnityMCP/raw/main/extensions/Timeline/docs/promo/promo-timeline.gif"/>
 
-AI-powered tools for the Unity [Timeline](https://docs.unity3d.com/Packages/com.unity.timeline@1.8) cutscene & sequencing workflow. Create `TimelineAsset`s, add Animation / Activation / Audio / Signal / Control tracks, add and time clips (start, duration, blends, eases), place signal markers, bind a `PlayableDirector` and its per-track scene bindings, list and inspect everything, and modify any Timeline object field directly — all through natural language commands, no manual Timeline-window navigation. Wraps `com.unity.timeline` **1.8.12**. Ideal for rapid cutscene blocking, sequence authoring, and procedural timeline rigs. Built on top of the [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) platform.
+AI-powered tools for the Unity [Timeline](https://docs.unity3d.com/Packages/com.unity.timeline@1.8) cutscene & sequencing workflow. Create `TimelineAsset`s, add Animation / Activation / Audio / Signal / Control tracks, add and time clips (start, duration, blends, eases), place signal markers, bind a `PlayableDirector` and its per-track scene bindings, list and inspect everything, and modify any Timeline object field directly — all through natural language commands, no manual Timeline-window navigation. Wraps `com.unity.timeline` **1.8.12**. Ideal for rapid cutscene blocking, sequence authoring, and procedural timeline rigs. Built on top of the [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) platform.
 
 ### How to use
 
-- [Instructions](https://github.com/IvanMurzak/Unity-MCP?tab=readme-ov-file#step-2-install-mcp-client)
+- [Instructions](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md)
 - [Video Tutorial for Visual Studio Code](https://www.youtube.com/watch?v=ZhP7Ju91mOE)
 - [Video Tutorial for Visual Studio](https://www.youtube.com/watch?v=RGdak4T69mc)
 
-[![DOWNLOAD INSTALLER](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/button/button_download.svg?raw=true)](https://github.com/IvanMurzak/Unity-MCP/releases/download/com.ivanmurzak.unity.mcp.timeline%2F2.1.13/AI-Timeline-Installer.unitypackage)
-
-### Stability status
-
-| Unity Version | Editmode                                                                                                                                                                                                  | Playmode                                                                                                                                                                                                  | Standalone                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2022.3.62f3   | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-2022-3-62f3-editmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-2022-3-62f3-playmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-2022-3-62f3-standalone)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  |
-| 6000.0.85f1   | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-0-85f1-editmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-0-85f1-playmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-0-85f1-standalone)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)  |
-| 6000.3.27f1    | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-3-27f1-editmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)   | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-3-27f1-playmode)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)   | [![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg?job=test-unity-6000-3-27f1-standalone)](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)   |
 
 ## RQL (no extension tools)
 
@@ -54,6 +42,18 @@ With Unity-MCP 1.0.0 this package adds no MCP tools: it contributes an RQL modul
 | `timeline-director-bind` | `objects \| where name == "Cutscene" \| call AddComponent("PlayableDirector")`, then `D \| set playableAsset = A` |
 | `timeline-track-bind` | `D \| set bindings["Hero"] = ref("GameObject#…")` |
 
+## Installation
+
+### Install from Git
+
+Install [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md) first. In Unity Package Manager, select **Add package from git URL** and enter:
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/extensions/Timeline/Packages/com.ivanmurzak.unity.mcp.timeline#main
+```
+
+This extension requires Unity 2022.3 or newer and the core version declared in its manifest.
+
 ## License
 
 [MIT](LICENSE) © [Ivan Murzak](https://github.com/IvanMurzak)
@@ -61,4 +61,4 @@ With Unity-MCP 1.0.0 this package adds no MCP tools: it contributes an RQL modul
 
 ## Development and releases
 
-This module lives in the Unity-MCP monorepo and retains its own UPM package and version. See [the shared test and release guide](../../docs/dev/extensions.md). Installers and signed UPM archives are attached only to this package's component release; unchanged packages are not rebuilt.
+This module lives in the OhMyUnityMCP repository and retains its own UPM package and version. See [the shared test and release guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/dev/extensions.md). Installers and signed UPM archives are attached only to this package's component release; unchanged packages are not rebuilt.

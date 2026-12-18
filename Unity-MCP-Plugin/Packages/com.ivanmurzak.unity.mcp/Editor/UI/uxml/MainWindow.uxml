@@ -141,13 +141,9 @@
                     <ui:Label text="Found an issue?" class="section-text" style="flex-grow: 1;" />
                 </ui:VisualElement>
                 <ui:VisualElement class="row-left-align">
-                    <ui:Button name="btnDiscordHelp" class="btn-secondary btn-with-icon">
-                        <ui:VisualElement name="btnDiscordHelpIcon" class="btn-icon" />
-                        <ui:Label text="Help / Talk" class="btn-label" />
-                    </ui:Button>
-                    <ui:Button name="btnGitHubIssue" class="btn-secondary btn-with-icon">
-                        <ui:VisualElement name="btnGitHubIssueIcon" class="btn-icon" />
-                        <ui:Label text="Bug Report" class="btn-label" />
+                    <ui:Button name="btnDocumentation" class="btn-secondary btn-with-icon">
+                        <ui:VisualElement name="btnDocumentationIcon" class="btn-icon" />
+                        <ui:Label text="Documentation" class="btn-label" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>

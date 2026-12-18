@@ -1,6 +1,6 @@
 # AGENTS.md — Unity-AI-Tools-Template
 
-**Template repo** for Unity extension packages of [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP)
+**Template repo** for Unity extension packages of [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP)
 (`com.ivanmurzak.unity.mcp`). `commands/init.py` turns its placeholder boilerplate into a real extension,
 so every change here propagates to future extensions — keep placeholder tokens consistent.
 

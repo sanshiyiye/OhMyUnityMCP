@@ -3,7 +3,7 @@
 Unity package `com.ivanmurzak.unity.mcp.particlesystem` — makes Unity `ParticleSystem` components available to
 Unity-MCP's RQL tools (`rql-query` / `rql-mutate`; no extension MCP tools): writable module structs, MinMaxCurve /
 MinMaxGradient literals and playback methods.
-An extension of [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`),
+An extension of [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`),
 generated from `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands

@@ -2,8 +2,7 @@
   "name": "com.ivanmurzak.unity.mcp.tilemap",
   "displayName": "AI Tilemap",
   "author": {
-    "name": "Ivan Murzak",
-    "url": "https://github.com/IvanMurzak"
+    "name": "Ivan Murzak"
   },
   "keywords": [
     "Tilemap",

@@ -8,7 +8,7 @@
 
 استخدم `[AiTool]` لإتاحة دوال C# الخاصة بمشروعك كأدوات. يحتوي المستودع على إضافة Unity وواجهة CLI، ويستخدم الاتصال المحلي خادم [GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server) المشترك.
 
-نحافظ على هذا الفرع من [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) لدعم Unity 2021.3 مع إبقاء معرّف الحزمة `com.ivanmurzak.unity.mcp`. لا يتيح هذا الإصدار معلومات متغيرات المواد أو العناصر الفرعية المحذوفة من Prefab.
+نحافظ على هذا الفرع من Unity-MCP (Ivan Murzak) لدعم Unity 2021.3 مع إبقاء معرّف الحزمة `com.ivanmurzak.unity.mcp`. لا يتيح هذا الإصدار معلومات متغيرات المواد أو العناصر الفرعية المحذوفة من Prefab.
 
 ## البدء السريع
 

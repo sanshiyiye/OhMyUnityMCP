@@ -2,7 +2,7 @@
 
 Unity package `com.ivanmurzak.unity.mcp.probuilder` — exposes ProBuilder mesh operations so AI can create and
 manipulate 3D geometry through Unity-MCP's RQL tools (no extension MCP tools). An extension of
-[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`), generated from
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`), generated from
 `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands

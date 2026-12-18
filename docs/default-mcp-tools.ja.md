@@ -98,4 +98,4 @@ RQL のソース: `scenes`、`roots`、`objects` (読み込まれたシーン内
 | `editor-application-get-state`, `editor-application-set-state` | `editor \| select isPlaying isPaused isCompiling`; `editor \| set isPlaying = true` |
 | `editor-selection-get`, `editor-selection-set` | `rql-query`: `selection`; `rql-mutate`: `editor \| set selection = [ref(…)]` |
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
+![AI Game Developer — Unity MCP](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)

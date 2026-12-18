@@ -8,7 +8,7 @@
 - **タグ:** `latest` とリリースバージョン `X.Y.Z`
 - **ポート:** `8080` (公開)
 
-Unity プロジェクトには引き続き [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) プラグインが必要で、サーバーの URL を指定した **Custom** モードに設定しておきます ([接続モード](mcp-server.ja.md#接続モード)を参照)。
+Unity プロジェクトには引き続き [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.ja.md) プラグインが必要で、サーバーの URL を指定した **Custom** モードに設定しておきます ([接続モード](mcp-server.ja.md#接続モード)を参照)。
 
 ![Docker launch](img/editor/docker-launch.gif)
 

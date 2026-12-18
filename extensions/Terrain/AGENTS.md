@@ -5,7 +5,7 @@ Unity package `com.ivanmurzak.unity.mcp.terrain` — wraps Unity's built-in **Te
 `rql-mutate`; no extension MCP tools): the `terrain` source (Create, CreateLayer), Terrain methods for heights, splat
 painting, layers, prototypes, trees and neighbors, validated TerrainData members, and `terrain.*` height sampling
 functions. An extension of
-[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`), generated from
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`), generated from
 `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands

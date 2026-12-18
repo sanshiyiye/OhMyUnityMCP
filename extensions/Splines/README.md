@@ -1,34 +1,42 @@
-<h1 align="center"><a href="https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Splines/README.md">Unity AI Splines</a></h1>
+# Splines extension for OhMyUnityMCP
 
 <div align="center" width="100%">
 
 [![MCP](https://badge.mcpx.dev 'MCP Server')](https://modelcontextprotocol.io/introduction)
 [![OpenUPM](https://img.shields.io/npm/v/com.ivanmurzak.unity.mcp.splines?label=OpenUPM&registry_uri=https://package.openupm.com&labelColor=333A41 'OpenUPM package')](https://openupm.com/packages/com.ivanmurzak.unity.mcp.splines/)
 [![Unity Editor](https://img.shields.io/badge/Editor-X?style=flat&logo=unity&labelColor=333A41&color=2A2A2A 'Unity Editor supported')](https://unity.com/releases/editor/archive)
-[![r](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml/badge.svg 'Tests Passed')](https://github.com/IvanMurzak/Unity-MCP/actions/workflows/release_extensions.yml)</br>
-[![Discord](https://img.shields.io/badge/Discord-Join-7289da?logo=discord&logoColor=white&labelColor=333A41 'Join')](https://discord.gg/cfbdMZX99G)
-[![Stars](https://img.shields.io/github/stars/IvanMurzak/Unity-MCP 'Stars')](https://github.com/IvanMurzak/Unity-MCP/stargazers)
-[![License](https://img.shields.io/badge/License-MIT-green?labelColor=333A41)](https://github.com/IvanMurzak/Unity-MCP/blob/main/extensions/Splines/LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green?labelColor=333A41)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/extensions/Splines/LICENSE)
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
 </div>
 
-<img width="100%" alt="Splines" src="https://github.com/IvanMurzak/Unity-MCP/raw/main/extensions/Splines/docs/promo/promo-splines.gif"/>
+<img width="100%" alt="Splines" src="https://github.com/sanshiyiye/OhMyUnityMCP/raw/main/extensions/Splines/docs/promo/promo-splines.gif"/>
 
-**AI Splines** is an extension for [AI Game Developer (Unity-MCP)](https://github.com/IvanMurzak/Unity-MCP) that exposes [Unity Splines](https://docs.unity3d.com/Packages/com.unity.splines@2.8/manual/index.html) authoring to AI assistants through the [Model Context Protocol](https://modelcontextprotocol.io/introduction). Create and edit splines, knots, and tangents with natural language.
+**AI Splines** is an extension for [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) that exposes [Unity Splines](https://docs.unity3d.com/Packages/com.unity.splines@2.8/manual/index.html) authoring to AI assistants through the [Model Context Protocol](https://modelcontextprotocol.io/introduction). Create and edit splines, knots, and tangents with natural language.
 
 It wraps `com.unity.splines` **2.8.4** and requires Unity **2022.3** or newer.
 
 ## Installation
 
-1. Install [Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) in your Unity project.
-2. Install this package via OpenUPM:
+### Install from Git
+
+Install [OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md) first. In Unity Package Manager, select **Add package from git URL** and enter:
+
+```text
+https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/extensions/Splines/Packages/com.ivanmurzak.unity.mcp.splines#main
+```
+
+This extension requires Unity 2022.3 or newer and the core version declared in its manifest.
+
+### Published package via OpenUPM
+
+The package below is published by upstream.
 
 ```bash
 openupm add com.ivanmurzak.unity.mcp.splines
 ```
 
-Or add it through the Unity-MCP plugin window's **Extensions** list.
+You can also install the published package through the Unity plugin window’s **Extensions** list.
 
 ## RQL (no extension tools)
 
@@ -52,4 +60,4 @@ MIT © [Ivan Murzak](https://github.com/IvanMurzak)
 
 ## Development and releases
 
-This module lives in the Unity-MCP monorepo and retains its own UPM package and version. See [the shared test and release guide](../../docs/dev/extensions.md). Installers and signed UPM archives are attached only to this package's component release; unchanged packages are not rebuilt.
+This module lives in the OhMyUnityMCP repository and retains its own UPM package and version. See [the shared test and release guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/dev/extensions.md). Installers and signed UPM archives are attached only to this package's component release; unchanged packages are not rebuilt.

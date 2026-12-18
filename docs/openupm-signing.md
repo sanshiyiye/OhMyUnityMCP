@@ -2,7 +2,7 @@
 
 Unity 6.3 introduced a package-signature check that surfaces a trust warning for
 unsigned UPM packages installed from third-party registries (including OpenUPM).
-This document describes how `IvanMurzak/Unity-MCP` signs its
+This document describes how `sanshiyiye/OhMyUnityMCP` signs its
 `com.ivanmurzak.unity.mcp` package so the warning no longer appears in Unity 6.3+.
 
 Tracks issue [#414](https://github.com/IvanMurzak/Unity-MCP/issues/414).
@@ -84,9 +84,9 @@ In this repo's Settings → Secrets and variables → Actions, add:
 CLI equivalent:
 
 ```bash
-gh secret set UPM_SERVICE_ACCOUNT_KEY_ID     --repo IvanMurzak/Unity-MCP
-gh secret set UPM_SERVICE_ACCOUNT_KEY_SECRET --repo IvanMurzak/Unity-MCP
-gh secret set UPM_ORG_ID                     --repo IvanMurzak/Unity-MCP
+gh secret set UPM_SERVICE_ACCOUNT_KEY_ID     --repo sanshiyiye/OhMyUnityMCP
+gh secret set UPM_SERVICE_ACCOUNT_KEY_SECRET --repo sanshiyiye/OhMyUnityMCP
+gh secret set UPM_ORG_ID                     --repo sanshiyiye/OhMyUnityMCP
 ```
 
 ### 3. The OpenUPM listing change — ✅ ALREADY DONE
@@ -136,7 +136,7 @@ a tag namespace this repo has never used and would always report "absent".
 
 After the next release ships:
 
-1. Go to the [release page](https://github.com/IvanMurzak/Unity-MCP/releases)
+1. Go to the [release page](https://github.com/sanshiyiye/OhMyUnityMCP/releases)
    for the new version and confirm a `com.ivanmurzak.unity.mcp-<version>.tgz`
    asset is attached alongside the `.unitypackage` and server `.zip`s. The
    single-step publish runs only after the signed tarball is built and verified,
@@ -145,7 +145,7 @@ After the next release ships:
 
    ```bash
    curl -fsSL -o package.tgz \
-     https://github.com/IvanMurzak/Unity-MCP/releases/download/<version>/com.ivanmurzak.unity.mcp-<version>.tgz
+     https://github.com/sanshiyiye/OhMyUnityMCP/releases/download/<version>/com.ivanmurzak.unity.mcp-<version>.tgz
    tar -tzf package.tgz | grep '\.attestation\.p7m$'
    # expected: package/.attestation.p7m
    ```

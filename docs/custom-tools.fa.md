@@ -301,7 +301,5 @@ public static class ChessGameAI
 ## بیشتر
 
 - ابزارهای داخلی: [ابزارهای پیش‌فرض MCP](default-mcp-tools.fa.md)
-- افزونه‌ها به‌عنوان نمونه‌هایی از بسته‌های ابزار: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [ویکی](https://github.com/IvanMurzak/Unity-MCP/wiki)
-
+- افزونه‌ها به‌عنوان نمونه‌هایی از بسته‌های ابزار: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)
 </div>

@@ -31,9 +31,9 @@ Set all **three** (game-ci needs all three even for a Personal license):
 so set these **per-repo** — repeat on each Unity repo that runs Unity CI:
 
 ```bash
-gh secret set UNITY_LICENSE  --repo IvanMurzak/Unity-MCP < Unity_vXXXX.ulf
-gh secret set UNITY_EMAIL    --repo IvanMurzak/Unity-MCP
-gh secret set UNITY_PASSWORD --repo IvanMurzak/Unity-MCP
+gh secret set UNITY_LICENSE  --repo sanshiyiye/OhMyUnityMCP < Unity_vXXXX.ulf
+gh secret set UNITY_EMAIL    --repo sanshiyiye/OhMyUnityMCP
+gh secret set UNITY_PASSWORD --repo sanshiyiye/OhMyUnityMCP
 ```
 
 ## Fork pull requests get no secrets (read this before "the license is broken")
@@ -71,11 +71,11 @@ download returns HTTP 410:
 On any run, old or new, settle "fork or not" with the head repository, not the clock:
 
 ```bash
-gh api repos/IvanMurzak/Unity-MCP/actions/runs/<run-id> \
+gh api repos/sanshiyiye/OhMyUnityMCP/actions/runs/<run-id> \
   --jq '"\(.event) \(.head_repository.full_name) \(.conclusion)"'
 ```
 
-A `full_name` other than `IvanMurzak/Unity-MCP` means the run had no secrets.
+For a pull request run, a `full_name` that differs from `sanshiyiye/OhMyUnityMCP` identifies a fork.
 
 One more fork-PR shape to expect: a run stuck at `action_required` has **not started at all** —
 GitHub holds an outside contributor's workflow for maintainer approval, and `conclusion` comes
@@ -87,8 +87,8 @@ Review the PR, take its exact head commit, and dispatch `test_pull_request_manua
 with full secrets) **on the `fork-tests` branch**:
 
 ```bash
-gh pr view <n> --repo IvanMurzak/Unity-MCP --json headRefOid --jq .headRefOid
-gh workflow run test_pull_request_manual.yml --repo IvanMurzak/Unity-MCP --ref fork-tests \
+gh pr view <n> --repo sanshiyiye/OhMyUnityMCP --json headRefOid --jq .headRefOid
+gh workflow run test_pull_request_manual.yml --repo sanshiyiye/OhMyUnityMCP --ref fork-tests \
   -f pr=<n> -f sha=<that head commit>
 ```
 
@@ -112,7 +112,7 @@ cache entry under `fork-tests` before and after each run, so no fork's run reads
 left. The jobs that run fork code get a read-only token and a checkout without credentials.
 
 One-time setup: create the branch from `main`
-(`gh api -X POST repos/IvanMurzak/Unity-MCP/git/refs -f ref=refs/heads/fork-tests -f sha=<main sha>`).
+(`gh api -X POST repos/sanshiyiye/OhMyUnityMCP/git/refs -f ref=refs/heads/fork-tests -f sha=<main sha>`).
 Nothing is ever committed to it; it only follows `main`.
 
 ### The `unity-tests-licensed` status
@@ -129,7 +129,7 @@ It replaces the twelve `test-unity-* / …` contexts as the required check in th
 status checks (no bypass)"** ruleset, with GitHub Actions as its required source. The
 `test-unity-*` jobs are skipped on a fork PR and so cannot be required.
 
-### Measured, 2026-09-03 (issue #973)
+### Upstream measurements, 2026-09-03 (issue #973)
 
 All seven `test-pull-request` runs between 2026-08-25 and 2026-08-29 came from a fork
 (`Nghaiz`, `akimaleo`, `zorionarrillaga`) and none went green — 3 `failure`, 2 `cancelled` and
@@ -159,7 +159,7 @@ does exactly this).
 2. **Download** the `unity-activation-file` artifact from that run → you get a `.alf`.
 3. **Convert to `.ulf`.** Open <https://license.unity3d.com/manual>, sign in with the
    CI Unity account, upload the `.alf`, choose **Unity Personal**, download the `.ulf`.
-4. **Store it.** `gh secret set UNITY_LICENSE --repo IvanMurzak/Unity-MCP < Unity_vXXXX.ulf`
+4. **Store it.** `gh secret set UNITY_LICENSE --repo sanshiyiye/OhMyUnityMCP < Unity_vXXXX.ulf`
    (and make sure `UNITY_EMAIL` / `UNITY_PASSWORD` exist too).
 5. Re-run any failed Unity workflow — it now uses the stored license.
 

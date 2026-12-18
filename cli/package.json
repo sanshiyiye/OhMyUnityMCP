@@ -48,16 +48,15 @@
     "game-dev"
   ],
   "author": {
-    "name": "Ivan Murzak",
-    "url": "https://github.com/IvanMurzak"
+    "name": "Ivan Murzak"
   },
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IvanMurzak/Unity-MCP.git",
+    "url": "https://github.com/sanshiyiye/OhMyUnityMCP.git",
     "directory": "cli"
   },
-  "homepage": "https://ai-game.dev",
+  "homepage": "https://github.com/sanshiyiye/OhMyUnityMCP#readme",
   "engines": {
     "node": ">=22.14.0"
   },

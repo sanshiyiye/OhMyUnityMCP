@@ -5,7 +5,7 @@ Unity package `com.ivanmurzak.unity.mcp.tilemap` — wraps Unity's built-in **Ti
 to Unity-MCP's RQL tools (`rql-query` / `rql-mutate`; no extension MCP tools): the `tilemap` source
 (`CreateTilemap`, `CreateTile`, `CreateRuleTile`), Tilemap painting methods (SetTile, BoxFill, FloodFill, …),
 RuleTile `AddRule` / `ClearRules` and the read-only `tilemap.*` cell functions. An extension of
-[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`), generated from
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`), generated from
 `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands

@@ -271,5 +271,4 @@ public static class ChessGameAI
 ## その他
 
 - 組み込みツール: [デフォルト MCP ツール](default-mcp-tools.ja.md)
-- ツールパックの例としての拡張機能: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
+- ツールパックの例としての拡張機能: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)

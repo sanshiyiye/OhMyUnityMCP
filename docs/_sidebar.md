@@ -24,7 +24,6 @@
 - **相关链接**
   - [GitHub 仓库](https://github.com/sanshiyiye/OhMyUnityMCP)
   - [CLI 参考](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.zh-CN.md)
-  - [上游 Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
 
 - **语言**
   - [中文](/)

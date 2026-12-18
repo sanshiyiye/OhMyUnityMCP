@@ -10,7 +10,7 @@
 - **تگ‌ها:** `latest` و نسخه‌های انتشار `X.Y.Z`
 - **پورت:** `8080` (expose شده)
 
-همچنان به پلاگین [AI Game Developer](https://github.com/IvanMurzak/Unity-MCP#quick-start) در پروژه Unity خود نیاز دارید، که روی حالت **Custom** با URL سرور تنظیم شده باشد ([حالت‌های اتصال](mcp-server.fa.md) را ببینید).
+همچنان به پلاگین [AI Game Developer](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.fa.md) در پروژه Unity خود نیاز دارید، که روی حالت **Custom** با URL سرور تنظیم شده باشد ([حالت‌های اتصال](mcp-server.fa.md) را ببینید).
 
 </div>
 

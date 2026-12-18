@@ -2,7 +2,7 @@
 
 # Default MCP Tools
 
-Back to the [README](https://github.com/IvanMurzak/Unity-MCP#readme). Browse the same registry online at [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools).
+Back to the [README](https://github.com/sanshiyiye/OhMyUnityMCP#readme). Browse the same registry online at [ai-game.dev/docs/tools](https://ai-game.dev/docs/tools).
 
 Unity-MCP gives AI models a small set of tools for the Unity Editor and Runtime. Most Editor work goes through **RQL**, a query language over the Editor's data: `rql-query` reads, `rql-mutate` changes, `rql-schema` describes the sources, types and calls. Since 1.0.0 RQL replaces the one-tool-per-action tools of earlier versions ([#1017](https://github.com/IvanMurzak/Unity-MCP/pull/1017)); the table at the end maps the old IDs to RQL.
 
@@ -98,4 +98,4 @@ Tutorials written for earlier versions use these IDs. They no longer exist; use 
 | `editor-application-get-state`, `editor-application-set-state` | `editor \| select isPlaying isPaused isCompiling`; `editor \| set isPlaying = true` |
 | `editor-selection-get`, `editor-selection-set` | `rql-query`: `selection`; `rql-mutate`: `editor \| set selection = [ref(…)]` |
 
-![AI Game Developer — Unity MCP](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)
+![AI Game Developer — Unity MCP](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/img/promo/hazzard-divider.svg?raw=true)

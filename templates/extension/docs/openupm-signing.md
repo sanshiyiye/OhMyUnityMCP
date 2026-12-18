@@ -1,7 +1,7 @@
 # OpenUPM Package Signing
 
 > **Template doc.** This file is part of the Unity-AI-Tools-Template and uses
-> placeholders (`YOUR_PACKAGE_ID`, `IvanMurzak/YOUR_REPO`). When you adopt the
+> placeholders (`YOUR_PACKAGE_ID`, `YOUR_GITHUB_USERNAME_REPOSITORY`). When you adopt the
 > template for a real extension, replace every placeholder with your real
 > package id (e.g. `com.company.package`) and repository slug.
 
@@ -87,9 +87,9 @@ In this repo's Settings → Secrets and variables → Actions, add:
 CLI equivalent:
 
 ```bash
-gh secret set UPM_SERVICE_ACCOUNT_KEY_ID     --repo IvanMurzak/YOUR_REPO
-gh secret set UPM_SERVICE_ACCOUNT_KEY_SECRET --repo IvanMurzak/YOUR_REPO
-gh secret set UPM_ORG_ID                     --repo IvanMurzak/YOUR_REPO
+gh secret set UPM_SERVICE_ACCOUNT_KEY_ID     --repo YOUR_GITHUB_USERNAME_REPOSITORY
+gh secret set UPM_SERVICE_ACCOUNT_KEY_SECRET --repo YOUR_GITHUB_USERNAME_REPOSITORY
+gh secret set UPM_ORG_ID                     --repo YOUR_GITHUB_USERNAME_REPOSITORY
 ```
 
 ### 3. File the OpenUPM listing change
@@ -139,7 +139,7 @@ After the next release ships:
 
    ```bash
    curl -fsSL -o package.tgz \
-     https://github.com/IvanMurzak/YOUR_REPO/releases/download/<version>/YOUR_PACKAGE_ID-<version>.tgz
+     https://github.com/YOUR_GITHUB_USERNAME_REPOSITORY/releases/download/<version>/YOUR_PACKAGE_ID-<version>.tgz
    tar -tzf package.tgz | grep '\.attestation\.p7m$'
    # expected: package/.attestation.p7m
    ```

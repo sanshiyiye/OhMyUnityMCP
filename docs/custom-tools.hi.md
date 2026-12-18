@@ -271,5 +271,4 @@ public static class ChessGameAI
 ## और
 
 - बिल्ट-इन टूल्स: [डिफ़ॉल्ट MCP टूल्स](default-mcp-tools.hi.md)
-- टूल पैक के उदाहरण के रूप में एक्सटेंशन: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
+- टूल पैक के उदाहरण के रूप में एक्सटेंशन: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)

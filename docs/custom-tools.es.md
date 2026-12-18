@@ -271,5 +271,4 @@ public static class ChessGameAI
 ## Más
 
 - Herramientas integradas: [Herramientas MCP predeterminadas](default-mcp-tools.es.md)
-- Extensiones como ejemplos de paquetes de herramientas: [`extensions/`](https://github.com/IvanMurzak/Unity-MCP/tree/main/extensions)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
+- Extensiones como ejemplos de paquetes de herramientas: [`extensions/`](https://github.com/sanshiyiye/OhMyUnityMCP/tree/main/extensions)

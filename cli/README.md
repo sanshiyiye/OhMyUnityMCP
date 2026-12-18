@@ -1,15 +1,16 @@
 <div align="center">
 
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/cli-hero.svg" alt="unity-mcp-cli: install Unity and the AI Game Developer plugin, connect AI agents, run tools, compile and test from the terminal" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sanshiyiye/OhMyUnityMCP/main/docs/img/readme/cli-hero.svg" alt="unity-mcp-cli: install Unity and the AI Game Developer plugin, connect AI agents, run tools, compile and test from the terminal" width="100%"></p>
 
 [![unity-mcp-cli on npm](https://img.shields.io/npm/v/unity-mcp-cli?label=CLI&logo=npm&style=for-the-badge&labelColor=0F172A&logoColor=white&color=BE185D)](https://www.npmjs.com/package/unity-mcp-cli) [![Node.js 22.14 or newer](https://img.shields.io/badge/Node.js-22.14%2B-0E7490?logo=nodedotjs&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://nodejs.org/) [![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-0E7490?logo=unity&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://unity.com/releases/editor/archive)\
-[![License](https://img.shields.io/github/license/IvanMurzak/Unity-MCP?label=License&style=for-the-badge&labelColor=0F172A&logoColor=white&color=047857)](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&style=for-the-badge&labelColor=0F172A&logoColor=white)](https://discord.gg/cfbdMZX99G) [![Stand with Ukraine](https://raw.githubusercontent.com/IvanMurzak/IvanMurzak/main/images/ukraine/flag-badge.svg)](https://stand-with-ukraine.pp.ua)
+[![License](https://img.shields.io/github/license/sanshiyiye/OhMyUnityMCP?label=License&style=for-the-badge&labelColor=0F172A&logoColor=white&color=047857)](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)
 
-<b>[中文](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.zh-CN.md) | [日本語](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.ja.md) | [Español](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.es.md) | [فارسی](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.fa.md) | [हिन्दी](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.hi.md) | [العربية](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/README.ar.md)</b>
+
+<b>[中文](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.zh-CN.md) | [日本語](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.ja.md) | [Español](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.es.md) | [فارسی](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.fa.md) | [हिन्दी](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.hi.md) | [العربية](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/README.ar.md)</b>
 
 </div>
 
-`unity-mcp-cli` is the command-line tool of **[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP)** (Unity-MCP). It installs Unity Editors, creates projects, adds the plugin, connects AI agents, runs MCP tools, and compiles and tests Unity projects, from your terminal or CI.
+`unity-mcp-cli` is the command-line tool of **[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP)** (Unity-MCP). It installs Unity Editors, creates projects, adds the plugin, connects AI agents, runs MCP tools, and compiles and tests Unity projects, from your terminal or CI.
 
 ## Features
 
@@ -23,6 +24,8 @@
 
 ## Quick start
 
+The `install-plugin` command uses the upstream OpenUPM package by default. To install the OhMyUnityMCP sources, follow the [Git installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md).
+
 ```bash
 npm install -g unity-mcp-cli
 unity-mcp-cli install-unity                  # optional: install a Unity Editor
@@ -35,7 +38,7 @@ unity-mcp-cli wait-for-ready ./MyGame        # until tools can be called
 
 No global install: `npx unity-mcp-cli <command>`. Requires Node.js 22.14 or newer; Unity Hub is installed automatically when missing.
 
-<p align="center"><img src="https://raw.githubusercontent.com/IvanMurzak/Unity-MCP/main/docs/img/readme/terminal.svg" alt="A terminal session: install unity-mcp-cli, add the plugin, sign in, configure Claude Code and open the project" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sanshiyiye/OhMyUnityMCP/main/docs/img/readme/terminal.svg" alt="A terminal session: install unity-mcp-cli, add the plugin, sign in, configure Claude Code and open the project" width="100%"></p>
 
 ## Usage
 
@@ -62,7 +65,7 @@ unity-mcp-cli install-extension Tilemap ./MyGame
 | Build, test | `compile` · `test` |
 | Discovery | `commands` |
 
-Every option, exit codes and JSON output: **[command reference](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/docs/commands.md)**, or `unity-mcp-cli <command> --help`.
+Every option, exit codes and JSON output: **[command reference](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/docs/commands.md)**, or `unity-mcp-cli <command> --help`.
 
 ## Library
 
@@ -77,8 +80,8 @@ if (result.kind === 'success') console.log(`Installed v${result.installedVersion
 
 ## Links
 
-[Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) · [Installation guide](https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/installation.md) · [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki) · [Changelog](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/CHANGELOG.md) · [Discord](https://discord.gg/cfbdMZX99G)
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) · [Installation guide](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.md) · [Changelog](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/cli/CHANGELOG.md)
 
 ## License
 
-[Apache-2.0](https://github.com/IvanMurzak/Unity-MCP/blob/main/LICENSE)
+[Apache-2.0](https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/LICENSE)

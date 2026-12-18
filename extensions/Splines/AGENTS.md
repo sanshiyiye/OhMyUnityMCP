@@ -5,7 +5,7 @@ Unity-MCP's RQL tools (`rql-query` / `rql-mutate`; no extension MCP tools): the 
 source (containers, `CreateContainer`), SplineContainer methods (add / insert / remove knots and splines,
 evaluate), writable `splines[i].knots[j]` views (position, tangents, rotation, tangent mode, closed), and
 Unity.Mathematics literals. An extension of
-[AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp`), generated from
+[OhMyUnityMCP](https://github.com/sanshiyiye/OhMyUnityMCP) (`com.ivanmurzak.unity.mcp`), generated from
 `Unity-AI-Tools-Template`; the user-facing tool list is in `README.md`.
 
 ## Layout and commands
