@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using com.IvanMurzak.McpPlugin.Common.Model;
 using UnityEditor;
 using UnityEditor.PackageManager;
+using UnityEditor.PackageManager.Requests;
 
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
@@ -60,9 +61,14 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Utils
         /// <see cref="Client.Resolve"/> cannot. Throws with Package Manager's error on failure.
         /// </summary>
         internal static Task AddPackagesAsync(string[] packages)
+            => WaitForAddAsync(Client.AddAndRemove(packagesToAdd: packages));
+
+        internal static Task RefreshGitPackageAsync(string url)
+            => WaitForAddAsync(Client.Add(url));
+
+        private static Task WaitForAddAsync(Request request)
         {
             var completion = new TaskCompletionSource<bool>();
-            var request = Client.AddAndRemove(packagesToAdd: packages);
             EditorApplication.update += OnUpdate;
             return completion.Task;
 

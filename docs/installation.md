@@ -2,7 +2,7 @@
 
 # Installation guide
 
-We maintain this fork of [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) for projects that still use Unity 2021.3. The package ID stays `com.ivanmurzak.unity.mcp`. Material Variants and removed prefab children are not available through the plugin on 2021.3.
+We maintain this fork of Unity-MCP (Ivan Murzak) for projects that still use Unity 2021.3. The package ID stays `com.ivanmurzak.unity.mcp`. Material Variants and removed prefab children are not available through the plugin on 2021.3.
 
 ## Requirements
 
@@ -24,37 +24,7 @@ https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/c
 
 Local checkout: choose **Add package from disk** and select `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-> **Unity-MCP** — The installer, OpenUPM and CLI commands below install upstream Unity-MCP (Unity 2022.3+), not this fork. If you installed OhMyUnityMCP, skip to step 2.
-
-### Option 1: Installer
-
-1. Download **[AI-Game-Dev-Installer.unitypackage](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)**.
-2. Double-click it with the project open, or use **Assets ▸ Import Package ▸ Custom Package** in Unity.
-
-### Option 2: OpenUPM
-
-```bash
-openupm add com.ivanmurzak.unity.mcp
-```
-
-### Option 3: CLI
-
-[`unity-mcp-cli`](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) edits `Packages/manifest.json` for you, so the Editor does not need to be open:
-
-```bash
-npm install -g unity-mcp-cli
-
-unity-mcp-cli install-unity                      # optional: install a Unity Editor
-unity-mcp-cli create-project ./MyUnityProject    # optional: create a project
-unity-mcp-cli install-plugin ./MyUnityProject    # add the plugin
-unity-mcp-cli login                              # sign in to ai-game.dev (browser device flow)
-unity-mcp-cli open ./MyUnityProject              # open Unity; it connects and generates skills
-unity-mcp-cli wait-for-ready ./MyUnityProject    # wait until tools can be called
-```
-
-`npx unity-mcp-cli <command>` works without a global install.
-
-**Sign-in and project pinning.** `login` stores the credential in `~/.ai-game-dev/credentials.json`; there is no token to paste. By default the agent config written by `setup-mcp` points at a per-project **pinned** endpoint (`https://ai-game.dev/mcp/p/<pin>`); pass `--no-pin` for the shared `https://ai-game.dev/mcp`. Teams can share access with an enrollment code: `unity-mcp-cli install-plugin --enroll <code>`.
+Use this Git URL or the local sources to install OhMyUnityMCP. OpenUPM and the npm CLI install upstream Unity-MCP by default.
 
 ## 2. Pick an AI agent
 
@@ -107,7 +77,9 @@ GitHub Copilot CLI: run `copilot`, then `/mcp add` with server name `ai-game-dev
 
 ## Team settings: update notifications
 
-The plugin shows an update popup at Editor startup when OpenUPM has a newer version. *"Do not show again"* is a per-user setting. To turn the popup off for the **whole team**, open **Edit ▸ Project Settings ▸ AI Game Developer** and enable *"Disable update notifications for the entire team"*. The setting is saved to `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`; commit that file. The same toggle is in **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
+Use **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** to refresh a Git installation from this repository’s `main`. For a pinned Git revision, re-add its Git URL in Package Manager. For a local installation, update the checkout. If OpenUPM already replaced the plugin, re-add the OhMyUnityMCP Git URL from step 1.
+
+For direct OpenUPM installations, the plugin shows an update popup at Editor startup when OpenUPM has a newer version. *"Do not show again"* is a per-user setting. To turn the popup off for the **whole team**, open **Edit ▸ Project Settings ▸ AI Game Developer** and enable *"Disable update notifications for the entire team"*. The setting is saved to `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`; commit that file. The same toggle is in **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
 
 ## Uninstall
 
@@ -119,4 +91,3 @@ The plugin shows an update popup at Editor startup when OpenUPM has a newer vers
 - [Default MCP tools](default-mcp-tools.md)
 - [Custom tools and runtime](custom-tools.md)
 - [MCP server and connection](mcp-server.md)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)

@@ -2,7 +2,7 @@
 
 # 安装指南
 
-我们基于 [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
+我们基于 Unity-MCP (Ivan Murzak) 维护这个分支，让仍在使用 Unity 2021.3 的项目也能接入 MCP。包名沿用 `com.ivanmurzak.unity.mcp`。在 2021.3 中，插件不提供材质变体信息，也不报告 Prefab 实例中移除的子对象。
 
 ## 要求
 
@@ -24,37 +24,7 @@ https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/c
 
 已有本地仓库？选择 **Add package from disk**，打开 `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-> **Unity-MCP** — 下方安装器、OpenUPM 和 CLI 命令安装的是上游 Unity-MCP（Unity 2022.3+），不是本分支。已安装 OhMyUnityMCP 请直接跳至第 2 步。
-
-### 方式 1：安装程序
-
-1. 下载 **[AI-Game-Dev-Installer.unitypackage](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)**。
-2. 在项目打开的状态下双击该文件，或在 Unity 中使用 **Assets ▸ Import Package ▸ Custom Package**。
-
-### 方式 2：OpenUPM
-
-```bash
-openupm add com.ivanmurzak.unity.mcp
-```
-
-### 方式 3：CLI
-
-[`unity-mcp-cli`](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) 会替你编辑 `Packages/manifest.json`，因此无需打开编辑器：
-
-```bash
-npm install -g unity-mcp-cli
-
-unity-mcp-cli install-unity                      # optional: install a Unity Editor
-unity-mcp-cli create-project ./MyUnityProject    # optional: create a project
-unity-mcp-cli install-plugin ./MyUnityProject    # add the plugin
-unity-mcp-cli login                              # sign in to ai-game.dev (browser device flow)
-unity-mcp-cli open ./MyUnityProject              # open Unity; it connects and generates skills
-unity-mcp-cli wait-for-ready ./MyUnityProject    # wait until tools can be called
-```
-
-`npx unity-mcp-cli <command>` 无需全局安装即可使用。
-
-**登录与项目固定。** `login` 会将凭据保存到 `~/.ai-game-dev/credentials.json`；无需粘贴任何令牌。默认情况下，`setup-mcp` 写入的智能体配置指向按项目**固定**的端点（`https://ai-game.dev/mcp/p/<pin>`）；传入 `--no-pin` 则使用共享的 `https://ai-game.dev/mcp`。团队可以通过注册码共享访问权限：`unity-mcp-cli install-plugin --enroll <code>`。
+请通过此 Git 地址或本地源码安装 OhMyUnityMCP。OpenUPM 和发布到 npm 的 CLI 默认仍会安装上游 Unity-MCP。
 
 ## 2. 选择 AI 智能体
 
@@ -107,7 +77,9 @@ GitHub Copilot CLI：运行 `copilot`，然后执行 `/mcp add`，服务器名�
 
 ## 团队设置：更新通知
 
-当 OpenUPM 上有更新的版本时，插件会在编辑器启动时显示更新弹窗。*"Do not show again"* 是按用户保存的设置。要为**整个团队**关闭该弹窗，请打开 **Edit ▸ Project Settings ▸ AI Game Developer** 并启用 *"Disable update notifications for the entire team"*。该设置保存在 `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` 中；请提交该文件。同样的开关也位于 **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**。
+通过本仓库 `main` 的 Git URL 安装后，选择 **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** 即可刷新。若安装时指定了 Git 提交或标签，请在 Package Manager 中使用对应的 Git URL。通过本地路径安装的项目直接更新本地检出。如果插件已被 OpenUPM 版本覆盖，请重新添加第 1 步的 OhMyUnityMCP Git URL。
+
+只有直接从 OpenUPM 安装的插件才会在有新版本时在编辑器启动时显示更新弹窗。*"Do not show again"* 是按用户保存的设置。要为**整个团队**关闭该弹窗，请打开 **Edit ▸ Project Settings ▸ AI Game Developer** 并启用 *"Disable update notifications for the entire team"*。该设置保存在 `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` 中；请提交该文件。同样的开关也位于 **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**。
 
 ## 卸载
 
@@ -119,4 +91,3 @@ GitHub Copilot CLI：运行 `copilot`，然后执行 `/mcp add`，服务器名�
 - [默认 MCP 工具](default-mcp-tools.zh-CN.md)
 - [自定义工具与运行时](custom-tools.zh-CN.md)
 - [MCP 服务器与连接](mcp-server.zh-CN.md)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)

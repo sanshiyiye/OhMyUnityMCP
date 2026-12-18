@@ -43,7 +43,7 @@ test("isDocsPath lists the root docs, memory, agent config and AGENTS.md, nothin
     "tests/filter-oracle/AGENTS.md",
     "Unity-MCP-Plugin/Tests~/EngineFree/README.md",
     "templates/AGENTS.md",
-    "server.json",
+    "Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json",
     ".github/workflows/test_pull_request.yml",
     ".github/scripts/docs-only.mjs",
     "commands/extensions.py",

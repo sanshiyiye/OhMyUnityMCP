@@ -64,7 +64,7 @@ namespace com.IvanMurzak.Unity.MCP.EngineFree.Tests
         public void NoFileNamesThePackage()
         {
             var root = Root();
-            Assert.True(File.Exists(Path.Combine(root, "server.json")), root);
+            Assert.True(File.Exists(Path.Combine(root, "README.md")), root);
             var found = new List<string>();
             var seen = 0;
             foreach (var name in Files(root))

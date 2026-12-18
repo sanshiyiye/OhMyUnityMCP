@@ -2,7 +2,7 @@
 
 # インストールガイド
 
-[IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) を基に Unity 2021.3 対応を維持するフォークです。パッケージ ID は `com.ivanmurzak.unity.mcp` のままです。2021.3 ではマテリアルバリアントと Prefab から削除された子の情報は取得できません。
+Unity-MCP (Ivan Murzak) を基に Unity 2021.3 対応を維持するフォークです。パッケージ ID は `com.ivanmurzak.unity.mcp` のままです。2021.3 ではマテリアルバリアントと Prefab から削除された子の情報は取得できません。
 
 ## 要件
 
@@ -24,37 +24,7 @@ https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/c
 
 ローカルの場合は **Add package from disk** で次のファイルを選択します： `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-> **Unity-MCP** — 以下のインストーラー、OpenUPM、CLI は上流の Unity-MCP（Unity 2022.3 以降）用です。OhMyUnityMCP を導入済みなら手順 2 に進みます。
-
-### 方法 1: インストーラー
-
-1. **[AI-Game-Dev-Installer.unitypackage](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)** をダウンロードします。
-2. プロジェクトを開いた状態でダブルクリックするか、Unity で **Assets ▸ Import Package ▸ Custom Package** を使用します。
-
-### 方法 2: OpenUPM
-
-```bash
-openupm add com.ivanmurzak.unity.mcp
-```
-
-### 方法 3: CLI
-
-[`unity-mcp-cli`](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) が `Packages/manifest.json` を代わりに編集するため、Editor を開いておく必要はありません:
-
-```bash
-npm install -g unity-mcp-cli
-
-unity-mcp-cli install-unity                      # optional: install a Unity Editor
-unity-mcp-cli create-project ./MyUnityProject    # optional: create a project
-unity-mcp-cli install-plugin ./MyUnityProject    # add the plugin
-unity-mcp-cli login                              # sign in to ai-game.dev (browser device flow)
-unity-mcp-cli open ./MyUnityProject              # open Unity; it connects and generates skills
-unity-mcp-cli wait-for-ready ./MyUnityProject    # wait until tools can be called
-```
-
-`npx unity-mcp-cli <command>` を使えばグローバルインストールなしで動作します。
-
-**サインインとプロジェクトのピン留め。** `login` は認証情報を `~/.ai-game-dev/credentials.json` に保存します。貼り付けるトークンはありません。デフォルトでは、`setup-mcp` が書き出すエージェント設定はプロジェクトごとの**ピン留め**されたエンドポイント (`https://ai-game.dev/mcp/p/<pin>`) を指します。共有の `https://ai-game.dev/mcp` を使う場合は `--no-pin` を指定してください。チームは登録コードでアクセスを共有できます: `unity-mcp-cli install-plugin --enroll <code>`。
+OhMyUnityMCP のインストールには、この Git URL またはローカルソースを使用してください。OpenUPM と npm 版 CLI の既定のインストール先は上流の Unity-MCP です。
 
 ## 2. AI エージェントを選ぶ
 
@@ -107,7 +77,9 @@ GitHub Copilot CLI: `copilot` を実行し、`/mcp add` でサーバー名 `ai-g
 
 ## チーム設定: 更新通知
 
-OpenUPM に新しいバージョンがあると、プラグインは Editor 起動時に更新ポップアップを表示します。*"Do not show again"* はユーザーごとの設定です。**チーム全体**でポップアップをオフにするには、**Edit ▸ Project Settings ▸ AI Game Developer** を開き、*"Disable update notifications for the entire team"* を有効にします。この設定は `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` に保存されるので、そのファイルをコミットしてください。同じトグルは **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** にもあります。
+本リポジトリの `main` から Git で導入した場合は、**Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** で更新できます。Git のリビジョンを固定した場合は、Package Manager で該当する Git URL を追加します。ローカル導入の場合はチェックアウトを更新します。OpenUPM 版に置き換わった場合は手順 1 の Git URL を再度追加してください。
+
+OpenUPM から直接導入したプラグインは、新しいバージョンがあると Editor 起動時に更新ポップアップを表示します。*"Do not show again"* はユーザーごとの設定です。**チーム全体**でポップアップをオフにするには、**Edit ▸ Project Settings ▸ AI Game Developer** を開き、*"Disable update notifications for the entire team"* を有効にします。この設定は `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` に保存されるので、そのファイルをコミットしてください。同じトグルは **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** にもあります。
 
 ## アンインストール
 
@@ -119,4 +91,3 @@ OpenUPM に新しいバージョンがあると、プラグインは Editor 起�
 - [デフォルト MCP ツール](default-mcp-tools.ja.md)
 - [カスタムツールとランタイム](custom-tools.ja.md)
 - [MCP サーバーと接続](mcp-server.ja.md)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)

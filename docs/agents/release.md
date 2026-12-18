@@ -15,11 +15,7 @@ them from nuget.org), the vendored Code-Exec release in `Editor/Scripts/CodeExec
 dependencies of the core, extension and CLI packages. Switch the pins back to published releases (and move the
 gate generation) before releasing. Tests: `commands/tests/test_release_dependency_guard.py`.
 
-## MCP registry listing
+## Installation source
 
-`server.json` at the repo root is the one universal registry listing (`io.github.IvanMurzak/Unity-MCP`)
-for Unity, Unreal and Godot. To refresh it: bump `version` (one publish per version), merge,
-then dispatch `.github/workflows/publish_mcp_registry.yml` on `main` (its ref guard rejects other refs).
-It lists the hosted remote and the GameDev-MCP-Server NuGet package. Its `version` follows the
-GameDev-MCP-Server release it lists: copy `packages` and `version` from that repo's `server.json`
-after its release is on nuget.org.
+OhMyUnityMCP is distributed as a Unity Git package from this repository’s `main` branch.
+Local connections use the GameDev-MCP-Server release pinned by `McpServerManager.ServerVersion`.

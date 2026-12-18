@@ -211,6 +211,17 @@ describe('addPluginToManifest', () => {
     assertHasDependency(result, TEST_VERSION);
   });
 
+  it.each([
+    'https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main',
+    'file:../OhMyUnityMCP/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp',
+  ])('rejects replacing the existing source %s with an OpenUPM version', (source) => {
+    const manifest = { dependencies: { [PACKAGE_ID]: source } };
+    writeManifest(manifest);
+
+    expect(() => addPluginToManifest(tmpDir, TEST_VERSION, true)).toThrow('refusing to switch to OpenUPM');
+    expect(readManifest()).toEqual(manifest);
+  });
+
   // --- version-aware: allows upgrade ---
   it('upgrades when existing version is lower', () => {
     writeManifest({

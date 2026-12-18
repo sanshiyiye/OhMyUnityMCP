@@ -4,7 +4,7 @@
 
 # دليل التثبيت
 
-نحافظ على هذا الفرع من [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) لدعم Unity 2021.3 مع إبقاء معرّف الحزمة `com.ivanmurzak.unity.mcp`. لا يتيح هذا الإصدار معلومات متغيرات المواد أو العناصر الفرعية المحذوفة من Prefab.
+نحافظ على هذا الفرع من Unity-MCP (Ivan Murzak) لدعم Unity 2021.3 مع إبقاء معرّف الحزمة `com.ivanmurzak.unity.mcp`. لا يتيح هذا الإصدار معلومات متغيرات المواد أو العناصر الفرعية المحذوفة من Prefab.
 
 ## المتطلبات
 
@@ -26,45 +26,7 @@ https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/c
 
 للنسخة المحلية، اختر **Add package from disk** وحدّد الملف: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-> **Unity-MCP** — تثبّت الأدوات التالية (المثبّت وOpenUPM وCLI) نسخة Unity-MCP الأصلية التي تتطلب Unity 2022.3 أو أحدث. إذا ثبّتّ OhMyUnityMCP فتجاوزها إلى الخطوة 2.
-
-### الخيار 1: المثبّت
-
-1. نزّل **[AI-Game-Dev-Installer.unitypackage](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)**.
-2. انقر عليه نقرًا مزدوجًا والمشروع مفتوح، أو استخدم **Assets ▸ Import Package ▸ Custom Package** في Unity.
-
-### الخيار 2: OpenUPM
-
-</div>
-
-```bash
-openupm add com.ivanmurzak.unity.mcp
-```
-
-<div dir="rtl">
-
-### الخيار 3: CLI
-
-‏[`unity-mcp-cli`](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) يعدّل `Packages/manifest.json` نيابةً عنك، لذا لا يلزم أن يكون المحرر مفتوحًا:
-
-</div>
-
-```bash
-npm install -g unity-mcp-cli
-
-unity-mcp-cli install-unity                      # optional: install a Unity Editor
-unity-mcp-cli create-project ./MyUnityProject    # optional: create a project
-unity-mcp-cli install-plugin ./MyUnityProject    # add the plugin
-unity-mcp-cli login                              # sign in to ai-game.dev (browser device flow)
-unity-mcp-cli open ./MyUnityProject              # open Unity; it connects and generates skills
-unity-mcp-cli wait-for-ready ./MyUnityProject    # wait until tools can be called
-```
-
-<div dir="rtl">
-
-‏`npx unity-mcp-cli <command>` يعمل دون تثبيت عام.
-
-**تسجيل الدخول وتثبيت المشروع (pinning).** يخزّن الأمر `login` بيانات الاعتماد في `~/.ai-game-dev/credentials.json`؛ ولا يوجد رمز (token) عليك لصقه. افتراضيًا يشير إعداد الوكيل الذي يكتبه `setup-mcp` إلى نقطة نهاية **مثبّتة** خاصة بكل مشروع (`https://ai-game.dev/mcp/p/<pin>`)؛ مرّر `--no-pin` لاستخدام نقطة النهاية المشتركة `https://ai-game.dev/mcp`. يمكن للفرق مشاركة الوصول عبر رمز تسجيل (enrollment code): `unity-mcp-cli install-plugin --enroll <code>`.
+استخدم عنوان Git هذا أو المصدر المحلي لتثبيت OhMyUnityMCP. يثبّت OpenUPM وعميل npm نسخة Unity-MCP الأصلية افتراضيًا.
 
 ## 2. اختر وكيل ذكاء اصطناعي
 
@@ -133,7 +95,9 @@ gemini mcp add ai-game-developer <command>    # Gemini CLI
 
 ## إعدادات الفريق: إشعارات التحديث
 
-تعرض الإضافة نافذة تحديث منبثقة عند بدء تشغيل المحرر إذا توفّر إصدار أحدث على OpenUPM. الخيار *"Do not show again"* إعداد خاص بكل مستخدم. لإيقاف النافذة المنبثقة **للفريق بأكمله**، افتح **Edit ▸ Project Settings ▸ AI Game Developer** وفعّل *"Disable update notifications for the entire team"*. يُحفظ الإعداد في `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`؛ أضف هذا الملف إلى المستودع (commit). ويوجد المفتاح نفسه في **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
+حدّث تثبيت Git من فرع `main` في هذا المستودع عبر **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP**. إذا ثبّتّ مراجعة Git محددة، فأعد إضافة رابطها في Package Manager. وللتثبيت المحلي، حدّث نسخة المستودع المحلية. إذا حلّت نسخة OpenUPM مكان الإضافة، فأعد إضافة رابط Git في الخطوة 1.
+
+يعرض التثبيت المباشر من OpenUPM نافذة تحديث منبثقة عند بدء تشغيل المحرر إذا توفّر إصدار أحدث على OpenUPM. الخيار *"Do not show again"* إعداد خاص بكل مستخدم. لإيقاف النافذة المنبثقة **للفريق بأكمله**، افتح **Edit ▸ Project Settings ▸ AI Game Developer** وفعّل *"Disable update notifications for the entire team"*. يُحفظ الإعداد في `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`؛ أضف هذا الملف إلى المستودع (commit). ويوجد المفتاح نفسه في **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
 
 ## إلغاء التثبيت
 
@@ -145,6 +109,4 @@ gemini mcp add ai-game-developer <command>    # Gemini CLI
 - [أدوات MCP الافتراضية](default-mcp-tools.ar.md)
 - [الأدوات المخصصة ووقت التشغيل](custom-tools.ar.md)
 - [خادم MCP والاتصال](mcp-server.ar.md)
-- ‏[Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
-
 </div>

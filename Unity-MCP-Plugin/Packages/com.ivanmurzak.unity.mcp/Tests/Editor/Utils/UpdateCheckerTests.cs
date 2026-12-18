@@ -14,6 +14,7 @@ using System.Globalization;
 using System.IO;
 using NUnit.Framework;
 using com.IvanMurzak.Unity.MCP.Editor.Utils;
+using UnityEditor.PackageManager;
 
 namespace com.IvanMurzak.Unity.MCP.Editor.Tests
 {
@@ -505,6 +506,27 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Tests
         #endregion
 
         #region ReleasesUrl Tests
+
+        [TestCase(PackageSource.Registry, true, "https://package.openupm.com", true)]
+        [TestCase(PackageSource.Registry, false, "https://package.openupm.com", false)]
+        [TestCase(PackageSource.Registry, true, "https://registry.example.com", false)]
+        [TestCase(PackageSource.Git, true, "https://package.openupm.com", false)]
+        [TestCase(PackageSource.Local, true, null, false)]
+        [TestCase(PackageSource.Embedded, true, null, false)]
+        public void RegistryUpdatesRequireADirectOpenUpmInstallation(PackageSource source, bool direct, string? url, bool expected)
+        {
+            Assert.AreEqual(expected, UpdateChecker.CanInstallRegistryUpdate(source, direct, url));
+        }
+
+        [Test]
+        public void GitUpdateKeepsTheInstalledForkBranch()
+        {
+            const string forkMain = "https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp#main";
+            Assert.AreEqual(forkMain, UpdateChecker.GetForkGitUpdateUrl(PackageSource.Git, forkMain));
+            Assert.IsNull(UpdateChecker.GetForkGitUpdateUrl(PackageSource.Git, forkMain.Replace("#main", "#v2.1.0")));
+            Assert.IsNull(UpdateChecker.GetForkGitUpdateUrl(PackageSource.Git, forkMain.Replace("sanshiyiye/OhMyUnityMCP", "IvanMurzak/Unity-MCP")));
+            Assert.IsNull(UpdateChecker.GetForkGitUpdateUrl(PackageSource.Local, forkMain));
+        }
 
         [Test]
         public void ReleasesUrl_PointsAtOpenUpm()

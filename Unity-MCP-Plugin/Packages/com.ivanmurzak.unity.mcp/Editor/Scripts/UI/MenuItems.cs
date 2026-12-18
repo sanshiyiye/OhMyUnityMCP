@@ -24,8 +24,8 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
         [MenuItem("Window/AI Game Dev %&a", priority = 1006)]
         public static void ShowWindow() => MainWindowEditor.ShowWindow();
 
-        [MenuItem("Tools/AI Game Developer/Updates/Check for Updates", priority = 999)]
-        public static void CheckForUpdates() => _ = UpdateChecker.CheckForUpdatesAsync(forceCheck: true);
+        [MenuItem("Tools/AI Game Developer/Updates/Update OhMyUnityMCP", priority = 999)]
+        public static void UpdateOhMyUnityMcp() => _ = UpdateChecker.UpdateForkAsync();
 
         // Team-shared kill-switch for the update popup. Toggling this writes through to
         // ProjectSettings/AI-Game-Developer-UpdateSettings.asset (intended to be committed

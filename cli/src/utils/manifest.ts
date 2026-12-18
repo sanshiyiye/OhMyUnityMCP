@@ -322,6 +322,12 @@ export function addPackageToManifest(
 
   const rawJson = fs.readFileSync(manifestPath, 'utf-8');
   const manifest: Manifest = JSON.parse(rawJson);
+  const currentVersion = manifest.dependencies?.[packageId];
+  if (packageId === PLUGIN_PACKAGE_ID && currentVersion && isNonSemverSpec(currentVersion.trim().toLowerCase())
+      && !isNonSemverSpec(version.trim().toLowerCase())) {
+    throw new Error('The installed plugin uses a Git or local source; refusing to switch to OpenUPM. Update using the installed package source.');
+  }
+
   let modified = false;
 
   // --- Ensure scopedRegistries array exists
@@ -364,7 +370,6 @@ export function addPackageToManifest(
     modified = true;
   }
 
-  const currentVersion = manifest.dependencies[packageId];
   let resolvedVersion = version;
   if (!currentVersion || force || shouldUpdateVersion(currentVersion, version)) {
     manifest.dependencies[packageId] = version;

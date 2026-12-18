@@ -136,6 +136,12 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
 
         private void OnInstallUpdateClicked()
         {
+            if (!UpdateChecker.CanInstallRegistryUpdate())
+            {
+                Close();
+                return;
+            }
+
             if (_installStarted || addRequest != null || _stopSubscription != null)
                 return; // Already in progress
 
@@ -203,6 +209,12 @@ namespace com.IvanMurzak.Unity.MCP.Editor.UI
 
         private void SubmitPackageInstall()
         {
+            if (!UpdateChecker.CanInstallRegistryUpdate())
+            {
+                Close();
+                return;
+            }
+
             // Force a clean post-install recompile so an unrelated user-asmdef
             // error can't leave the OLD plugin AppDomain loaded with the new
             // package files on disk.

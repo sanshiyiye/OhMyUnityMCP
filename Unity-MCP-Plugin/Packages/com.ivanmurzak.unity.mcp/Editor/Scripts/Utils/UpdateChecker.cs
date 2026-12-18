@@ -19,12 +19,14 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using com.IvanMurzak.ReflectorNet.Utils;
 using com.IvanMurzak.Unity.MCP.Editor.UI;
 using Microsoft.Extensions.Logging;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
+using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace com.IvanMurzak.Unity.MCP.Editor.Utils
 {
@@ -50,6 +52,8 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Utils
     public static class UpdateChecker
     {
         private const string PackageId = "com.ivanmurzak.unity.mcp";
+        private const string ForkGitUrl = "https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/" + PackageId + "#main";
+        private const string ForkInstallGuide = "https://github.com/sanshiyiye/OhMyUnityMCP/blob/main/docs/installation.zh-CN.md";
         // package.openupm.com is the npm-style metadata registry (machine-readable JSON);
         // openupm.com is the human-readable package page the popup links users to.
         private const string OpenUpmRegistryUrl = "https://package.openupm.com/";
@@ -165,6 +169,55 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Utils
         /// </remarks>
         public static string ReleasesUrl => OpenUpmPackageUrl;
 
+        internal static bool CanInstallRegistryUpdate() => MainThread.Instance.Run(() =>
+        {
+            var package = PackageInfo.FindForAssembly(typeof(UpdateChecker).Assembly);
+            return CanInstallRegistryUpdate(package?.source, package?.isDirectDependency == true, package?.registry?.url);
+        });
+
+        internal static bool CanInstallRegistryUpdate(PackageSource? source, bool isDirectDependency, string? registryUrl)
+            => source == PackageSource.Registry && isDirectDependency
+                && string.Equals(registryUrl?.TrimEnd('/'), OpenUpmRegistryUrl.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
+
+        internal static string? GetForkGitUpdateUrl(PackageSource? source, string? manifestSpec)
+            => source == PackageSource.Git && string.Equals(manifestSpec, ForkGitUrl, StringComparison.Ordinal)
+                ? manifestSpec
+                : null;
+
+        internal static async Task UpdateForkAsync()
+        {
+            if (isChecking)
+                return;
+
+            isChecking = true;
+            try
+            {
+                var updateUrl = MainThread.Instance.Run(() =>
+                {
+                    var package = PackageInfo.FindForAssembly(typeof(UpdateChecker).Assembly);
+                    var manifest = JsonNode.Parse(File.ReadAllText(ExtensionPanel.ManifestPath));
+                    var spec = manifest?["dependencies"]?[PackageId]?.GetValue<string>();
+                    return GetForkGitUpdateUrl(package?.source, spec);
+                });
+                if (updateUrl == null)
+                {
+                    MainThread.Instance.Run(() => Application.OpenURL(ForkInstallGuide));
+                    return;
+                }
+
+                await MainThread.Instance.Run(() => PackageUtils.RefreshGitPackageAsync(updateUrl));
+                MainThread.Instance.Run(() => Debug.Log("OhMyUnityMCP refreshed from GitHub main."));
+            }
+            catch (Exception ex)
+            {
+                MainThread.Instance.Run(() => Debug.LogError($"OhMyUnityMCP update failed: {ex.Message}"));
+            }
+            finally
+            {
+                isChecking = false;
+            }
+        }
+
         public static void Init(ILogger? initLogger = null)
         {
             logger = initLogger;
@@ -251,6 +304,9 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Utils
         /// <param name="forceCheck">If true, ignores cooldown and skipped version settings.</param>
         public static async Task CheckForUpdatesAsync(bool forceCheck = false)
         {
+            if (!CanInstallRegistryUpdate())
+                return;
+
             if (isChecking)
             {
                 if (forceCheck)
@@ -301,7 +357,8 @@ namespace com.IvanMurzak.Unity.MCP.Editor.Utils
                     // Show the update popup on the main thread
                     EditorApplication.delayCall += () =>
                     {
-                        UpdatePopupWindow.ShowWindow(currentVersion, fetched!);
+                        if (CanInstallRegistryUpdate())
+                            UpdatePopupWindow.ShowWindow(currentVersion, fetched!);
                     };
                 }
                 else if (forceCheck)

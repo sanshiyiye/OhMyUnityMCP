@@ -2,7 +2,7 @@
 
 # इंस्टॉलेशन गाइड
 
-यह [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) का फ़ोर्क है जिसे हम Unity 2021.3 के लिए बनाए रखते हैं। पैकेज ID `com.ivanmurzak.unity.mcp` ही है। 2021.3 में मटीरियल वेरिएंट और प्रीफ़ैब से हटाए गए चाइल्ड की जानकारी उपलब्ध नहीं है।
+यह Unity-MCP (Ivan Murzak) का फ़ोर्क है जिसे हम Unity 2021.3 के लिए बनाए रखते हैं। पैकेज ID `com.ivanmurzak.unity.mcp` ही है। 2021.3 में मटीरियल वेरिएंट और प्रीफ़ैब से हटाए गए चाइल्ड की जानकारी उपलब्ध नहीं है।
 
 ## आवश्यकताएँ
 
@@ -24,37 +24,7 @@ https://github.com/sanshiyiye/OhMyUnityMCP.git?path=/Unity-MCP-Plugin/Packages/c
 
 लोकल कॉपी के लिए **Add package from disk** में यह फ़ाइल चुनें: `Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json`
 
-> **Unity-MCP** — नीचे दिए गए इंस्टॉलर, OpenUPM और CLI से मूल Unity-MCP (Unity 2022.3+) इंस्टॉल होता है। OhMyUnityMCP इंस्टॉल कर लिया है तो चरण 2 पर जाएँ।
-
-### विकल्प 1: इंस्टॉलर
-
-1. **[AI-Game-Dev-Installer.unitypackage](https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage)** डाउनलोड करें।
-2. प्रोजेक्ट खुला रखते हुए उस पर डबल-क्लिक करें, या Unity में **Assets ▸ Import Package ▸ Custom Package** का उपयोग करें।
-
-### विकल्प 2: OpenUPM
-
-```bash
-openupm add com.ivanmurzak.unity.mcp
-```
-
-### विकल्प 3: CLI
-
-[`unity-mcp-cli`](https://github.com/IvanMurzak/Unity-MCP/blob/main/cli/README.md) आपके लिए `Packages/manifest.json` को एडिट करता है, इसलिए Editor का खुला होना ज़रूरी नहीं है:
-
-```bash
-npm install -g unity-mcp-cli
-
-unity-mcp-cli install-unity                      # optional: install a Unity Editor
-unity-mcp-cli create-project ./MyUnityProject    # optional: create a project
-unity-mcp-cli install-plugin ./MyUnityProject    # add the plugin
-unity-mcp-cli login                              # sign in to ai-game.dev (browser device flow)
-unity-mcp-cli open ./MyUnityProject              # open Unity; it connects and generates skills
-unity-mcp-cli wait-for-ready ./MyUnityProject    # wait until tools can be called
-```
-
-`npx unity-mcp-cli <command>` ग्लोबल इंस्टॉल के बिना भी काम करता है।
-
-**साइन-इन और प्रोजेक्ट पिनिंग।** `login` क्रेडेंशियल को `~/.ai-game-dev/credentials.json` में सहेजता है; पेस्ट करने के लिए कोई टोकन नहीं है। डिफ़ॉल्ट रूप से `setup-mcp` द्वारा लिखा गया एजेंट कॉन्फ़िग प्रति-प्रोजेक्ट **पिन किए गए** एंडपॉइंट (`https://ai-game.dev/mcp/p/<pin>`) की ओर इशारा करता है; साझा `https://ai-game.dev/mcp` के लिए `--no-pin` पास करें। टीमें एनरोलमेंट कोड के ज़रिए एक्सेस साझा कर सकती हैं: `unity-mcp-cli install-plugin --enroll <code>`।
+OhMyUnityMCP को इस Git URL या लोकल स्रोत से इंस्टॉल करें। OpenUPM और npm वाला CLI डिफ़ॉल्ट रूप से मूल Unity-MCP इंस्टॉल करते हैं।
 
 ## 2. एक AI एजेंट चुनें
 
@@ -107,7 +77,9 @@ GitHub Copilot CLI: `copilot` चलाएँ, फिर सर्वर ना�
 
 ## टीम सेटिंग्स: अपडेट सूचनाएँ
 
-जब OpenUPM पर नया वर्ज़न उपलब्ध होता है, तो प्लगइन Editor स्टार्टअप पर एक अपडेट पॉपअप दिखाता है। *"Do not show again"* एक प्रति-उपयोगकर्ता सेटिंग है। **पूरी टीम** के लिए पॉपअप बंद करने हेतु **Edit ▸ Project Settings ▸ AI Game Developer** खोलें और *"Disable update notifications for the entire team"* चालू करें। यह सेटिंग `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` में सहेजी जाती है; उस फ़ाइल को कमिट करें। यही टॉगल **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** में भी है।
+इस रिपॉज़िटरी की `main` शाखा से Git द्वारा इंस्टॉल किए गए पैकेज को **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** से अपडेट करें। निश्चित Git रिविज़न के लिए उसका URL Package Manager में फिर से जोड़ें। लोकल इंस्टॉलेशन के लिए लोकल चेकआउट अपडेट करें। OpenUPM संस्करण पहले से इंस्टॉल हो गया हो तो चरण 1 का Git URL फिर से जोड़ें।
+
+सीधे OpenUPM से इंस्टॉल किए गए प्लगइन का नया वर्ज़न उपलब्ध होने पर, वह Editor स्टार्टअप पर एक अपडेट पॉपअप दिखाता है। *"Do not show again"* एक प्रति-उपयोगकर्ता सेटिंग है। **पूरी टीम** के लिए पॉपअप बंद करने हेतु **Edit ▸ Project Settings ▸ AI Game Developer** खोलें और *"Disable update notifications for the entire team"* चालू करें। यह सेटिंग `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` में सहेजी जाती है; उस फ़ाइल को कमिट करें। यही टॉगल **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** में भी है।
 
 ## अनइंस्टॉल करें
 
@@ -119,4 +91,3 @@ GitHub Copilot CLI: `copilot` चलाएँ, फिर सर्वर ना�
 - [डिफ़ॉल्ट MCP टूल्स](default-mcp-tools.hi.md)
 - [कस्टम टूल्स और रनटाइम](custom-tools.hi.md)
 - [MCP सर्वर और कनेक्शन](mcp-server.hi.md)
-- [Wiki](https://github.com/IvanMurzak/Unity-MCP/wiki)
