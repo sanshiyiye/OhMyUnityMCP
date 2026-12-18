@@ -75,9 +75,28 @@ GitHub Copilot CLI：运行 `copilot`，然后执行 `/mcp add`，服务器名�
 
 > 在 VS Code 中使用 Copilot 时，请确保已启用 **Agent** 模式。
 
-## 团队设置：更新通知
+### 本机 HTTP 连接与验证
 
-通过本仓库 `main` 的 Git URL 安装后，选择 **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** 即可刷新。若安装时指定了 Git 提交或标签，请在 Package Manager 中使用对应的 Git URL。通过本地路径安装的项目直接更新本地检出。如果插件已被 OpenUPM 版本覆盖，请重新添加第 1 步的 OhMyUnityMCP Git URL。
+使用本机服务器时，在 **Window ▸ AI Game Dev** 中选择 **Custom** 和 **http**，等待面板显示 **Unity: Connected**。将 MCP 客户端指向 `http://127.0.0.1:<port>/mcp`，其中 `<port>` 取自该编辑器的 **Server URL**。本机服务器的 **Authorization Token** 设为 `none` 时，无需凭据即可连接。**Cloud** 连接 `ai-game.dev`，即使 Unity 编辑器运行在本机，也需要登录授权。
+
+同时打开多个 Unity 编辑器时，要核对客户端 URL 的端口是否与目标编辑器一致。客户端里的连接名称只是标签。用 `rql-query` 执行以下只读查询，将返回的场景路径和根对象与目标编辑器核对。
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+## 4. 更新插件
+
+更新前，检查 `Packages/manifest.json` 中 `com.ivanmurzak.unity.mcp` 的依赖声明，以及 `Packages/packages-lock.json` 中该条目的 `source`。
+
+- **从本仓库 `#main` 进行的 Git 安装。** 选择 **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP**，或在 Package Manager 中重新添加同一个 Git URL。即使 URL 相同，这两种操作也会向 Unity Package Manager 发起更新请求。
+- **固定 Git 修订版或 OpenUPM 安装。** 要切换到本仓库的 `main`，在 Package Manager 中重新添加第 1 步的 Git URL。若要继续固定修订版，使用带目标标签或提交的 Git URL。
+- **本地 `file:` 引用。** 保留引用。确认它指向 OhMyUnityMCP 仓库，且工作区干净、当前分支为 `main`，再用 `git pull --ff-only` 快进更新。若有本地改动或分支已分叉，先检查差异。
+
+Git 安装可查看锁文件条目的 `hash`，本地安装可在检出目录运行 `git rev-parse HEAD`。等 Unity 编译完成后，确认 **Update OhMyUnityMCP** 菜单项已出现，并重新执行上面的只读查询。
+
+## 团队设置：更新通知
 
 只有直接从 OpenUPM 安装的插件才会在有新版本时在编辑器启动时显示更新弹窗。*"Do not show again"* 是按用户保存的设置。要为**整个团队**关闭该弹窗，请打开 **Edit ▸ Project Settings ▸ AI Game Developer** 并启用 *"Disable update notifications for the entire team"*。该设置保存在 `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` 中；请提交该文件。同样的开关也位于 **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**。
 

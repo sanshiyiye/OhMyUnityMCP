@@ -75,9 +75,28 @@ GitHub Copilot CLI: `copilot` を実行し、`/mcp add` でサーバー名 `ai-g
 
 > VS Code で Copilot を使う場合は、**Agent** モードが有効になっていることを確認してください。
 
-## チーム設定: 更新通知
+### ローカル HTTP 接続と確認
 
-本リポジトリの `main` から Git で導入した場合は、**Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** で更新できます。Git のリビジョンを固定した場合は、Package Manager で該当する Git URL を追加します。ローカル導入の場合はチェックアウトを更新します。OpenUPM 版に置き換わった場合は手順 1 の Git URL を再度追加してください。
+ローカルサーバーを使うには、**Window ▸ AI Game Dev** を開き、**Custom** と **http** を選択して **Unity: Connected** と表示されるまで待ちます。MCP クライアントには `http://127.0.0.1:<port>/mcp` を設定し、`<port>` には対象エディターの **Server URL** に表示されるポートを指定します。ローカルサーバーの **Authorization Token** が `none` なら、認証情報なしで接続できます。**Cloud** は `ai-game.dev` に接続するため、エディターがローカルで動作している場合もサインインが必要です。
+
+複数の Unity エディターを開いている場合は、クライアント URL のポートを対象エディターのものと照合してください。クライアント上の接続名はラベルです。`rql-query` で次の読み取り専用クエリを実行し、シーンのパスとルートオブジェクトを対象エディターと照合します。
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+## 4. プラグインを更新する
+
+更新前に、`Packages/manifest.json` の `com.ivanmurzak.unity.mcp` の指定と、`Packages/packages-lock.json` の該当エントリの `source` を確認します。
+
+- **このリポジトリの `#main` からの Git インストール。** **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** を選ぶか、Package Manager で同じ Git URL をもう一度追加します。URL が同じ場合も、どちらの操作でも Unity Package Manager に更新要求が送られます。
+- **固定した Git リビジョンまたは OpenUPM。** このリポジトリの `main` に切り替えるには、手順 1 の Git URL を Package Manager で追加し直します。リビジョンを固定する場合は、目的のタグまたはコミットを指定した URL を使います。
+- **ローカルの `file:` 参照。** 参照を維持します。OhMyUnityMCP のチェックアウト先で作業ツリーに変更がなく、ブランチが `main` であることを確認してから、`git pull --ff-only` で更新します。ローカル変更やブランチの分岐がある場合は、先に差分を確認してください。
+
+Git インストールではロックファイルの該当エントリの `hash` を、ローカルインストールではチェックアウト先で `git rev-parse HEAD` を確認します。Unity のコンパイル完了後、**Update OhMyUnityMCP** メニュー項目が表示されることを確認し、上の読み取り専用クエリを再実行してください。
+
+## チーム設定: 更新通知
 
 OpenUPM から直接導入したプラグインは、新しいバージョンがあると Editor 起動時に更新ポップアップを表示します。*"Do not show again"* はユーザーごとの設定です。**チーム全体**でポップアップをオフにするには、**Edit ▸ Project Settings ▸ AI Game Developer** を開き、*"Disable update notifications for the entire team"* を有効にします。この設定は `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` に保存されるので、そのファイルをコミットしてください。同じトグルは **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** にもあります。
 

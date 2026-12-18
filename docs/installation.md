@@ -75,9 +75,28 @@ GitHub Copilot CLI: run `copilot`, then `/mcp add` with server name `ai-game-dev
 
 > In VS Code with Copilot, make sure **Agent** mode is enabled.
 
-## Team settings: update notifications
+### Local HTTP and connection check
 
-Use **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** to refresh a Git installation from this repository’s `main`. For a pinned Git revision, re-add its Git URL in Package Manager. For a local installation, update the checkout. If OpenUPM already replaced the plugin, re-add the OhMyUnityMCP Git URL from step 1.
+For a local server, open **Window ▸ AI Game Dev**, select **Custom** and **http**, and wait for **Unity: Connected**. Use `http://127.0.0.1:<port>/mcp` in the MCP client, taking `<port>` from **Server URL** in that Editor. A local server with **Authorization Token** set to `none` accepts connections without credentials. **Cloud** connects to `ai-game.dev` and requires sign-in even when the Editor runs locally.
+
+When several Unity Editors are open, match the client URL to the target Editor’s port. The connection name in the client is only a label. Run these read-only queries with `rql-query` and compare the scene path and root objects with the target Editor.
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+## 4. Update the plugin
+
+Check `com.ivanmurzak.unity.mcp` in `Packages/manifest.json` and its `source` in `Packages/packages-lock.json` before updating.
+
+- **Git from this repository’s `#main`.** Select **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** or add the same Git URL again in Package Manager. Both submit an update request to Unity Package Manager, even if the URL has not changed.
+- **Pinned Git revision or OpenUPM.** To move to this repository’s `main`, re-add the Git URL from step 1 in Package Manager. To keep a pinned revision, use the URL with the intended tag or commit.
+- **Local `file:` reference.** Keep the reference. Check that it points to an OhMyUnityMCP checkout on a clean `main`, then fast-forward it with `git pull --ff-only`. If there are local changes or the branches have diverged, inspect the difference before updating.
+
+For a Git installation, check the resolved commit in the lock entry’s `hash`. For a local installation, check `git rev-parse HEAD` in the checkout. Wait for Unity to finish compiling, confirm the **Update OhMyUnityMCP** menu item is present, and repeat the read-only connection check above.
+
+## Team settings: update notifications
 
 For direct OpenUPM installations, the plugin shows an update popup at Editor startup when OpenUPM has a newer version. *"Do not show again"* is a per-user setting. To turn the popup off for the **whole team**, open **Edit ▸ Project Settings ▸ AI Game Developer** and enable *"Disable update notifications for the entire team"*. The setting is saved to `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`; commit that file. The same toggle is in **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
 

@@ -93,9 +93,32 @@ gemini mcp add ai-game-developer <command>    # Gemini CLI
 
 > في VS Code مع Copilot، تأكد من تفعيل وضع **Agent**.
 
-## إعدادات الفريق: إشعارات التحديث
+### التحقق من اتصال HTTP محلي
 
-حدّث تثبيت Git من فرع `main` في هذا المستودع عبر **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP**. إذا ثبّتّ مراجعة Git محددة، فأعد إضافة رابطها في Package Manager. وللتثبيت المحلي، حدّث نسخة المستودع المحلية. إذا حلّت نسخة OpenUPM مكان الإضافة، فأعد إضافة رابط Git في الخطوة 1.
+لاستخدام خادم محلي، افتح **Window ▸ AI Game Dev**، واختر **Custom** و**http**، وانتظر ظهور **Unity: Connected**. استخدم `http://127.0.0.1:<port>/mcp` في عميل MCP، واستبدل `<port>` بالمنفذ الظاهر في **Server URL** في ذلك المحرر. عندما تكون قيمة **Authorization Token** للخادم المحلي هي `none`، يمكن الاتصال دون بيانات اعتماد. يتصل وضع **Cloud** بخدمة `ai-game.dev` ويتطلب تسجيل الدخول حتى عند تشغيل المحرر محليًا.
+
+عند فتح عدة محررات Unity، طابق منفذ عنوان العميل مع منفذ المحرر المقصود. اسم الاتصال في العميل مجرد تسمية. نفّذ استعلامات القراءة فقط التالية بواسطة `rql-query`، وطابق مسار المشهد والكائنات الجذرية مع المحرر المقصود.
+
+</div>
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+<div dir="rtl">
+
+## 4. تحديث الإضافة
+
+قبل التحديث، راجع إدخال `com.ivanmurzak.unity.mcp` في `Packages/manifest.json` وحقل `source` المقابل في `Packages/packages-lock.json`.
+
+- **تثبيت Git من `#main` في هذا المستودع.** اختر **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** أو أعد إضافة عنوان Git نفسه في Package Manager. يرسل الإجراءان طلب تحديث إلى Unity Package Manager حتى إذا ظل العنوان نفسه.
+- **مراجعة Git مثبّتة أو OpenUPM.** للانتقال إلى فرع `main` في هذا المستودع، أعد إضافة عنوان Git من الخطوة 1 في Package Manager. ولإبقاء المراجعة مثبّتة، استخدم عنوانًا يحدد الوسم أو الالتزام المقصود.
+- **مرجع محلي `file:`.** احتفظ بالمرجع. تأكد من أنه يشير إلى نسخة محلية من OhMyUnityMCP على فرع `main` ومن خلوها من التغييرات المحلية، ثم شغّل `git pull --ff-only`. إذا وجدت تغييرات محلية أو تباعدت الفروع، فراجع الفروقات قبل التحديث.
+
+في تثبيت Git، تحقق من الالتزام الذي حدده مدير الحزم في حقل `hash` في ملف القفل. وفي التثبيت المحلي، شغّل `git rev-parse HEAD` داخل النسخة المحلية. انتظر انتهاء ترجمة الشيفرة في Unity، وتأكد من ظهور **Update OhMyUnityMCP** في القائمة، ثم أعد اختبار القراءة فقط أعلاه.
+
+## إعدادات الفريق: إشعارات التحديث
 
 يعرض التثبيت المباشر من OpenUPM نافذة تحديث منبثقة عند بدء تشغيل المحرر إذا توفّر إصدار أحدث على OpenUPM. الخيار *"Do not show again"* إعداد خاص بكل مستخدم. لإيقاف النافذة المنبثقة **للفريق بأكمله**، افتح **Edit ▸ Project Settings ▸ AI Game Developer** وفعّل *"Disable update notifications for the entire team"*. يُحفظ الإعداد في `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`؛ أضف هذا الملف إلى المستودع (commit). ويوجد المفتاح نفسه في **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
 

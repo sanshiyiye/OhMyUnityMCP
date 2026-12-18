@@ -75,9 +75,28 @@ GitHub Copilot CLI: ejecuta `copilot` y después `/mcp add` con el nombre de ser
 
 > En VS Code con Copilot, asegúrate de que el modo **Agent** esté activado.
 
-## Configuración del equipo: notificaciones de actualización
+### Conectar y comprobar un servidor HTTP local
 
-Usa **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** para actualizar una instalación Git de `main` de este repositorio. Si fijaste una revisión, vuelve a añadir su URL en Package Manager. Si instalaste una copia local, actualiza esa copia. Si OpenUPM sustituyó la instalación, vuelve a añadir la URL Git del paso 1.
+Para usar un servidor local, abre **Window ▸ AI Game Dev**, selecciona **Custom** y **http**, y espera a ver **Unity: Connected**. Configura el cliente MCP con `http://127.0.0.1:<port>/mcp`, usando el puerto que figura en **Server URL** en ese editor. Con **Authorization Token** en `none`, el servidor local acepta conexiones sin credenciales. **Cloud** se conecta a `ai-game.dev` y requiere iniciar sesión aunque el editor se ejecute en tu equipo.
+
+Si tienes varios editores de Unity abiertos, comprueba que el puerto de la URL del cliente corresponda al editor que quieres usar. El nombre de la conexión en el cliente es solo una etiqueta. Ejecuta estas consultas de solo lectura con `rql-query` y compara la ruta de la escena y los objetos raíz con los del editor.
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+## 4. Actualizar el plugin
+
+Antes de actualizar, comprueba la entrada de `com.ivanmurzak.unity.mcp` en `Packages/manifest.json` y su campo `source` en `Packages/packages-lock.json`.
+
+- **Instalación Git desde `#main` de este repositorio.** Selecciona **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** o vuelve a añadir la misma URL Git en Package Manager. Ambas acciones envían una solicitud de actualización a Unity Package Manager aunque la URL sea la misma.
+- **Revisión Git fija u OpenUPM.** Para cambiar a `main` de este repositorio, vuelve a añadir la URL Git del paso 1 en Package Manager. Para mantener una revisión fija, usa la URL con la etiqueta o el commit deseado.
+- **Referencia local `file:`.** Conserva la referencia. Comprueba que apunte a una copia de OhMyUnityMCP sin cambios locales y en la rama `main`, y ejecuta `git pull --ff-only`. Si hay cambios locales o las ramas han divergido, revisa las diferencias antes de actualizar.
+
+En una instalación Git, comprueba el commit resuelto en el campo `hash` del archivo de bloqueo. En una instalación local, ejecuta `git rev-parse HEAD` en la copia local. Espera a que Unity termine de compilar, comprueba que aparezca **Update OhMyUnityMCP** en el menú y repite la comprobación de solo lectura.
+
+## Configuración del equipo: notificaciones de actualización
 
 Las instalaciones directas de OpenUPM muestran una ventana emergente de actualización al iniciar el Editor cuando OpenUPM tiene una versión más reciente. *"Do not show again"* es una opción por usuario. Para desactivar la ventana emergente para **todo el equipo**, abre **Edit ▸ Project Settings ▸ AI Game Developer** y activa *"Disable update notifications for the entire team"*. La opción se guarda en `ProjectSettings/AI-Game-Developer-UpdateSettings.asset`; haz commit de ese archivo. El mismo interruptor está en **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)**.
 

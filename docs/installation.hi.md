@@ -75,9 +75,28 @@ GitHub Copilot CLI: `copilot` चलाएँ, फिर सर्वर ना�
 
 > VS Code में Copilot के साथ, सुनिश्चित करें कि **Agent** मोड चालू है।
 
-## टीम सेटिंग्स: अपडेट सूचनाएँ
+### लोकल HTTP कनेक्शन की जाँच
 
-इस रिपॉज़िटरी की `main` शाखा से Git द्वारा इंस्टॉल किए गए पैकेज को **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** से अपडेट करें। निश्चित Git रिविज़न के लिए उसका URL Package Manager में फिर से जोड़ें। लोकल इंस्टॉलेशन के लिए लोकल चेकआउट अपडेट करें। OpenUPM संस्करण पहले से इंस्टॉल हो गया हो तो चरण 1 का Git URL फिर से जोड़ें।
+लोकल सर्वर के लिए **Window ▸ AI Game Dev** खोलें, **Custom** और **http** चुनें और **Unity: Connected** दिखने तक प्रतीक्षा करें। MCP क्लाइंट में `http://127.0.0.1:<port>/mcp` का उपयोग करें और `<port>` की जगह उसी एडिटर के **Server URL** में दिखा पोर्ट डालें। लोकल सर्वर का **Authorization Token** `none` हो तो कनेक्शन के लिए क्रेडेंशियल की ज़रूरत नहीं होती। **Cloud** `ai-game.dev` से जुड़ता है और एडिटर लोकल रूप से चल रहा हो तब भी साइन इन करना पड़ता है।
+
+एक से अधिक Unity एडिटर खुले हों तो क्लाइंट की URL का पोर्ट उस एडिटर से मिलाएँ जिसे आप इस्तेमाल करना चाहते हैं। क्लाइंट में कनेक्शन का नाम सिर्फ़ एक लेबल है। ये रीड-ओनली क्वेरी `rql-query` से चलाएँ और सीन का पाथ और रूट ऑब्जेक्ट लक्षित एडिटर से मिलाएँ।
+
+```text
+scenes | select name path rootCount
+roots | select name
+```
+
+## 4. प्लगइन अपडेट करें
+
+अपडेट करने से पहले `Packages/manifest.json` में `com.ivanmurzak.unity.mcp` की एंट्री और `Packages/packages-lock.json` में उसका `source` देखें।
+
+- **इस रिपॉज़िटरी के `#main` से Git इंस्टॉलेशन।** **Tools ▸ AI Game Developer ▸ Updates ▸ Update OhMyUnityMCP** चुनें या Package Manager में वही Git URL फिर से जोड़ें। URL वही रहने पर भी दोनों तरीकों से Unity Package Manager को अपडेट अनुरोध जाता है।
+- **पिन किया गया Git रिविज़न या OpenUPM।** इस रिपॉज़िटरी की `main` शाखा पर जाने के लिए Package Manager में चरण 1 का Git URL फिर से जोड़ें। रिविज़न पिन रखने के लिए चुने गए टैग या कमिट वाला URL इस्तेमाल करें।
+- **लोकल `file:` संदर्भ।** संदर्भ बनाए रखें। पक्का करें कि यह OhMyUnityMCP के लोकल चेकआउट पर जाता है, उसमें कोई लोकल बदलाव नहीं हैं और शाखा `main` है। फिर `git pull --ff-only` चलाएँ। अगर लोकल बदलाव हैं या शाखाएँ अलग हो गई हैं, तो अपडेट से पहले अंतर देखें।
+
+Git इंस्टॉलेशन में लॉक फ़ाइल की एंट्री का `hash` देखें। लोकल इंस्टॉलेशन में चेकआउट के अंदर `git rev-parse HEAD` चलाएँ। Unity की कंपाइलेशन पूरी होने पर देखें कि **Update OhMyUnityMCP** मेनू विकल्प मौजूद है, फिर ऊपर की रीड-ओनली जाँच दोहराएँ।
+
+## टीम सेटिंग्स: अपडेट सूचनाएँ
 
 सीधे OpenUPM से इंस्टॉल किए गए प्लगइन का नया वर्ज़न उपलब्ध होने पर, वह Editor स्टार्टअप पर एक अपडेट पॉपअप दिखाता है। *"Do not show again"* एक प्रति-उपयोगकर्ता सेटिंग है। **पूरी टीम** के लिए पॉपअप बंद करने हेतु **Edit ▸ Project Settings ▸ AI Game Developer** खोलें और *"Disable update notifications for the entire team"* चालू करें। यह सेटिंग `ProjectSettings/AI-Game-Developer-UpdateSettings.asset` में सहेजी जाती है; उस फ़ाइल को कमिट करें। यही टॉगल **Tools ▸ AI Game Developer ▸ Updates ▸ Disable Update Notifications (Team)** में भी है।
 
